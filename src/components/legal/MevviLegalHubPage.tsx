@@ -50,8 +50,8 @@ export function MevviLegalHubPage({
               aria-current="page"
               className="inline-flex items-center gap-2.5 text-black dark:text-white hover:opacity-75 transition-opacity shrink-0"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-md border border-black dark:border-white bg-black dark:bg-white font-condensed text-sm font-extrabold text-white dark:text-black">
-                SM
+              <span className="flex h-8 min-w-8 px-1.5 items-center justify-center rounded-md border border-black dark:border-white bg-black dark:bg-white font-condensed text-xs font-extrabold tracking-tight text-white dark:text-black">
+                SKM
               </span>
               <span className="font-display text-sm font-bold tracking-tight whitespace-nowrap">
                 {MEVVI_LEGAL_CONFIG.appName}{' '}

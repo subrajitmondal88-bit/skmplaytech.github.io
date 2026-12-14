@@ -24,17 +24,17 @@ export interface LegalRouteMeta {
 export const MEVVI_LEGAL_CONFIG = {
   appName: 'Mevvi',
   appCategory: 'Friendship & Dating',
-  brandName: 'SM PLAY TECH',
+  brandName: 'SKM PLAY TECH',
   platforms: 'Android',
   primaryMarket: 'World',
 
   // --- BUSINESS & CONTACT DETAILS ---
-  legalCompanyName: 'SM PLAY TECH',
+  legalCompanyName: 'SKM PLAY TECH',
   registeredBusinessAddress: 'Nadia, West Bengal, India - 741257',
   supportEmail: 'smplaytechsoftware@gmail.com',
   privacyContactEmail: 'smplaytechsoftware@gmail.com',
   refundSupportEmail: 'smplaytechsoftware@gmail.com',
-  grievanceOfficerName: 'SM PLAY TECH Support Team',
+  grievanceOfficerName: 'SKM PLAY TECH Support Team',
   grievanceOfficerEmail: 'smplaytechsoftware@gmail.com',
   grievanceOfficerAddress: 'Nadia, West Bengal, India - 741257',
   effectiveDate: 'December 14, 2026',
@@ -62,9 +62,9 @@ export const MEVVI_HUB_META = {
   path: '/mevvi-legal',
   aliasPaths: ['/mevvi-legal', '/mevvi'] as readonly string[],
   navLabel: 'Mevvi Legal',
-  seoTitle: 'Mevvi — Product Overview & Legal Center | SM PLAY TECH',
+  seoTitle: 'Mevvi — Product Overview & Legal Center | SKM PLAY TECH',
   seoDescription:
-    'Learn about Mevvi (Make Friend Online) — our friendship and dating platform by SM PLAY TECH — along with its Privacy Policy, Terms & Conditions, Community Guidelines, Refund Policy, and Account Deletion FAQ.',
+    'Learn about Mevvi (Make Friend Online) — our friendship and dating platform by SKM PLAY TECH — along with its Privacy Policy, Terms & Conditions, Community Guidelines, Refund Policy, and Account Deletion FAQ.',
 } as const;
 
 export const LEGAL_ROUTES: readonly LegalRouteMeta[] = [

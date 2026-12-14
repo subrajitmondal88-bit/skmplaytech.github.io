@@ -81,10 +81,10 @@ export function Navbar({
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-8">
-          {/* Animated SM PLAY TECH Condensed Wordmark */}
+          {/* Animated SKM PLAY TECH Condensed Wordmark */}
           <a
             href="#home"
-            aria-label="SM PLAY TECH"
+            aria-label="SKM PLAY TECH"
             className="inline-flex items-center gap-2 font-condensed text-[19px] sm:text-2xl font-extrabold uppercase tracking-[0.04em] text-black dark:text-white whitespace-nowrap shrink-0 group"
           >
             <span
@@ -92,8 +92,8 @@ export function Navbar({
               className="h-2.5 w-2.5 rounded-xs bg-black dark:bg-white shrink-0 transition-transform duration-300 group-hover:rotate-45"
             />
             <TypewriterBrand
-              text="SM PLAY TECH"
-              accentStartIndex={3}
+              text="SKM PLAY TECH"
+              accentStartIndex={4}
               cursorClassName="h-[0.82em] w-[0.09em]"
             />
           </a>

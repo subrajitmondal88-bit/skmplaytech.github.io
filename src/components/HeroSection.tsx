@@ -61,7 +61,7 @@ export function HeroSection({ t, onNavigate }: HeroSectionProps) {
             {t.hero.description}
           </p>
 
-          {/* Primary CTA + Secondary Contact Action + SM PLAY TECH Brand Label */}
+          {/* Primary CTA + Secondary Contact Action + SKM PLAY TECH Brand Label */}
           <div
             className="animate-hero-up mt-7 flex flex-wrap items-center gap-4"
             style={{ animationDelay: '260ms' }}
@@ -112,19 +112,19 @@ export function HeroSection({ t, onNavigate }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Monumental Typewriter Brand Lockup: SM PLAY TECH */}
+        {/* Monumental Typewriter Brand Lockup: SKM PLAY TECH */}
         <div
           className="animate-hero-up relative z-20 mt-6 border-t border-[#E5E5E5] dark:border-[#222222] pt-4"
           style={{ animationDelay: '340ms' }}
         >
           <div className="flex items-end justify-between gap-4">
             <p
-              aria-label="SM PLAY TECH"
-              className="font-condensed whitespace-nowrap text-[clamp(2.5rem,8.8vw,7rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em] text-black dark:text-white select-none"
+              aria-label="SKM PLAY TECH"
+              className="font-condensed whitespace-nowrap text-[clamp(2.4rem,8.4vw,6.8rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em] text-black dark:text-white select-none"
             >
               <TypewriterBrand
-                text="SM PLAY TECH"
-                accentStartIndex={3}
+                text="SKM PLAY TECH"
+                accentStartIndex={4}
                 startDelayMs={280}
                 cursorClassName="h-[0.78em] w-[0.07em]"
               />

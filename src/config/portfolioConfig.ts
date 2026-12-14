@@ -30,18 +30,18 @@ export interface ProjectConfig {
 
 export const PORTFOLIO_CONFIG = {
   site: {
-    brandName: 'SM PLAY TECH',
-    monogram: 'SM',
+    brandName: 'SKM PLAY TECH',
+    monogram: 'SKM',
     location: 'Nadia, West Bengal, India - 741257',
   },
 
   company: {
-    name: 'SM PLAY TECH',
-    displayNameUpper: 'SM PLAY TECH',
+    name: 'SKM PLAY TECH',
+    displayNameUpper: 'SKM PLAY TECH',
   },
 
   resume: {
-    fileName: 'SM_PLAY_TECH_Profile.pdf',
+    fileName: 'SKM_PLAY_TECH_Profile.pdf',
   },
 
   contact: {

@@ -6,7 +6,7 @@ export const MEVVI_PRODUCT_OVERVIEW = {
   title: 'Mevvi — Make Friend Online',
   eyebrow: 'Product Overview & Legal Center',
   tagline:
-    'A social discovery, friendship, and dating platform designed by SM PLAY TECH to help adults meet new people, make genuine friends, and build meaningful relationships.',
+    'A social discovery, friendship, and dating platform designed by SKM PLAY TECH to help adults meet new people, make genuine friends, and build meaningful relationships.',
   summaryParagraphs: [
     `${C.appName} is built with a straightforward purpose: giving adults (18+) a calm, respectful, and thoughtfully designed space to discover new people, start real conversations, and form lasting friendships or meaningful relationships.`,
     `Built for ${C.platforms}, ${C.appName} is designed for users around the ${C.primaryMarket.toLowerCase()}. From authentic profiles and interest-based discovery to built-in reporting, blocking, and transparent account deletion tools, every core flow prioritizes clarity and user comfort.`,

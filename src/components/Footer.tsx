@@ -29,16 +29,16 @@ export function Footer({ t, onNavigate, activeLegalSlug, isLegalSurface = false 
   return (
     <footer className="bg-white dark:bg-black py-14 sm:py-16">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        {/* Top Row: SM PLAY TECH Identity, Site Navigation, Direct Contact */}
+        {/* Top Row: SKM PLAY TECH Identity, Site Navigation, Direct Contact */}
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3.5">
             <a
               href={isOnLegalArea ? '/' : '#home'}
               onClick={(e) => (isOnLegalArea ? handleLinkClick(e, '/') : undefined)}
               aria-label={PORTFOLIO_CONFIG.company.name}
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E5E5] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] font-condensed text-lg font-extrabold text-black dark:text-white shrink-0 hover:scale-105 transition-transform"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E5E5] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] font-condensed text-base font-extrabold tracking-tight text-black dark:text-white shrink-0 hover:scale-105 transition-transform"
             >
-              SM
+              {PORTFOLIO_CONFIG.site.monogram}
             </a>
             <div>
               <p className="font-display text-sm font-bold tracking-wide text-black dark:text-white">

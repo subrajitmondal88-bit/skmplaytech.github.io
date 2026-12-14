@@ -141,10 +141,10 @@ test('all five Mevvi legal documents include exact required section counts and k
   assert.equal(deletion.sections[2].includeDeletionForm, true);
 });
 
-test('legal documents use verified SM PLAY TECH details, Firebase storage, smplaytechsoftware@gmail.com, and December 14, 2026', () => {
+test('legal documents use verified SKM PLAY TECH details, Firebase storage, smplaytechsoftware@gmail.com, and December 14, 2026', () => {
   const allSerialized = JSON.stringify(MEVVI_LEGAL_DOCUMENTS);
 
-  assert.equal(MEVVI_LEGAL_CONFIG.legalCompanyName, 'SM PLAY TECH');
+  assert.equal(MEVVI_LEGAL_CONFIG.legalCompanyName, 'SKM PLAY TECH');
   assert.equal(MEVVI_LEGAL_CONFIG.platforms, 'Android');
   assert.equal(MEVVI_LEGAL_CONFIG.primaryMarket, 'World');
   assert.equal(
@@ -175,7 +175,8 @@ test('legal documents use verified SM PLAY TECH details, Firebase storage, smpla
   assert.ok(!allSerialized.includes('[PRIVACY_CONTACT_EMAIL]'));
   assert.ok(!allSerialized.includes('[DATA_STORAGE_PROVIDER_AND_REGION]'));
   assert.ok(!allSerialized.includes('[DELETION_PROCESSING_TIMELINE]'));
-  assert.ok(allSerialized.includes('SM PLAY TECH'));
+  assert.ok(allSerialized.includes('SKM PLAY TECH'));
+  assert.ok(!allSerialized.includes('SM PLAY TECH'));
   assert.ok(allSerialized.includes('smplaytechsoftware@gmail.com'));
   assert.ok(allSerialized.includes('Firebase'));
   assert.ok(allSerialized.includes('around 30 days'));

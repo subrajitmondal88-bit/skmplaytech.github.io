@@ -24,7 +24,7 @@ export function AboutSection({ t }: AboutSectionProps) {
         </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 lg:items-start">
-          {/* Left: SM PLAY TECH Company Overview */}
+          {/* Left: SKM PLAY TECH Company Overview */}
           <Reveal delay={0.06} className="lg:col-span-7 space-y-5">
             {t.about.paragraphs.map((paragraph, index) => (
               <p

@@ -197,7 +197,7 @@ export function buildDeletionEmailContent(values: DeletionRequestFormValues): {
 } {
   const subject = `[Mevvi Account Deletion Request] ${values.username.trim() || 'User'}`;
   const body = [
-    'Hello SM PLAY TECH Team,',
+    'Hello SKM PLAY TECH Team,',
     '',
     'Please process my permanent Mevvi account deletion request:',
     `Registered Email: ${values.email.trim()}`,

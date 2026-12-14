@@ -62,7 +62,7 @@ export function ContactSection({ t }: ContactSectionProps) {
   };
 
   const buildMailtoLink = (formValues: ContactFormValues) => {
-    const subject = encodeURIComponent(`[SM PLAY TECH] ${formValues.subject.trim()}`);
+    const subject = encodeURIComponent(`[SKM PLAY TECH] ${formValues.subject.trim()}`);
     const body = encodeURIComponent(
       `Name: ${formValues.name.trim()}\nEmail: ${formValues.email.trim()}\n\nMessage:\n${formValues.message.trim()}`
     );
@@ -87,7 +87,7 @@ export function ContactSection({ t }: ContactSectionProps) {
       formData.append('name', values.name.trim());
       formData.append('email', values.email.trim());
       formData.append('_replyto', values.email.trim());
-      formData.append('_subject', `SM PLAY TECH Contact: ${values.subject.trim()}`);
+      formData.append('_subject', `SKM PLAY TECH Contact: ${values.subject.trim()}`);
       formData.append('subject', values.subject.trim());
       formData.append('message', values.message.trim());
       formData.append('_template', 'table');

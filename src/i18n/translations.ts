@@ -175,9 +175,9 @@ export const LANGUAGE_OPTIONS: Array<{
 export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
   en: {
     meta: {
-      title: 'SM PLAY TECH — Mobile Apps & Digital Products',
+      title: 'SKM PLAY TECH — Mobile Apps & Digital Products',
       description:
-        'Explore Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio — mobile apps and web tools built by SM PLAY TECH.',
+        'Explore Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio — mobile apps and web tools built by SKM PLAY TECH.',
     },
     nav: {
       home: 'Home',
@@ -195,26 +195,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       skipToContent: 'Skip to main content',
     },
     hero: {
-      roleKicker: 'SM PLAY TECH · MOBILE APPS & DIGITAL PRODUCTS',
+      roleKicker: 'SKM PLAY TECH · MOBILE APPS & DIGITAL PRODUCTS',
       headlineLead: 'USEFUL',
       headlineRest: 'APPS & DIGITAL PRODUCTS.',
       description:
-        'Apps and lightweight web tools built by SM PLAY TECH — from the live Epaisa Task App to Mevvi — Make Friend Online, StitchBook, and QRStudio.',
+        'Apps and lightweight web tools built by SKM PLAY TECH — from the live Epaisa Task App to Mevvi — Make Friend Online, StitchBook, and QRStudio.',
       ctaWork: 'Explore Products',
       circleCta: "LET'S TALK",
       featuredLabel: 'Featured Products',
-      portraitAlt: 'SM PLAY TECH studio visual',
-      identities: ['SM PLAY TECH', 'Mobile Apps', 'Web Tools', 'Digital Products'],
+      portraitAlt: 'SKM PLAY TECH studio visual',
+      identities: ['SKM PLAY TECH', 'Mobile Apps', 'Web Tools', 'Digital Products'],
       scrollDown: 'Scroll to Products section',
     },
     about: {
-      eyebrow: 'About SM PLAY TECH',
+      eyebrow: 'About SKM PLAY TECH',
       heading: 'Practical Apps Built for Daily Use.',
       paragraphs: [
-        'SM PLAY TECH builds and ships practical mobile apps and lightweight web tools—focused on solving everyday problems without bloated menus.',
+        'SKM PLAY TECH builds and ships practical mobile apps and lightweight web tools—focused on solving everyday problems without bloated menus.',
         'Every product starts with a clear use case: earning rewards through daily tasks on Epaisa Task App, helping people make friends online through Mevvi, organizing shop orders in StitchBook, or generating quick QR codes in QRStudio.',
         'Our products are engineered hands-on using Flutter, Dart, Firebase, Android Studio, Python, C++, and modern web technologies, with regular improvements across each release.',
-        'If you have feedback on any SM PLAY TECH product or want to collaborate on a new app, reach out anytime.',
+        'If you have feedback on any SKM PLAY TECH product or want to collaborate on a new app, reach out anytime.',
       ],
       productsLabel: 'Active Products',
       productsValue: 'Epaisa Task App · Mevvi — Make Friend Online · StitchBook · QRStudio',
@@ -222,15 +222,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       interestsValue: 'Flutter · Android Studio · Firebase · Python & C++ · Web Tools',
       domainLabel: 'Company',
       emailLabel: 'Email',
-      portraitLabel: 'SM PLAY TECH Studio',
+      portraitLabel: 'SKM PLAY TECH Studio',
     },
     skills: {
       eyebrow: 'Tech Behind the Products',
-      heading: 'Tools Powering SM PLAY TECH.',
+      heading: 'Tools Powering SKM PLAY TECH.',
       subtitle:
-        'The languages, frameworks, editors, and software tools used to plan, build, and maintain SM PLAY TECH apps.',
+        'The languages, frameworks, editors, and software tools used to plan, build, and maintain SKM PLAY TECH apps.',
       honestyNote:
-        'Technologies and software tools actively used across SM PLAY TECH mobile apps and web utilities.',
+        'Technologies and software tools actively used across SKM PLAY TECH mobile apps and web utilities.',
       categories: {
         appDev: {
           title: 'App & Core Programming',
@@ -251,10 +251,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     projects: {
-      eyebrow: 'SM PLAY TECH Products',
+      eyebrow: 'SKM PLAY TECH Products',
       heading: 'Apps & Tools Built to Be Used.',
       subtitle:
-        'Live applications and upcoming mobile & web products developed by SM PLAY TECH.',
+        'Live applications and upcoming mobile & web products developed by SKM PLAY TECH.',
       filters: {
         all: 'All Products',
         mobile: 'Mobile Apps',
@@ -338,10 +338,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     focusAreas: {
-      eyebrow: 'What SM PLAY TECH Builds',
+      eyebrow: 'What SKM PLAY TECH Builds',
       heading: 'Product Categories.',
       subtitle:
-        'The core types of apps, web tools, and digital solutions designed and shipped by SM PLAY TECH.',
+        'The core types of apps, web tools, and digital solutions designed and shipped by SKM PLAY TECH.',
       note: 'Focused on practical products built for everyday use.',
       items: [
         {
@@ -368,9 +368,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     },
     journey: {
       eyebrow: 'Product Roadmap',
-      heading: 'How SM PLAY TECH Products Evolved.',
+      heading: 'How SKM PLAY TECH Products Evolved.',
       subtitle:
-        'Key milestones from the first software releases to live and upcoming products under SM PLAY TECH.',
+        'Key milestones from the first software releases to live and upcoming products under SKM PLAY TECH.',
       entries: [
         {
           step: '01',
@@ -394,8 +394,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         {
           step: '05',
-          title: 'Growing the SM PLAY TECH Ecosystem.',
-          detail: 'Unifying ongoing apps, upcoming releases, and dedicated user support under SM PLAY TECH.',
+          title: 'Growing the SKM PLAY TECH Ecosystem.',
+          detail: 'Unifying ongoing apps, upcoming releases, and dedicated user support under SKM PLAY TECH.',
         },
       ],
     },
@@ -403,16 +403,16 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       eyebrow: 'Company Profile PDF',
       heading: 'Need a Product & Tech Overview?',
       description:
-        'Download a clean PDF overview of SM PLAY TECH products, capabilities, and technical stack.',
+        'Download a clean PDF overview of SKM PLAY TECH products, capabilities, and technical stack.',
       downloadButton: 'Download PDF Profile',
-      downloadedNotice: 'SM_PLAY_TECH_Profile.pdf has been generated and downloaded.',
+      downloadedNotice: 'SKM_PLAY_TECH_Profile.pdf has been generated and downloaded.',
       previewSummaryButton: 'Quick Preview',
-      summaryModalTitle: 'SM PLAY TECH — Product & Tech Summary',
+      summaryModalTitle: 'SKM PLAY TECH — Product & Tech Summary',
       printSummary: 'Download PDF',
       closeSummary: 'Close summary',
     },
     contact: {
-      eyebrow: 'Contact SM PLAY TECH',
+      eyebrow: 'Contact SKM PLAY TECH',
       heading: 'Questions, Ideas, or Support?',
       supportingText:
         'Have feedback on Epaisa Task App, want to discuss Mevvi or a new app project? Send a message straight to our inbox or reach out on WhatsApp.',
@@ -430,7 +430,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         messagePlaceholder: 'Write your message here...',
         submitButton: 'Send Message',
         submittingButton: 'Sending...',
-        successTitle: 'Message sent to SM PLAY TECH.',
+        successTitle: 'Message sent to SKM PLAY TECH.',
         successMessage:
           'Your message has been delivered to smplaytechsoftware@gmail.com. Our team will reply to your email soon.',
         fallbackTitle: 'Open your email app to finish sending.',
@@ -450,7 +450,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     footer: {
-      tagline: 'SM PLAY TECH — Mobile Apps & Digital Products.',
+      tagline: 'SKM PLAY TECH — Mobile Apps & Digital Products.',
       rights: 'All rights reserved.',
       backToTop: 'Back to top',
       locationLabel: 'Location',
@@ -468,9 +468,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
   },
   bn: {
     meta: {
-      title: 'SM PLAY TECH — মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট',
+      title: 'SKM PLAY TECH — মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট',
       description:
-        'Epaisa Task App, Mevvi — Make Friend Online, StitchBook এবং QRStudio — SM PLAY TECH-এর তৈরি প্রোডাক্টসমূহ।',
+        'Epaisa Task App, Mevvi — Make Friend Online, StitchBook এবং QRStudio — SKM PLAY TECH-এর তৈরি প্রোডাক্টসমূহ।',
     },
     nav: {
       home: 'হোম',
@@ -488,26 +488,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       skipToContent: 'মূল অংশে যান',
     },
     hero: {
-      roleKicker: 'SM PLAY TECH · মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট',
+      roleKicker: 'SKM PLAY TECH · মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট',
       headlineLead: 'কার্যকর',
       headlineRest: 'অ্যাপ ও ডিজিটাল প্রোডাক্ট।',
       description:
-        'SM PLAY TECH-এর তৈরি প্রোডাক্ট — লাইভ Epaisa Task App থেকে শুরু করে Mevvi — Make Friend Online, StitchBook এবং QRStudio।',
+        'SKM PLAY TECH-এর তৈরি প্রোডাক্ট — লাইভ Epaisa Task App থেকে শুরু করে Mevvi — Make Friend Online, StitchBook এবং QRStudio।',
       ctaWork: 'প্রোডাক্ট দেখুন',
       circleCta: 'কথা বলুন',
       featuredLabel: 'প্রধান প্রোডাক্ট',
-      portraitAlt: 'SM PLAY TECH স্টুডিও ছবি',
-      identities: ['SM PLAY TECH', 'মোবাইল অ্যাপ', 'ওয়েব টুলস', 'ডিজিটাল প্রোডাক্ট'],
+      portraitAlt: 'SKM PLAY TECH স্টুডিও ছবি',
+      identities: ['SKM PLAY TECH', 'মোবাইল অ্যাপ', 'ওয়েব টুলস', 'ডিজিটাল প্রোডাক্ট'],
       scrollDown: 'প্রোডাক্ট অংশে নিচে যান',
     },
     about: {
-      eyebrow: 'SM PLAY TECH সম্পর্কে',
+      eyebrow: 'SKM PLAY TECH সম্পর্কে',
       heading: 'দৈনন্দিন ব্যবহারের জন্য কার্যকর অ্যাপ।',
       paragraphs: [
-        'SM PLAY TECH সহজ ও কার্যকর মোবাইল অ্যাপ এবং ওয়েব টুল তৈরি করে—যেগুলো দৈনন্দিন বাস্তব কাজে লাগে।',
+        'SKM PLAY TECH সহজ ও কার্যকর মোবাইল অ্যাপ এবং ওয়েব টুল তৈরি করে—যেগুলো দৈনন্দিন বাস্তব কাজে লাগে।',
         'প্রতিটি প্রোডাক্টের লক্ষ্য স্পষ্ট: Epaisa Task App-এ দৈনিক টাস্ক ও কয়েন রিওয়ার্ড, Mevvi-তে অনলাইনে বন্ধু তৈরি, StitchBook-এ দর্জির দোকানের হিসাব এবং QRStudio-তে দ্রুত কিউআর কোড।',
         'Flutter, Dart, Firebase, Android Studio, Python, C++ এবং আধুনিক ওয়েব টুল ব্যবহার করে প্রতিটি প্রোডাক্ট তৈরি ও উন্নত করা হচ্ছে।',
-        'যেকোনো SM PLAY TECH প্রোডাক্ট নিয়ে মতামত বা সাপোর্টের জন্য সরাসরি যোগাযোগ করতে পারেন।',
+        'যেকোনো SKM PLAY TECH প্রোডাক্ট নিয়ে মতামত বা সাপোর্টের জন্য সরাসরি যোগাযোগ করতে পারেন।',
       ],
       productsLabel: 'সক্রিয় প্রোডাক্ট',
       productsValue: 'Epaisa Task App · Mevvi — Make Friend Online · StitchBook · QRStudio',
@@ -515,13 +515,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       interestsValue: 'Flutter · Android Studio · Firebase · Python ও C++ · ওয়েব টুলস',
       domainLabel: 'কোম্পানি',
       emailLabel: 'ইমেল',
-      portraitLabel: 'SM PLAY TECH স্টুডিও',
+      portraitLabel: 'SKM PLAY TECH স্টুডিও',
     },
     skills: {
       eyebrow: 'প্রোডাক্টের পেছনের প্রযুক্তি',
-      heading: 'SM PLAY TECH-এ ব্যবহৃত টুলস।',
-      subtitle: 'SM PLAY TECH-এর অ্যাপ ও ওয়েব টুল তৈরি করতে যে প্রোগ্রামিং ভাষা এবং সফটওয়্যার ব্যবহার করা হয়।',
-      honestyNote: 'SM PLAY TECH মোবাইল অ্যাপ ও ওয়েব টুল তৈরিতে নিয়মিত ব্যবহৃত প্রযুক্তি।',
+      heading: 'SKM PLAY TECH-এ ব্যবহৃত টুলস।',
+      subtitle: 'SKM PLAY TECH-এর অ্যাপ ও ওয়েব টুল তৈরি করতে যে প্রোগ্রামিং ভাষা এবং সফটওয়্যার ব্যবহার করা হয়।',
+      honestyNote: 'SKM PLAY TECH মোবাইল অ্যাপ ও ওয়েব টুল তৈরিতে নিয়মিত ব্যবহৃত প্রযুক্তি।',
       categories: {
         appDev: {
           title: 'অ্যাপ ও কোর প্রোগ্রামিং',
@@ -542,9 +542,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     projects: {
-      eyebrow: 'SM PLAY TECH প্রোডাক্টসমূহ',
+      eyebrow: 'SKM PLAY TECH প্রোডাক্টসমূহ',
       heading: 'ব্যবহারের জন্য তৈরি অ্যাপ ও টুলস।',
-      subtitle: 'SM PLAY TECH-এর তৈরি লাইভ অ্যাপ এবং আগামী প্রোডাক্টসমূহ।',
+      subtitle: 'SKM PLAY TECH-এর তৈরি লাইভ অ্যাপ এবং আগামী প্রোডাক্টসমূহ।',
       filters: {
         all: 'সব প্রোডাক্ট',
         mobile: 'মোবাইল অ্যাপ',
@@ -628,9 +628,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     focusAreas: {
-      eyebrow: 'SM PLAY TECH কী তৈরি করে',
+      eyebrow: 'SKM PLAY TECH কী তৈরি করে',
       heading: 'প্রোডাক্ট বিভাগসমূহ।',
-      subtitle: 'SM PLAY TECH যে ধরনের মোবাইল অ্যাপ এবং ওয়েব টুল তৈরি করছে।',
+      subtitle: 'SKM PLAY TECH যে ধরনের মোবাইল অ্যাপ এবং ওয়েব টুল তৈরি করছে।',
       note: 'দৈনন্দিন ব্যবহারের উপযোগী প্রোডাক্ট নির্মাণে মনোযোগ।',
       items: [
         {
@@ -657,7 +657,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     },
     journey: {
       eyebrow: 'প্রোডাক্ট রোডম্যাপ',
-      heading: 'SM PLAY TECH প্রোডাক্টের পথচলা।',
+      heading: 'SKM PLAY TECH প্রোডাক্টের পথচলা।',
       subtitle: 'লাইভ অ্যাপ থেকে আগামী প্রোডাক্টগুলোর মূল ধাপসমূহ।',
       entries: [
         {
@@ -682,24 +682,24 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         {
           step: '05',
-          title: 'SM PLAY TECH প্ল্যাটফর্মে সব প্রোডাক্ট।',
-          detail: 'চলমান ও আগামী অ্যাপগুলোকে SM PLAY TECH-এর অধীনে একত্রিত করা হচ্ছে।',
+          title: 'SKM PLAY TECH প্ল্যাটফর্মে সব প্রোডাক্ট।',
+          detail: 'চলমান ও আগামী অ্যাপগুলোকে SKM PLAY TECH-এর অধীনে একত্রিত করা হচ্ছে।',
         },
       ],
     },
     resume: {
       eyebrow: 'কোম্পানি প্রোফাইল PDF',
       heading: 'প্রোডাক্ট ও প্রযুক্তির পিডিএফ দরকার?',
-      description: 'SM PLAY TECH-এর সব প্রোডাক্ট ও প্রযুক্তিগত বিবরণের পরিচ্ছন্ন PDF ডাউনলোড করুন।',
+      description: 'SKM PLAY TECH-এর সব প্রোডাক্ট ও প্রযুক্তিগত বিবরণের পরিচ্ছন্ন PDF ডাউনলোড করুন।',
       downloadButton: 'PDF প্রোফাইল ডাউনলোড',
-      downloadedNotice: 'SM_PLAY_TECH_Profile.pdf ডাউনলোড হয়ে গেছে।',
+      downloadedNotice: 'SKM_PLAY_TECH_Profile.pdf ডাউনলোড হয়ে গেছে।',
       previewSummaryButton: 'সংক্ষিপ্ত প্রিভিউ',
-      summaryModalTitle: 'SM PLAY TECH — প্রোডাক্ট ও প্রযুক্তি সারসংক্ষেপ',
+      summaryModalTitle: 'SKM PLAY TECH — প্রোডাক্ট ও প্রযুক্তি সারসংক্ষেপ',
       printSummary: 'PDF ডাউনলোড',
       closeSummary: 'বন্ধ করুন',
     },
     contact: {
-      eyebrow: 'SM PLAY TECH যোগাযোগ',
+      eyebrow: 'SKM PLAY TECH যোগাযোগ',
       heading: 'প্রশ্ন, মতামত বা সাপোর্ট?',
       supportingText:
         'Epaisa Task App, Mevvi বা যেকোনো নতুন প্রোডাক্ট নিয়ে কথা বলতে সরাসরি এখান থেকে বার্তা পাঠান অথবা হোয়াটসঅ্যাপে যোগাযোগ করুন।',
@@ -717,7 +717,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         messagePlaceholder: 'আপনার বার্তা লিখুন...',
         submitButton: 'বার্তা পাঠান',
         submittingButton: 'পাঠানো হচ্ছে...',
-        successTitle: 'SM PLAY TECH-এ বার্তা পৌঁছে গেছে।',
+        successTitle: 'SKM PLAY TECH-এ বার্তা পৌঁছে গেছে।',
         successMessage: 'আপনার বার্তা smplaytechsoftware@gmail.com-এ পাঠানো হয়েছে। দ্রুত উত্তর দেওয়া হবে।',
         fallbackTitle: 'ইমেল অ্যাপ দিয়ে পাঠান।',
         fallbackMessage: 'নিচের বাটনে ক্লিক করে সরাসরি smplaytechsoftware@gmail.com-এ বার্তা পাঠান।',
@@ -735,7 +735,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     footer: {
-      tagline: 'SM PLAY TECH — মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট।',
+      tagline: 'SKM PLAY TECH — মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট।',
       rights: 'সর্বস্বত্ব সংরক্ষিত।',
       backToTop: 'উপরে ফিরে যান',
       locationLabel: 'অবস্থান',
@@ -753,9 +753,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
   },
   hi: {
     meta: {
-      title: 'SM PLAY TECH — मोबाइल ऐप्स और डिजिटल प्रोडक्ट्स',
+      title: 'SKM PLAY TECH — मोबाइल ऐप्स और डिजिटल प्रोडक्ट्स',
       description:
-        'Epaisa Task App, Mevvi — Make Friend Online, StitchBook और QRStudio — SM PLAY TECH द्वारा बनाए गए प्रोडक्ट्स।',
+        'Epaisa Task App, Mevvi — Make Friend Online, StitchBook और QRStudio — SKM PLAY TECH द्वारा बनाए गए प्रोडक्ट्स।',
     },
     nav: {
       home: 'होम',
@@ -773,26 +773,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       skipToContent: 'मुख्य सामग्री पर जाएं',
     },
     hero: {
-      roleKicker: 'SM PLAY TECH · मोबाइल ऐप्स और डिजिटल प्रोडक्ट्स',
+      roleKicker: 'SKM PLAY TECH · मोबाइल ऐप्स और डिजिटल प्रोडक्ट्स',
       headlineLead: 'उपयोगी',
       headlineRest: 'ऐप्स और डिजिटल प्रोडक्ट्स।',
       description:
-        'SM PLAY TECH द्वारा बनाए गए प्रोडक्ट्स — लाइव Epaisa Task App से लेकर Mevvi — Make Friend Online, StitchBook और QRStudio तक।',
+        'SKM PLAY TECH द्वारा बनाए गए प्रोडक्ट्स — लाइव Epaisa Task App से लेकर Mevvi — Make Friend Online, StitchBook और QRStudio तक।',
       ctaWork: 'प्रोडक्ट्स देखें',
       circleCta: 'बात करें',
       featuredLabel: 'प्रमुख प्रोडक्ट्स',
-      portraitAlt: 'SM PLAY TECH स्टूडियो इमेज',
-      identities: ['SM PLAY TECH', 'मोबाइल ऐप्स', 'वेब टूल्स', 'डिजिटल प्रोडक्ट्स'],
+      portraitAlt: 'SKM PLAY TECH स्टूडियो इमेज',
+      identities: ['SKM PLAY TECH', 'मोबाइल ऐप्स', 'वेब टूल्स', 'डिजिटल प्रोडक्ट्स'],
       scrollDown: 'प्रोडक्ट्स हिस्से पर जाएं',
     },
     about: {
-      eyebrow: 'SM PLAY TECH के बारे में',
+      eyebrow: 'SKM PLAY TECH के बारे में',
       heading: 'रोज़मर्रा के काम के लिए उपयोगी ऐप्स।',
       paragraphs: [
-        'SM PLAY TECH ऐसे मोबाइल ऐप्स और हल्के वेब टूल्स बनाता है जो रोज़मर्रा की असली ज़रूरतों को आसान बनाएं।',
+        'SKM PLAY TECH ऐसे मोबाइल ऐप्स और हल्के वेब टूल्स बनाता है जो रोज़मर्रा की असली ज़रूरतों को आसान बनाएं।',
         'हर प्रोडक्ट का साफ मकसद है: Epaisa Task App से रोज़ाना टास्क व कॉइन रिवॉर्ड्स, Mevvi से ऑनलाइन दोस्त बनाना, StitchBook से दर्जी की दुकान का रिकॉर्ड, और QRStudio से तेज़ क्यूआर कोड।',
         'ये सभी प्रोडक्ट्स Flutter, Dart, Firebase, Android Studio, Python, C++ और आधुनिक वेब तकनीक से बनाए और लगातार बेहतर किए जा रहे हैं।',
-        'किसी भी SM PLAY TECH ऐप पर सुझाव देने या सपोर्ट के लिए कभी भी संपर्क करें।',
+        'किसी भी SKM PLAY TECH ऐप पर सुझाव देने या सपोर्ट के लिए कभी भी संपर्क करें।',
       ],
       productsLabel: 'सक्रिय प्रोडक्ट्स',
       productsValue: 'Epaisa Task App · Mevvi — Make Friend Online · StitchBook · QRStudio',
@@ -800,13 +800,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       interestsValue: 'Flutter · Android Studio · Firebase · Python और C++ · वेब टूल्स',
       domainLabel: 'कंपनी',
       emailLabel: 'ईमेल',
-      portraitLabel: 'SM PLAY TECH स्टूडियो',
+      portraitLabel: 'SKM PLAY TECH स्टूडियो',
     },
     skills: {
       eyebrow: 'प्रोडक्ट्स की तकनीक',
-      heading: 'SM PLAY TECH के टूल्स और टेक।',
-      subtitle: 'वे भाषाएं, कोडिंग टूल्स और सॉफ्टवेयर जिनसे SM PLAY TECH के ऐप्स और वेब टूल्स तैयार होते हैं।',
-      honestyNote: 'SM PLAY TECH ऐप्स और वेब टूल्स में नियमित इस्तेमाल होने वाली तकनीकें।',
+      heading: 'SKM PLAY TECH के टूल्स और टेक।',
+      subtitle: 'वे भाषाएं, कोडिंग टूल्स और सॉफ्टवेयर जिनसे SKM PLAY TECH के ऐप्स और वेब टूल्स तैयार होते हैं।',
+      honestyNote: 'SKM PLAY TECH ऐप्स और वेब टूल्स में नियमित इस्तेमाल होने वाली तकनीकें।',
       categories: {
         appDev: {
           title: 'ऐप और कोर प्रोग्रामिंग',
@@ -827,9 +827,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     projects: {
-      eyebrow: 'SM PLAY TECH प्रोडक्ट्स',
+      eyebrow: 'SKM PLAY TECH प्रोडक्ट्स',
       heading: 'असली काम के ऐप्स और टूल्स।',
-      subtitle: 'SM PLAY TECH द्वारा बनाए गए लाइव और आगामी मोबाइल व वेब प्रोडक्ट्स।',
+      subtitle: 'SKM PLAY TECH द्वारा बनाए गए लाइव और आगामी मोबाइल व वेब प्रोडक्ट्स।',
       filters: {
         all: 'सभी प्रोडक्ट्स',
         mobile: 'मोबाइल ऐप्स',
@@ -913,9 +913,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     focusAreas: {
-      eyebrow: 'SM PLAY TECH क्या बनाता है',
+      eyebrow: 'SKM PLAY TECH क्या बनाता है',
       heading: 'प्रोडक्ट श्रेणियाँ।',
-      subtitle: 'वे मुख्य ऐप्स और डिजिटल टूल्स जिन्हें SM PLAY TECH डिज़ाइन और तैयार कर रहा है।',
+      subtitle: 'वे मुख्य ऐप्स और डिजिटल टूल्स जिन्हें SKM PLAY TECH डिज़ाइन और तैयार कर रहा है।',
       note: 'रोज़मर्रा के काम आने वाले प्रोडक्ट्स पर पूरा फोकस।',
       items: [
         {
@@ -942,7 +942,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     },
     journey: {
       eyebrow: 'प्रोडक्ट रोडमैप',
-      heading: 'SM PLAY TECH प्रोडक्ट्स का सफर।',
+      heading: 'SKM PLAY TECH प्रोडक्ट्स का सफर।',
       subtitle: 'लाइव ऐप से लेकर आगामी प्रोजेक्ट्स तक के मुख्य पड़ाव।',
       entries: [
         {
@@ -967,24 +967,24 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         {
           step: '05',
-          title: 'SM PLAY TECH के तहत सभी प्रोडक्ट्स।',
-          detail: 'सभी लाइव ऐप्स, आगामी रिलीज़ और यूज़र सपोर्ट को SM PLAY TECH के तहत एक साथ लाया गया।',
+          title: 'SKM PLAY TECH के तहत सभी प्रोडक्ट्स।',
+          detail: 'सभी लाइव ऐप्स, आगामी रिलीज़ और यूज़र सपोर्ट को SKM PLAY TECH के तहत एक साथ लाया गया।',
         },
       ],
     },
     resume: {
       eyebrow: 'कंपनी प्रोफ़ाइल PDF',
       heading: 'प्रोडक्ट्स और टेक का PDF चाहिए?',
-      description: 'SM PLAY TECH के सभी प्रोडक्ट्स और तकनीकी विवरण का साफ PDF डाउनलोड करें।',
+      description: 'SKM PLAY TECH के सभी प्रोडक्ट्स और तकनीकी विवरण का साफ PDF डाउनलोड करें।',
       downloadButton: 'PDF प्रोफ़ाइल डाउनलोड करें',
-      downloadedNotice: 'SM_PLAY_TECH_Profile.pdf डाउनलोड हो गया है।',
+      downloadedNotice: 'SKM_PLAY_TECH_Profile.pdf डाउनलोड हो गया है।',
       previewSummaryButton: 'त्वरित प्रीव्यू',
-      summaryModalTitle: 'SM PLAY TECH — प्रोडक्ट्स व टेक सारांश',
+      summaryModalTitle: 'SKM PLAY TECH — प्रोडक्ट्स व टेक सारांश',
       printSummary: 'PDF डाउनलोड',
       closeSummary: 'बंद करें',
     },
     contact: {
-      eyebrow: 'SM PLAY TECH संपर्क',
+      eyebrow: 'SKM PLAY TECH संपर्क',
       heading: 'सवाल, सुझाव या सपोर्ट?',
       supportingText:
         'Epaisa Task App, Mevvi या किसी नए ऐप प्रोजेक्ट के लिए यहीं से संदेश भेजें—सीधे हमारे ईमेल पर आएगा—या व्हाट्सएप पर मैसेज करें।',
@@ -1002,7 +1002,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         messagePlaceholder: 'अपना संदेश यहाँ लिखें...',
         submitButton: 'संदेश भेजें',
         submittingButton: 'भेजा जा रहा है...',
-        successTitle: 'SM PLAY TECH को संदेश मिल गया है।',
+        successTitle: 'SKM PLAY TECH को संदेश मिल गया है।',
         successMessage: 'आपका संदेश smplaytechsoftware@gmail.com पर सफलतापूर्वक भेज दिया गया है। हमारी टीम जल्द जवाब देगी।',
         fallbackTitle: 'ईमेल ऐप से भेजें।',
         fallbackMessage: 'नीचे क्लिक करके सीधे smplaytechsoftware@gmail.com पर संदेश भेजें।',
@@ -1020,7 +1020,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     footer: {
-      tagline: 'SM PLAY TECH — मोबाइल ऐप्स और डिजिटल प्रोडक्ट्स।',
+      tagline: 'SKM PLAY TECH — मोबाइल ऐप्स और डिजिटल प्रोडक्ट्स।',
       rights: 'सर्वाधिकार सुरक्षित।',
       backToTop: 'ऊपर जाएं',
       locationLabel: 'स्थान',

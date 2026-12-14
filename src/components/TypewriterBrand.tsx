@@ -18,8 +18,8 @@ interface TypewriterBrandProps {
 }
 
 export function TypewriterBrand({
-  text = 'SM PLAY TECH',
-  accentStartIndex = 3,
+  text = 'SKM PLAY TECH',
+  accentStartIndex = 4,
   startDelayMs = 0,
   timings = DEFAULT_TYPEWRITER_TIMINGS,
   cursorClassName = 'h-[0.82em] w-[0.08em]',
@@ -66,7 +66,7 @@ export function TypewriterBrand({
         {text}
       </span>
 
-      {/* Live typed SM PLAY TECH output + monochrome blinking caret */}
+      {/* Live typed SKM PLAY TECH output + monochrome blinking caret */}
       <span
         aria-hidden="true"
         className="col-start-1 row-start-1 inline-flex items-baseline whitespace-pre"

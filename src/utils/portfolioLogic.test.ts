@@ -51,7 +51,7 @@ test('validateContactForm accepts valid contact payload', () => {
     name: 'Alex Sharma',
     email: 'visitor@example.com',
     subject: 'App Collaboration',
-    message: 'Hello SM PLAY TECH team, I would like to discuss a Flutter project.',
+    message: 'Hello SKM PLAY TECH team, I would like to discuss a Flutter project.',
   });
   assert.equal(hasValidationErrors(errors), false);
 });
@@ -73,9 +73,10 @@ test('skills include all requested programming languages, IDEs, and MS Office to
   }
 });
 
-test('site config uses SM PLAY TECH company branding, location, real email/WhatsApp, and 5 legal policies', () => {
-  assert.equal(PORTFOLIO_CONFIG.site.brandName, 'SM PLAY TECH');
-  assert.equal(PORTFOLIO_CONFIG.company.name, 'SM PLAY TECH');
+test('site config uses SKM PLAY TECH company branding, location, real email/WhatsApp, and 5 legal policies', () => {
+  assert.equal(PORTFOLIO_CONFIG.site.brandName, 'SKM PLAY TECH');
+  assert.equal(PORTFOLIO_CONFIG.site.monogram, 'SKM');
+  assert.equal(PORTFOLIO_CONFIG.company.name, 'SKM PLAY TECH');
   assert.ok(!JSON.stringify(PORTFOLIO_CONFIG).includes('photo_6303148022426177136'));
   assert.equal(PORTFOLIO_CONFIG.site.location, 'Nadia, West Bengal, India - 741257');
   assert.equal(PORTFOLIO_CONFIG.contact.email, 'smplaytechsoftware@gmail.com');
@@ -113,7 +114,7 @@ test('resolveInitialTheme and resolveInitialLanguage handle defaults and invalid
   assert.equal(resolveInitialLanguage('hi'), 'hi');
 });
 
-test('translations use SM PLAY TECH everywhere with zero personal names, zero Instagram/Facebook on Epaisa, and all 5 legal labels', () => {
+test('translations use SKM PLAY TECH everywhere with zero personal names, zero Instagram/Facebook on Epaisa, and all 5 legal labels', () => {
   const langs = ['en', 'bn', 'hi'] as const;
   for (const lang of langs) {
     const t = TRANSLATIONS[lang];
@@ -129,7 +130,8 @@ test('translations use SM PLAY TECH everywhere with zero personal names, zero In
     assert.ok(!serialized.includes('ফেসবুক'), `${lang} still mentions ফেসবুক`);
     assert.ok(!serialized.includes('इंस्टाग्राम'), `${lang} still mentions इंस्टाग्राम`);
     assert.ok(!serialized.includes('फेसबुक'), `${lang} still mentions फेसबुक`);
-    assert.ok(serialized.includes('SM PLAY TECH'), `${lang} missing SM PLAY TECH branding`);
+    assert.ok(serialized.includes('SKM PLAY TECH'), `${lang} missing SKM PLAY TECH branding`);
+    assert.ok(!serialized.includes('SM PLAY TECH'), `${lang} still contains old SM PLAY TECH branding`);
     assert.ok(t.footer.locationValue.length > 0, `${lang} missing footer location`);
     for (const id of PORTFOLIO_CONFIG.legalPolicyIds) {
       assert.ok(t.footer.legal[id].length > 0, `${lang} missing legal label ${id}`);
@@ -140,8 +142,8 @@ test('translations use SM PLAY TECH everywhere with zero personal names, zero In
   }
 });
 
-test('typewriter state machine completes typing, pausing, deleting, and looping for SM PLAY TECH', () => {
-  const target = 'SM PLAY TECH';
+test('typewriter state machine completes typing, pausing, deleting, and looping for SKM PLAY TECH', () => {
+  const target = 'SKM PLAY TECH';
   let state: TypewriterState = { visibleLength: 0, phase: 'typing' };
 
   for (let i = 1; i < target.length; i += 1) {
@@ -174,9 +176,9 @@ test('typewriter state machine completes typing, pausing, deleting, and looping 
   assert.ok(getTypewriterDelay('pausingFull') > getTypewriterDelay('typing'));
 });
 
-test('splitTypedBrand separates SM lead and PLAY TECH monochrome accent cleanly', () => {
-  assert.deepEqual(splitTypedBrand('SM PLAY TECH', 0, 3), { lead: '', accent: '' });
-  assert.deepEqual(splitTypedBrand('SM PLAY TECH', 3, 3), { lead: 'SM ', accent: '' });
-  assert.deepEqual(splitTypedBrand('SM PLAY TECH', 7, 3), { lead: 'SM ', accent: 'PLAY' });
-  assert.deepEqual(splitTypedBrand('SM PLAY TECH', 12, 3), { lead: 'SM ', accent: 'PLAY TECH' });
+test('splitTypedBrand separates SKM lead and PLAY TECH monochrome accent cleanly', () => {
+  assert.deepEqual(splitTypedBrand('SKM PLAY TECH', 0, 4), { lead: '', accent: '' });
+  assert.deepEqual(splitTypedBrand('SKM PLAY TECH', 4, 4), { lead: 'SKM ', accent: '' });
+  assert.deepEqual(splitTypedBrand('SKM PLAY TECH', 8, 4), { lead: 'SKM ', accent: 'PLAY' });
+  assert.deepEqual(splitTypedBrand('SKM PLAY TECH', 13, 4), { lead: 'SKM ', accent: 'PLAY TECH' });
 });

@@ -3,7 +3,7 @@ import { PORTFOLIO_CONFIG } from '../config/portfolioConfig';
 import { TRANSLATIONS } from '../i18n/translations';
 
 /**
- * Generates and automatically downloads a pure monochrome SM PLAY TECH product & tech profile PDF.
+ * Generates and automatically downloads a pure monochrome SKM PLAY TECH product & tech profile PDF.
  */
 export function downloadPortfolioResumePdf(): void {
   const doc = new jsPDF({
@@ -69,7 +69,7 @@ export function downloadPortfolioResumePdf(): void {
   };
 
   // Featured Products First
-  addSectionTitle('SM PLAY TECH Products');
+  addSectionTitle('SKM PLAY TECH Products');
   for (const project of PORTFOLIO_CONFIG.projects) {
     ensureSpace(24);
     const pCopy = en.projects.items[project.id];
@@ -115,8 +115,8 @@ export function downloadPortfolioResumePdf(): void {
   }
   y += 3;
 
-  // About SM PLAY TECH
-  addSectionTitle('About SM PLAY TECH');
+  // About SKM PLAY TECH
+  addSectionTitle('About SKM PLAY TECH');
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.8);
   doc.setTextColor(50, 50, 50);
