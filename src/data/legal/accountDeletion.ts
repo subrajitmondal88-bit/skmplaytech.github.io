@@ -74,8 +74,8 @@ export const ACCOUNT_DELETION_DOCUMENT: LegalPageDocument = {
       number: 3,
       title: 'Website-Based Deletion Request',
       paragraphs: [
-        `If you no longer have the ${C.appName} application installed or cannot log in on your device, use the form below to prepare and submit a website-based account deletion request.`,
-        `Transparency notice: Submitting this form transmits a deletion request only when our verified backend deletion endpoint is connected and active. Until that endpoint is connected, this form validates your details honestly and will clearly tell you that your request has NOT yet been processed automatically.`,
+        `If you no longer have the ${C.appName} application installed or cannot log in on your device, fill out the form below to send your account deletion request directly to our support inbox (${C.supportEmail}).`,
+        `Once submitted, our team verifies account ownership using your registered email, mobile number, and username, and processes eligible account deletion within ${C.deletionProcessingTimeline}.`,
       ],
       includeDeletionForm: true,
     },
@@ -126,8 +126,8 @@ export const ACCOUNT_DELETION_DOCUMENT: LegalPageDocument = {
       bullets: [
         'Legal and regulatory compliance: Records required to be maintained under Indian law (such as tax/billing records under GST or accounting laws, or lawful preservation orders from courts or law enforcement).',
         'Safety, fraud, and ban enforcement: Limited records of safety reports, policy violations, or account-ban identifiers where necessary to prevent abusive or banned users from re-registering and harming the community.',
-        'Dispute resolution and transaction history: Payment transaction references, chargeback records, or refund history needed to resolve billing disputes.',
-        `Encrypted/archived system backups: Residual copies in routine disaster-recovery backups are overwritten automatically in accordance with our verified retention schedule (${C.dataRetentionPeriod}) and are not restored to active profiles.`,
+        'Dispute resolution and transaction history: Payment transaction references, chargeback records, or billing history needed to resolve disputes.',
+        `Encrypted/archived system backups: Residual copies in routine disaster-recovery backups are overwritten automatically in accordance with our retention schedule (${C.dataRetentionPeriod}) and are not restored to active profiles.`,
       ],
     },
     {
@@ -135,8 +135,8 @@ export const ACCOUNT_DELETION_DOCUMENT: LegalPageDocument = {
       number: 8,
       title: 'How Long Does Deletion Take?',
       paragraphs: [
-        `After your deletion request is received and your identity is verified, account deactivation and removal from active discovery occur promptly, and full deletion/anonymization of eligible personal data is completed within our verified processing window: ${C.deletionProcessingTimeline}.`,
-        `Exact timelines depend on system verification queues and routine backup rotation cycles, and will be updated with verified operational figures prior to public launch.`,
+        `After your deletion request is received and your identity is verified, account deactivation and removal from active discovery occur promptly, and full deletion/anonymization of eligible personal data is completed within ${C.deletionProcessingTimeline}.`,
+        `Exact completion timing within that window depends on verification checks and routine backup rotation cycles.`,
       ],
     },
     {
@@ -144,7 +144,7 @@ export const ACCOUNT_DELETION_DOCUMENT: LegalPageDocument = {
       number: 9,
       title: 'Can a Deletion Request Be Cancelled?',
       paragraphs: [
-        `If a grace period is enabled before final permanent deletion—[GRACE_PERIOD_IF_APPLICABLE_OR_IMMEDIATE_EXECUTION]—you may be able to cancel a pending request by logging back in or contacting ${C.supportEmail} before the deletion is finalized.`,
+        `If your account deletion request is still pending processing within the ${C.deletionProcessingTimeline} window, you may contact ${C.supportEmail} from your registered email address to ask whether deletion can still be halted.`,
         `Once permanent deletion has been executed, the account and deleted personal data cannot be recovered or restored. If you wish to return to ${C.appName} later, you would need to register a brand-new account.`,
       ],
     },

@@ -214,7 +214,7 @@ export const TERMS_AND_CONDITIONS_DOCUMENT: LegalPageDocument = {
       title: 'Limitation of Liability',
       paragraphs: [
         `To the maximum extent permitted by applicable law, ${C.legalCompanyName}, its directors, officers, employees, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages—including loss of data, emotional distress, or damages arising out of your online or offline interactions with other users.`,
-        `Nothing in these Terms excludes or limits any liability that cannot lawfully be excluded or limited under applicable Indian law, including mandatory statutory rights under the Consumer Protection Act, 2019 where applicable. To the extent liability may be lawfully capped, our aggregate liability relating to your use of ${C.appName} shall be limited as permitted by law and verified by legal counsel prior to publication: [LIABILITY_CAP_TO_BE_CONFIRMED_BY_LEGAL_COUNSEL].`,
+        `Nothing in these Terms excludes or limits any liability that cannot lawfully be excluded or limited under applicable Indian law, including mandatory statutory rights under the Consumer Protection Act, 2019 where applicable. To the extent liability may be lawfully capped, our aggregate liability relating to your use of ${C.appName} shall be limited to the maximum extent permitted by applicable law.`,
       ],
     },
     {

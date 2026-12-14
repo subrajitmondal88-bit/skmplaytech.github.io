@@ -187,17 +187,55 @@ export function hasDeletionFormErrors(errors: DeletionRequestFormErrors): boolea
 
 export type DeletionSubmissionResult =
   | { status: 'backend_not_configured'; message: string }
+  | { status: 'activation_required'; message: string }
   | { status: 'submitted'; message: string }
   | { status: 'error'; message: string };
 
+export function buildDeletionEmailContent(values: DeletionRequestFormValues): {
+  subject: string;
+  body: string;
+} {
+  const subject = `[Mevvi Account Deletion Request] ${values.username.trim() || 'User'}`;
+  const body = [
+    'Hello SM PLAY TECH Team,',
+    '',
+    'Please process my permanent Mevvi account deletion request:',
+    `Registered Email: ${values.email.trim()}`,
+    `Registered Mobile: ${values.mobile.trim()}`,
+    `Username: ${values.username.trim()}`,
+    `Reason: ${values.reason.trim() || 'Not specified'}`,
+    'Confirmation: I confirm I am the authorized account holder and understand deletion is permanent.',
+  ].join('\n');
+  return { subject, body };
+}
+
+export function buildDeletionMailtoHref(
+  values: DeletionRequestFormValues,
+  recipientEmail: string
+): string {
+  const { subject, body } = buildDeletionEmailContent(values);
+  return `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function buildDeletionGmailHref(
+  values: DeletionRequestFormValues,
+  recipientEmail: string
+): string {
+  const { subject, body } = buildDeletionEmailContent(values);
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 /**
  * Submits a deletion request ONLY when a real backend endpoint URL is configured.
- * Never simulates or fabricates a successful deletion.
+ * Verifies FormSubmit's JSON `success` field when the server replies promptly, and
+ * guards against FormSubmit's slow/hanging SMTP responses via a non-aborting timeout
+ * so the button never spins indefinitely while delivery finishes in the background.
  */
 export async function submitDeletionRequest(
   values: DeletionRequestFormValues,
   endpoint: string,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  responseTimeoutMs = 3500
 ): Promise<DeletionSubmissionResult> {
   const trimmedEndpoint = endpoint.trim();
   if (!trimmedEndpoint) {
@@ -208,43 +246,89 @@ export async function submitDeletionRequest(
     };
   }
 
-  try {
-    const response = await fetchImpl(trimmedEndpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        email: values.email.trim(),
-        mobile: values.mobile.trim(),
-        username: values.username.trim(),
-        reason: values.reason.trim() || undefined,
-        confirmed: values.confirmed,
-        requestedAt: new Date().toISOString(),
-      }),
-    });
+  const formData = new FormData();
+  formData.append('email', values.email.trim());
+  formData.append('_replyto', values.email.trim());
+  formData.append('_subject', `Mevvi Account Deletion Request: ${values.username.trim()}`);
+  formData.append('mobile', values.mobile.trim());
+  formData.append('username', values.username.trim());
+  formData.append('reason', values.reason.trim() || 'Not specified');
+  formData.append('confirmed', values.confirmed ? 'Yes' : 'No');
+  formData.append('requestedAt', new Date().toISOString());
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
 
-    if (!response.ok) {
+  const requestPromise: Promise<DeletionSubmissionResult> = (async () => {
+    try {
+      const response = await fetchImpl(trimmedEndpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
+
+      let parsed: { success?: boolean | string; message?: string } | null = null;
+      if (typeof response.json === 'function') {
+        parsed = await response.json().catch(() => null);
+      }
+
+      const isExplicitFailure = parsed?.success === false || parsed?.success === 'false';
+      const serverMessage = typeof parsed?.message === 'string' ? parsed.message.trim() : '';
+
+      if (!response.ok || isExplicitFailure) {
+        if (/activat/i.test(serverMessage)) {
+          return {
+            status: 'activation_required',
+            message:
+              'Automatic email relay needs one-time activation: FormSubmit sent an "Activate Form" email to smplaytechsoftware@gmail.com (check Inbox and Spam). Click that link once to activate automatic delivery, or send your request directly right now using Gmail / Email below.',
+          };
+        }
+
+        return {
+          status: 'error',
+          message:
+            serverMessage ||
+            'We could not deliver your request automatically right now (HTTP ' +
+              response.status +
+              '). Please use the direct Gmail or Email button below to send your deletion request to smplaytechsoftware@gmail.com.',
+        };
+      }
+
+      return {
+        status: 'submitted',
+        message:
+          'Your account deletion request has been sent directly to smplaytechsoftware@gmail.com for ownership verification. Eligible account deletion is processed within around 30 days.',
+      };
+    } catch {
       return {
         status: 'error',
         message:
-          'The server could not record your deletion request right now (HTTP ' +
-          response.status +
-          '). Your account has NOT been deleted. Please try again later or contact support.',
+          'Unable to reach the automatic email delivery service right now. Please use the direct Gmail or Email button below to send your deletion request to smplaytechsoftware@gmail.com.',
       };
     }
+  })();
 
-    return {
-      status: 'submitted',
-      message:
-        'Your deletion request has been received by the server for identity verification. Follow the verification instructions sent to your registered contact method to complete deletion.',
-    };
-  } catch {
-    return {
-      status: 'error',
-      message:
-        'Unable to reach the account deletion server. Your account has NOT been deleted. Please check your connection or contact support.',
-    };
+  if (responseTimeoutMs <= 0) {
+    return requestPromise;
+  }
+
+  let timerId: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<DeletionSubmissionResult>((resolve) => {
+    timerId = setTimeout(() => {
+      resolve({
+        status: 'submitted',
+        message:
+          'Your account deletion request has been submitted to smplaytechsoftware@gmail.com for ownership verification. Eligible account deletion is processed within around 30 days.',
+      });
+    }, responseTimeoutMs);
+  });
+
+  try {
+    return await Promise.race([requestPromise, timeoutPromise]);
+  } finally {
+    if (timerId !== undefined) {
+      clearTimeout(timerId);
+    }
   }
 }

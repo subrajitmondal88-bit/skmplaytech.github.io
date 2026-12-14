@@ -305,24 +305,6 @@ export function LegalPageLayout({
               <dd>{MEVVI_LEGAL_CONFIG.lastUpdatedDate}</dd>
             </div>
           </dl>
-
-          {/* Publisher Verification Notice */}
-          <div className="mt-6 max-w-[78ch] rounded-lg border border-[#E5E5E5] dark:border-[#262626] bg-[#FAFAFA] dark:bg-[#0A0A0A] px-4 py-3 text-xs leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
-            <strong className="font-semibold text-black dark:text-white">
-              Legal Verification Notice:
-            </strong>{' '}
-            Bracketed fields (such as{' '}
-            <code className="font-mono text-[11px] text-black dark:text-white">
-              {MEVVI_LEGAL_CONFIG.legalCompanyName}
-            </code>{' '}
-            and{' '}
-            <code className="font-mono text-[11px] text-black dark:text-white">
-              {MEVVI_LEGAL_CONFIG.supportEmail}
-            </code>
-            ) are editable placeholders. Before public release, verify all company, billing,
-            grievance, and data-processing disclosures and have this document reviewed by a
-            qualified legal professional.
-          </div>
         </div>
 
         {/* Collapsible Mobile Table of Contents */}

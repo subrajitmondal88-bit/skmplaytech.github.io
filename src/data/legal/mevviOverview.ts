@@ -9,14 +9,14 @@ export const MEVVI_PRODUCT_OVERVIEW = {
     'A social discovery, friendship, and dating platform designed by SM PLAY TECH to help adults meet new people, make genuine friends, and build meaningful relationships.',
   summaryParagraphs: [
     `${C.appName} is built with a straightforward purpose: giving adults (18+) a calm, respectful, and thoughtfully designed space to discover new people, start real conversations, and form lasting friendships or meaningful relationships.`,
-    `Designed for ${C.platforms}, ${C.appName} focuses initially on users in ${C.primaryMarket} with the flexibility to expand internationally. From authentic profiles and interest-based discovery to built-in reporting, blocking, and transparent account deletion tools, every core flow prioritizes clarity and user comfort.`,
+    `Built for ${C.platforms}, ${C.appName} is designed for users around the ${C.primaryMarket.toLowerCase()}. From authentic profiles and interest-based discovery to built-in reporting, blocking, and transparent account deletion tools, every core flow prioritizes clarity and user comfort.`,
   ],
   quickFacts: [
     { label: 'Application Name', value: 'Mevvi (Make Friend Online)' },
     { label: 'Category', value: C.appCategory },
     { label: 'Developer / Brand', value: C.brandName },
     { label: 'Platforms', value: C.platforms },
-    { label: 'Target Market', value: 'India (with potential international expansion)' },
+    { label: 'Target Market', value: 'World' },
     { label: 'Eligibility', value: 'Strictly Adults Aged 18+ Years' },
   ],
   coreFeatures: [
@@ -52,9 +52,9 @@ export const MEVVI_PRODUCT_OVERVIEW = {
     },
     {
       index: '06',
-      title: 'Android App & Web Presence',
+      title: 'Dedicated Android Experience',
       description:
-        'Built with modern cross-platform engineering for fast, responsive access across Android smartphones alongside web-accessible legal and account resources.',
+        'Built specifically for Android smartphones with fast, responsive mobile performance, smooth navigation, and dedicated legal and account deletion resources.',
     },
   ],
   howItWorks: [
@@ -92,7 +92,7 @@ export const MEVVI_PRODUCT_OVERVIEW = {
   legalDirectory: [
     {
       route: LEGAL_ROUTES[0],
-      sectionsCount: '16 Sections',
+      sectionsCount: '15 Sections',
       summary:
         'Explains what personal data Mevvi collects, public vs. private visibility, messaging privacy, permissions, retention, and Indian privacy rights.',
     },

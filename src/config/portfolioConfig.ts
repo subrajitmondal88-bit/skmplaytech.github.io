@@ -32,7 +32,7 @@ export const PORTFOLIO_CONFIG = {
   site: {
     brandName: 'SM PLAY TECH',
     monogram: 'SM',
-    location: 'India',
+    location: 'Nadia, West Bengal, India - 741257',
   },
 
   company: {

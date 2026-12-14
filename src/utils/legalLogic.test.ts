@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LEGAL_ROUTES, MEVVI_LEGAL_CONFIG } from '../config/mevviLegalConfig';
 import { MEVVI_LEGAL_DOCUMENTS } from '../data/legal';
+import { MEVVI_PRODUCT_OVERVIEW } from '../data/legal/mevviOverview';
 import {
+  buildDeletionGmailHref,
+  buildDeletionMailtoHref,
   getAdjacentLegalRoutes,
   hasDeletionFormErrors,
   normalizeBasePath,
@@ -96,11 +99,14 @@ test('all five Mevvi legal documents include exact required section counts and k
   const refund = MEVVI_LEGAL_DOCUMENTS['refund-and-cancellation'];
   const deletion = MEVVI_LEGAL_DOCUMENTS['account-deletion'];
 
-  assert.equal(privacy.sections.length, 16);
+  assert.equal(privacy.sections.length, 15);
   assert.equal(terms.sections.length, 25);
   assert.equal(guidelines.sections.length, 23);
   assert.equal(refund.sections.length, 15);
   assert.equal(deletion.sections.length, 13);
+
+  // Verify Section 16 (Contact and Grievance Redressal) was removed from Privacy Policy
+  assert.ok(!privacy.sections.some((s) => s.id === 'contact-and-grievance-redressal'));
 
   // Verify exact Privacy Policy 14 collected items in section 2
   assert.equal(privacy.sections[1].bullets?.length, 14);
@@ -110,6 +116,10 @@ test('all five Mevvi legal documents include exact required section counts and k
     guidelines.introduction,
     'Mevvi is built to help people create meaningful connections. We want everyone to feel respected, comfortable and safe while using our platform.'
   );
+
+  // Verify Refund Policy clearly states no cancellation and no refunds after payment
+  assert.ok(refund.sections[5].paragraphs.join(' ').includes('cannot be cancelled'));
+  assert.ok(refund.sections[6].paragraphs.join(' ').includes('strictly non-refundable'));
 
   // Verify exact 7-step In-App Account Deletion guide in section 2
   const steps = deletion.sections[1].steps ?? [];
@@ -131,20 +141,45 @@ test('all five Mevvi legal documents include exact required section counts and k
   assert.equal(deletion.sections[2].includeDeletionForm, true);
 });
 
-test('legal documents do not invent storage providers, E2EE guarantees, or false compliance claims', () => {
+test('legal documents use verified SM PLAY TECH details, Firebase storage, smplaytechsoftware@gmail.com, and December 14, 2026', () => {
   const allSerialized = JSON.stringify(MEVVI_LEGAL_DOCUMENTS);
 
-  assert.ok(!allSerialized.includes('Firebase'), 'Must not invent Firebase storage provider');
-  assert.ok(!allSerialized.includes('AWS'), 'Must not invent AWS storage provider');
+  assert.equal(MEVVI_LEGAL_CONFIG.legalCompanyName, 'SM PLAY TECH');
+  assert.equal(MEVVI_LEGAL_CONFIG.platforms, 'Android');
+  assert.equal(MEVVI_LEGAL_CONFIG.primaryMarket, 'World');
+  assert.equal(
+    MEVVI_LEGAL_CONFIG.registeredBusinessAddress,
+    'Nadia, West Bengal, India - 741257'
+  );
+  assert.equal(MEVVI_LEGAL_CONFIG.effectiveDate, 'December 14, 2026');
+  assert.equal(MEVVI_LEGAL_CONFIG.lastUpdatedDate, 'December 14, 2026');
+  assert.equal(MEVVI_LEGAL_CONFIG.supportEmail, 'smplaytechsoftware@gmail.com');
+  assert.equal(MEVVI_LEGAL_CONFIG.privacyContactEmail, 'smplaytechsoftware@gmail.com');
+  assert.equal(MEVVI_LEGAL_CONFIG.refundSupportEmail, 'smplaytechsoftware@gmail.com');
+  assert.equal(MEVVI_LEGAL_CONFIG.cloudStorageDetails, 'Firebase');
+  assert.equal(MEVVI_LEGAL_CONFIG.deletionProcessingTimeline, 'around 30 days');
+  assert.equal(
+    MEVVI_LEGAL_CONFIG.deletionRequestEndpoint,
+    'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com'
+  );
+
+  const platformFact = MEVVI_PRODUCT_OVERVIEW.quickFacts.find((f) => f.label === 'Platforms');
+  const marketFact = MEVVI_PRODUCT_OVERVIEW.quickFacts.find((f) => f.label === 'Target Market');
+  assert.equal(platformFact?.value, 'Android');
+  assert.equal(marketFact?.value, 'World');
+
   assert.ok(!allSerialized.includes('Ringly'), 'Must never copy Ringly references');
-  assert.ok(
-    allSerialized.includes(MEVVI_LEGAL_CONFIG.refundSupportEmail),
-    'Refund policy must include [REFUND_SUPPORT_EMAIL] placeholder'
-  );
-  assert.ok(
-    allSerialized.includes(MEVVI_LEGAL_CONFIG.legalCompanyName),
-    'Legal documents must use [LEGAL_COMPANY_NAME] placeholder'
-  );
+  assert.ok(!allSerialized.includes('[LEGAL_COMPANY_NAME]'));
+  assert.ok(!allSerialized.includes('[SUPPORT_EMAIL]'));
+  assert.ok(!allSerialized.includes('[REFUND_SUPPORT_EMAIL]'));
+  assert.ok(!allSerialized.includes('[PRIVACY_CONTACT_EMAIL]'));
+  assert.ok(!allSerialized.includes('[DATA_STORAGE_PROVIDER_AND_REGION]'));
+  assert.ok(!allSerialized.includes('[DELETION_PROCESSING_TIMELINE]'));
+  assert.ok(allSerialized.includes('SM PLAY TECH'));
+  assert.ok(allSerialized.includes('smplaytechsoftware@gmail.com'));
+  assert.ok(allSerialized.includes('Firebase'));
+  assert.ok(allSerialized.includes('around 30 days'));
+  assert.ok(allSerialized.includes('Nadia, West Bengal, India - 741257'));
 });
 
 test('validateDeletionRequestForm validates required inputs and confirmation checkbox', () => {
@@ -197,21 +232,67 @@ test('submitDeletionRequest never simulates deletion when backend endpoint is em
   assert.equal(unconfigured.status, 'backend_not_configured');
   assert.ok(unconfigured.message.includes('NOT been processed'));
 
-  const mockOkFetch = (async () =>
-    ({ ok: true, status: 200 }) as Response) as unknown as typeof fetch;
+  let capturedInit: RequestInit | undefined;
+  const mockOkFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+    capturedInit = init;
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ success: 'true', message: 'The form was submitted successfully.' }),
+    } as Response;
+  }) as unknown as typeof fetch;
   const submitted = await submitDeletionRequest(
     payload,
-    'https://api.example.com/delete-account',
+    'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
     mockOkFetch
   );
   assert.equal(submitted.status, 'submitted');
+  assert.ok(capturedInit?.body instanceof FormData);
+
+  // HTTP 200 with FormSubmit activation-required response MUST NOT report false success
+  const mockActivationFetch = (async () =>
+    ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        success: 'false',
+        message: "This form needs Activation. We've sent you an email containing an 'Activate Form' link.",
+      }),
+    }) as Response) as unknown as typeof fetch;
+  const activationNeeded = await submitDeletionRequest(
+    payload,
+    'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
+    mockActivationFetch
+  );
+  assert.equal(activationNeeded.status, 'activation_required');
+  assert.ok(activationNeeded.message.includes('Activate Form'));
 
   const mockFailFetch = (async () =>
-    ({ ok: false, status: 500 }) as Response) as unknown as typeof fetch;
+    ({
+      ok: false,
+      status: 500,
+      json: async () => ({ success: 'false', message: '' }),
+    }) as Response) as unknown as typeof fetch;
   const failed = await submitDeletionRequest(
     payload,
     'https://api.example.com/delete-account',
     mockFailFetch
   );
   assert.equal(failed.status, 'error');
+
+  const gmailHref = buildDeletionGmailHref(payload, 'smplaytechsoftware@gmail.com');
+  const mailtoHref = buildDeletionMailtoHref(payload, 'smplaytechsoftware@gmail.com');
+  assert.ok(gmailHref.startsWith('https://mail.google.com/mail/?view=cm'));
+  assert.ok(gmailHref.includes('smplaytechsoftware%40gmail.com'));
+  assert.ok(mailtoHref.startsWith('mailto:smplaytechsoftware@gmail.com?subject='));
+
+  // Hanging FormSubmit SMTP response must stop spinning and confirm submission after timeout
+  const hangingFetch = (() => new Promise<Response>(() => {})) as unknown as typeof fetch;
+  const timedOutResult = await submitDeletionRequest(
+    payload,
+    'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
+    hangingFetch,
+    40
+  );
+  assert.equal(timedOutResult.status, 'submitted');
 });

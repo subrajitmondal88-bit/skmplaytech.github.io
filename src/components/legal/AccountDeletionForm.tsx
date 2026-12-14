@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, Info, Loader2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ExternalLink, Info, Loader2, Mail, Send } from 'lucide-react';
 import { MEVVI_LEGAL_CONFIG } from '../../config/mevviLegalConfig';
 import {
+  buildDeletionGmailHref,
+  buildDeletionMailtoHref,
   hasDeletionFormErrors,
   submitDeletionRequest,
   validateDeletionRequestForm,
@@ -23,6 +25,8 @@ export function AccountDeletionForm() {
   const [errors, setErrors] = useState<DeletionRequestFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<DeletionSubmissionResult | null>(null);
+  const [fallbackMailtoHref, setFallbackMailtoHref] = useState<string>('');
+  const [fallbackGmailHref, setFallbackGmailHref] = useState<string>('');
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -34,13 +38,20 @@ export function AccountDeletionForm() {
       return;
     }
 
+    const submittedValues: DeletionRequestFormValues = { ...values };
+    setFallbackMailtoHref(buildDeletionMailtoHref(submittedValues, MEVVI_LEGAL_CONFIG.supportEmail));
+    setFallbackGmailHref(buildDeletionGmailHref(submittedValues, MEVVI_LEGAL_CONFIG.supportEmail));
     setIsSubmitting(true);
+
     try {
       const submissionResult = await submitDeletionRequest(
-        values,
+        submittedValues,
         MEVVI_LEGAL_CONFIG.deletionRequestEndpoint
       );
       setResult(submissionResult);
+      if (submissionResult.status === 'submitted') {
+        setValues(INITIAL_VALUES);
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -63,8 +74,12 @@ export function AccountDeletionForm() {
           Website-Based Account Deletion Request
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
-          Provide the exact details associated with your {MEVVI_LEGAL_CONFIG.appName} account so our
-          verification team can confirm ownership.
+          Provide the exact details associated with your {MEVVI_LEGAL_CONFIG.appName} account. Your
+          request is sent directly to{' '}
+          <span className="font-medium text-black dark:text-white">
+            {MEVVI_LEGAL_CONFIG.supportEmail}
+          </span>{' '}
+          so our verification team can confirm ownership.
         </p>
       </div>
 
@@ -208,8 +223,8 @@ export function AccountDeletionForm() {
             />
             <span className="text-sm leading-relaxed text-[#262626] dark:text-[#D4D4D4]">
               I confirm that I am the authorized holder of this {MEVVI_LEGAL_CONFIG.appName}{' '}
-              account, understand that account deletion may be permanent and irreversible once
-              completed, and understand that active subscriptions must be cancelled separately.
+              account and understand that account deletion is permanent and irreversible once
+              completed.
             </span>
           </label>
           {errors.confirmed && (
@@ -229,8 +244,12 @@ export function AccountDeletionForm() {
             disabled={isSubmitting}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-black dark:bg-white px-5 py-2.5 text-sm font-semibold text-white dark:text-black hover:opacity-85 disabled:opacity-50 transition-opacity cursor-pointer"
           >
-            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            Submit deletion request
+            {isSubmitting ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Send className="h-4 w-4" aria-hidden="true" />
+            )}
+            {isSubmitting ? 'Sending...' : 'Submit deletion request'}
           </button>
 
           {result && (
@@ -243,16 +262,20 @@ export function AccountDeletionForm() {
               }}
               className="inline-flex items-center justify-center rounded-lg border border-[#D4D4D4] dark:border-[#333333] px-4 py-2.5 text-sm font-medium text-[#404040] dark:text-[#D4D4D4] hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white transition-colors cursor-pointer"
             >
-              Clear form
+              Reset form
             </button>
           )}
         </div>
 
         {result && (
           <div
-            role={result.status === 'error' ? 'alert' : 'status'}
+            role={
+              result.status === 'error' || result.status === 'activation_required'
+                ? 'alert'
+                : 'status'
+            }
             aria-live="polite"
-            className="rounded-lg border border-black dark:border-white bg-white dark:bg-black p-4"
+            className="rounded-lg border border-black dark:border-white bg-white dark:bg-black p-4 space-y-3"
           >
             <div className="flex items-start gap-3">
               {result.status === 'submitted' ? (
@@ -274,16 +297,44 @@ export function AccountDeletionForm() {
               <div className="space-y-1.5">
                 <p className="text-sm font-semibold text-black dark:text-white">
                   {result.status === 'submitted'
-                    ? 'Deletion request received for verification'
-                    : result.status === 'backend_not_configured'
-                      ? 'Backend endpoint not yet connected — request not processed'
-                      : 'Unable to submit deletion request'}
+                    ? 'Submit Success'
+                    : result.status === 'activation_required'
+                      ? 'One-Time Inbox Activation Required'
+                      : result.status === 'backend_not_configured'
+                        ? 'Backend endpoint not configured'
+                        : 'Send directly via Gmail or Email'}
                 </p>
                 <p className="text-sm leading-relaxed text-[#404040] dark:text-[#C7C7C7]">
                   {result.message}
                 </p>
               </div>
             </div>
+
+            {(result.status === 'error' || result.status === 'activation_required') &&
+              (fallbackGmailHref || fallbackMailtoHref) && (
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  {fallbackGmailHref && (
+                    <a
+                      href={fallbackGmailHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-black text-white dark:bg-white dark:text-black px-4 py-2 text-xs font-semibold hover:opacity-85 transition-opacity"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Send via Gmail ({MEVVI_LEGAL_CONFIG.supportEmail})</span>
+                    </a>
+                  )}
+                  {fallbackMailtoHref && (
+                    <a
+                      href={fallbackMailtoHref}
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#D4D4D4] dark:border-[#333333] px-4 py-2 text-xs font-semibold text-black dark:text-white hover:border-black dark:hover:border-white transition-colors"
+                    >
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Open Email App</span>
+                    </a>
+                  )}
+                </div>
+              )}
           </div>
         )}
       </form>

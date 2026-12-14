@@ -10,15 +10,15 @@ const C = MEVVI_LEGAL_CONFIG;
 export const PRIVACY_POLICY_DOCUMENT: LegalPageDocument = {
   meta: routeMeta,
   title: 'Privacy Policy',
-  introduction: `This Privacy Policy explains how ${C.legalCompanyName} ("we", "us", or "our") collects, uses, stores, processes, shares, and protects personal information when you use ${C.appName} (our ${C.appCategory.toLowerCase()} ${C.platforms}). We are committed to being transparent about how your personal data is handled and how you can exercise control over your privacy.`,
+  introduction: `This Privacy Policy explains how ${C.legalCompanyName} ("we", "us", or "our") collects, uses, stores, processes, shares, and protects personal information when you use ${C.appName} (our ${C.appCategory.toLowerCase()} ${C.platforms} application). We are committed to being transparent about how your personal data is handled and how you can exercise control over your privacy.`,
   sections: [
     {
       id: 'introduction',
       number: 1,
       title: 'Introduction',
       paragraphs: [
-        `${C.appName} is a friendship and dating platform designed to help adults discover new people, build friendships, and form meaningful connections across our Android application and website. Our initial target market is ${C.primaryMarket}, with the possibility of expanding internationally in the future.`,
-        `This Privacy Policy applies to all personal information processed by ${C.legalCompanyName} in connection with your ${C.appName} account, profile, communications, website visits, and customer support requests. It is drafted with consideration of applicable Indian laws, including the Information Technology Act, 2000 (and applicable rules notified thereunder) and the Digital Personal Data Protection Act, 2023 (to the extent notified and brought into force).`,
+        `${C.appName} is a friendship and dating platform designed to help adults around the world discover new people, build friendships, and form meaningful connections on our ${C.platforms} application.`,
+        `This Privacy Policy applies to all personal information processed by ${C.legalCompanyName} in connection with your ${C.appName} account, profile, communications, and customer support requests. It is drafted with consideration of applicable Indian laws, including the Information Technology Act, 2000 (and applicable rules notified thereunder) and the Digital Personal Data Protection Act, 2023 (to the extent notified and brought into force).`,
         `By creating an account or using ${C.appName}, you acknowledge that you have read and understood this Privacy Policy. If you do not agree with the practices described here, please do not use ${C.appName}.`,
       ],
     },
@@ -117,7 +117,7 @@ export const PRIVACY_POLICY_DOCUMENT: LegalPageDocument = {
         `We do not sell your personal information. We share personal information only in limited circumstances necessary to operate ${C.appName} or fulfill legal duties:`,
       ],
       bullets: [
-        `Infrastructure and service providers: We may engage trusted third-party providers for hosting, data storage (${C.cloudStorageDetails}), email or SMS verification delivery, crash diagnostics, or customer support—strictly under contractual obligations to handle data solely on our instructions. Specific active processors: [LIST_VERIFIED_THIRD_PARTY_PROCESSORS_BEFORE_LAUNCH].`,
+        `Infrastructure and service providers: We may engage trusted third-party providers for hosting, data storage (${C.cloudStorageDetails}), email or SMS verification delivery, crash diagnostics, or customer support—strictly under contractual obligations to handle data solely on our instructions. Primary infrastructure and data processor: ${C.thirdPartyProcessors}.`,
         `Payment processing partners: If paid features or subscriptions are offered, billing is handled by Google Play Billing (for Android app purchases) or ${C.paymentGatewayName} (for website purchases), subject to their respective privacy policies.`,
         'Safety, fraud prevention, and legal compliance: We may disclose information when required by applicable law, court order, subpoena, or lawful government request, or when reasonably necessary to protect the safety, rights, or property of our users, the public, or Mevvi.',
         'Business transfers: In the event of a merger, acquisition, restructuring, or sale of assets, personal data may be transferred subject to confidentiality obligations and prior notice where required by law.',
@@ -137,7 +137,7 @@ export const PRIVACY_POLICY_DOCUMENT: LegalPageDocument = {
       number: 10,
       title: 'Data Storage and Security',
       paragraphs: [
-        `Personal data collected by ${C.appName} is stored using infrastructure configured at: ${C.cloudStorageDetails}. Before public launch, ${C.legalCompanyName} will verify and disclose exact server regions and hosting arrangements here.`,
+        `Personal data collected by ${C.appName} is stored using ${C.cloudStorageDetails}.`,
         `We seek to implement reasonable administrative, technical, and physical safeguards appropriate to the nature of the personal data we process to protect against unauthorized access, accidental loss, alteration, or disclosure. However, no internet transmission or electronic storage method is completely secure, and we cannot guarantee absolute security. We do not claim specific third-party security certifications unless formally obtained and verified.`,
       ],
     },
@@ -162,7 +162,7 @@ export const PRIVACY_POLICY_DOCUMENT: LegalPageDocument = {
         'Right to correction and updating: Correct inaccurate or incomplete personal information directly in your profile settings or by contacting us.',
         'Right to erasure / account deletion: Request deletion of your account and eligible personal data via the in-app deletion settings or our Account Deletion page (/account-deletion).',
         'Right to withdraw consent: Withdraw consent for optional processing (such as location permissions or promotional notifications) at any time, without affecting the lawfulness of prior processing.',
-        'Right to grievance redressal: Raise concerns or complaints with our Grievance Officer using the contact details in Section 16.',
+        `Right to support and redressal: Raise privacy questions or concerns anytime by contacting ${C.privacyContactEmail}.`,
       ],
       callout: {
         title: 'How to Submit a Data Access, Correction, or Deletion Request',
@@ -175,7 +175,7 @@ export const PRIVACY_POLICY_DOCUMENT: LegalPageDocument = {
       title: "Children's Privacy and Age Restrictions",
       paragraphs: [
         `${C.appName} is strictly intended for adults aged 18 years and older (or the higher age of legal majority in your jurisdiction, if applicable). We do not knowingly collect, solicit, or maintain personal information from anyone under 18 years of age.`,
-        `If we learn or reasonably suspect that a user is under 18, we will promptly restrict or terminate the account and delete associated personal data in accordance with applicable law. If you believe a minor has registered on ${C.appName}, please report the profile immediately in the app or notify us at ${C.privacyContactEmail} or ${C.grievanceOfficerEmail}.`,
+        `If we learn or reasonably suspect that a user is under 18, we will promptly restrict or terminate the account and delete associated personal data in accordance with applicable law. If you believe a minor has registered on ${C.appName}, please report the profile immediately in the app or notify us at ${C.privacyContactEmail}.`,
       ],
     },
     {
@@ -183,8 +183,8 @@ export const PRIVACY_POLICY_DOCUMENT: LegalPageDocument = {
       number: 14,
       title: 'International Data Transfers',
       paragraphs: [
-        `${C.appName} is initially launched for users in ${C.primaryMarket}, with potential future availability in international markets. Depending on our verified hosting providers (${C.cloudStorageDetails}) and service partners, your personal information may be processed in India or transferred to jurisdictions outside your state or country of residence.`,
-        `Whenever cross-border data transfers occur, we will comply with applicable Indian data protection restrictions and take reasonable steps to ensure that transferred data remains protected under appropriate contractual and technical safeguards.`,
+        `${C.appName} serves users worldwide. Because we use ${C.cloudStorageDetails}, your personal information may be processed in India or transferred to servers located outside your state or country of residence.`,
+        `Whenever cross-border data transfers occur, we will comply with applicable data protection restrictions and take reasonable steps to ensure that transferred data remains protected under appropriate contractual and technical safeguards.`,
       ],
     },
     {
@@ -194,25 +194,6 @@ export const PRIVACY_POLICY_DOCUMENT: LegalPageDocument = {
       paragraphs: [
         `We may update this Privacy Policy periodically to reflect changes in our features, operational practices, service providers, or applicable legal requirements. When we make updates, we will revise the "Last Updated" date at the top of this page and, for material changes, provide reasonable notice through the ${C.appName} app, website, or your registered email address where appropriate.`,
         `Continued use of ${C.appName} after an updated Privacy Policy takes effect indicates your acknowledgement of the revised policy to the extent permitted by law.`,
-      ],
-    },
-    {
-      id: 'contact-and-grievance-redressal',
-      number: 16,
-      title: 'Contact and Grievance Redressal',
-      paragraphs: [
-        `If you have questions about this Privacy Policy, wish to exercise your privacy rights, or need to raise a grievance under applicable Indian law (including the Information Technology Act, 2000, applicable IT Rules, or applicable provisions of the Digital Personal Data Protection Act, 2023), please contact us using the details below:`,
-      ],
-      bullets: [
-        `Entity / Operator Name: ${C.legalCompanyName}`,
-        `Registered Business Address: ${C.registeredBusinessAddress}`,
-        `Privacy Inquiries Email: ${C.privacyContactEmail}`,
-        `General Support Email: ${C.supportEmail}`,
-        `Grievance Officer Name: ${C.grievanceOfficerName}`,
-        `Grievance Officer Email: ${C.grievanceOfficerEmail}`,
-        `Grievance Officer Postal Address: ${C.grievanceOfficerAddress}`,
-        `Expected Acknowledgement Timeframe: ${C.grievanceAcknowledgementTime} (subject to applicable statutory timelines)`,
-        `Expected Resolution Timeframe: ${C.grievanceResolutionTime} (subject to applicable statutory timelines)`,
       ],
     },
   ],

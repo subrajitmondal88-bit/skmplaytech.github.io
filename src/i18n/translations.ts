@@ -454,7 +454,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       rights: 'All rights reserved.',
       backToTop: 'Back to top',
       locationLabel: 'Location',
-      locationValue: 'India',
+      locationValue: 'Nadia, West Bengal, India - 741257',
       legalHeading: 'Legal & Policies',
       closePolicy: 'Close',
       legal: {
@@ -739,7 +739,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       rights: 'সর্বস্বত্ব সংরক্ষিত।',
       backToTop: 'উপরে ফিরে যান',
       locationLabel: 'অবস্থান',
-      locationValue: 'ভারত (India)',
+      locationValue: 'নদিয়া, পশ্চিমবঙ্গ, ভারত - 741257',
       legalHeading: 'নীতিমালা ও শর্তাবলী',
       closePolicy: 'বন্ধ করুন',
       legal: {
@@ -1024,7 +1024,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       rights: 'सर्वाधिकार सुरक्षित।',
       backToTop: 'ऊपर जाएं',
       locationLabel: 'स्थान',
-      locationValue: 'भारत (India)',
+      locationValue: 'नादिया, पश्चिम बंगाल, भारत - 741257',
       legalHeading: 'नीतियाँ और शर्तें',
       closePolicy: 'बंद करें',
       legal: {

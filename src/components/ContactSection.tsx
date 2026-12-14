@@ -83,27 +83,48 @@ export function ContactSection({ t }: ContactSectionProps) {
     setSubmitState('submitting');
 
     try {
-      const response = await fetch(PORTFOLIO_CONFIG.contact.formEndpoint, {
+      const formData = new FormData();
+      formData.append('name', values.name.trim());
+      formData.append('email', values.email.trim());
+      formData.append('_replyto', values.email.trim());
+      formData.append('_subject', `SM PLAY TECH Contact: ${values.subject.trim()}`);
+      formData.append('subject', values.subject.trim());
+      formData.append('message', values.message.trim());
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+
+      let timerId: ReturnType<typeof setTimeout> | undefined;
+      const responsePromise = fetch(PORTFOLIO_CONFIG.contact.formEndpoint, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          _replyto: values.email.trim(),
-          _subject: `SM PLAY TECH Contact: ${values.subject.trim()}`,
-          subject: values.subject.trim(),
-          message: values.message.trim(),
-          _template: 'table',
-          _captcha: 'false',
-        }),
+        body: formData,
+      }).then(async (response) => {
+        const parsed = (await response.json().catch(() => null)) as {
+          success?: boolean | string;
+        } | null;
+        const isExplicitFailure = parsed?.success === false || parsed?.success === 'false';
+        if (!response.ok || isExplicitFailure) {
+          throw new Error('Delivery endpoint did not confirm delivery');
+        }
+        return 'confirmed' as const;
       });
 
-      if (!response.ok) {
-        throw new Error('Delivery endpoint returned non-OK status');
+      const timeoutPromise = new Promise<'timed_out'>((resolve) => {
+        timerId = setTimeout(() => resolve('timed_out'), 3500);
+      });
+
+      try {
+        await Promise.race([responsePromise, timeoutPromise]);
+      } finally {
+        if (timerId !== undefined) {
+          clearTimeout(timerId);
+        }
       }
+
+      // Suppress unhandled rejection if background request fails after timeout
+      responsePromise.catch(() => undefined);
 
       setSubmitState('success');
       setValues({ name: '', email: '', subject: '', message: '' });

@@ -35,8 +35,8 @@ export const REFUND_AND_CANCELLATION_DOCUMENT: LegalPageDocument = {
       number: 3,
       title: 'Subscription Plans',
       paragraphs: [
-        `Where recurring subscription plans are offered on ${C.appName}, the exact plan duration, included benefits, pricing, and renewal schedule are shown on the purchase confirmation screen before you authorize payment: [ACTIVE_SUBSCRIPTION_PLANS_AND_BILLING_CYCLES_IF_APPLICABLE].`,
-        `We reserve the right to update plan pricing or feature packages in the future. Any price change affecting an active recurring subscription will be communicated in advance in accordance with Google Play Billing rules, website payment partner rules, and applicable Indian consumer protection laws.`,
+        `Where subscription plans or paid features are offered on ${C.appName}, the exact plan duration, included benefits, pricing, and applicable taxes are displayed clearly on the checkout screen before you confirm payment.`,
+        `Please review your selected plan and amount carefully before paying, because completed payments are final and cannot be cancelled or refunded.`,
       ],
     },
     {
@@ -63,29 +63,23 @@ export const REFUND_AND_CANCELLATION_DOCUMENT: LegalPageDocument = {
     {
       id: 'how-to-cancel-a-subscription',
       number: 6,
-      title: 'How to Cancel a Subscription',
+      title: 'Cancellation Policy (No Cancellation After Payment)',
       paragraphs: [
-        `Cancelling a subscription stops future automatic renewals. Cancellation is separate from a refund request—cancelling a subscription does NOT automatically entitle you to a refund for the current or past billing period. After cancellation, you typically retain access to paid subscription benefits until the end of your current already-paid billing cycle.`,
-      ],
-      bullets: [
-        'For Android purchases made via Google Play: Open the Google Play Store app on your Android device -> tap your profile icon -> select "Payments & subscriptions" -> tap "Subscriptions" -> select Mevvi -> tap "Cancel subscription" and follow the on-screen instructions.',
-        `For purchases made directly on the Mevvi website (if enabled): Sign in to your Mevvi account on the website -> open Account or Subscription Settings -> select "Cancel Subscription" -> confirm cancellation before the next renewal date, or contact ${C.refundSupportEmail} before renewal.`,
+        `Once a payment is completed on ${C.appName}, the purchase cannot be cancelled. All completed orders and paid activations are final.`,
+        `Please verify your plan details, account information, and total amount before confirming payment. If you have an auto-renewing billing mandate set up externally through Google Play, you may disable future upcoming renewals in Google Play before the next billing date, but any payment already completed cannot be cancelled.`,
       ],
       callout: {
-        title: 'Cancellation vs. Refund — Key Distinction',
-        body: 'Cancelling stops future billing cycles. Requesting a refund is a separate review process for a charge that has already occurred. Cancelling an active plan does not automatically issue a refund.',
+        title: 'All Completed Payments Are Final',
+        body: 'Once a payment is successfully completed on Mevvi, it cannot be cancelled or refunded.',
       },
     },
     {
       id: 'refund-eligibility',
       number: 7,
-      title: 'Refund Eligibility',
+      title: 'Refund Policy (No Refunds After Payment)',
       paragraphs: [
-        `Refund eligibility depends on the purchase channel (Google Play vs. Website), the nature of the digital product, and applicable statutory rights (including under the Consumer Protection Act, 2019 in India where applicable). We do not promise unconditional or automatic refunds for all purchases.`,
-      ],
-      bullets: [
-        'Google Play Purchases: Refund requests for purchases made through the Android app via Google Play Billing are governed primarily by Google Play’s official refund policies and review procedures. In most cases, you must submit your refund request directly through Google Play.',
-        'Website Purchases (if enabled): Refund requests for direct website purchases are evaluated on a case-by-case basis by Mevvi support for verifiable billing errors, duplicate charges, technical failure to deliver a purchased feature, or where required by applicable law.',
+        `Once a payment is made on ${C.appName}, it is strictly non-refundable. We do not offer refunds for completed payments, change of mind, unused time, or partial usage of any paid feature or plan.`,
+        `Before making any payment, please carefully review the feature description and pricing. The only exception is where a mandatory refund or reversal is required by applicable law or directly handled by your bank/payment partner for an uncompleted failed debit.`,
       ],
     },
     {

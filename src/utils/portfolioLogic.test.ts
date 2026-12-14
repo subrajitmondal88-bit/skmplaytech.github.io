@@ -77,7 +77,7 @@ test('site config uses SM PLAY TECH company branding, location, real email/Whats
   assert.equal(PORTFOLIO_CONFIG.site.brandName, 'SM PLAY TECH');
   assert.equal(PORTFOLIO_CONFIG.company.name, 'SM PLAY TECH');
   assert.ok(!JSON.stringify(PORTFOLIO_CONFIG).includes('photo_6303148022426177136'));
-  assert.equal(PORTFOLIO_CONFIG.site.location, 'India');
+  assert.equal(PORTFOLIO_CONFIG.site.location, 'Nadia, West Bengal, India - 741257');
   assert.equal(PORTFOLIO_CONFIG.contact.email, 'smplaytechsoftware@gmail.com');
   assert.equal(PORTFOLIO_CONFIG.contact.whatsappUrl, 'https://wa.me/919609566782');
   assert.deepEqual(PORTFOLIO_CONFIG.legalPolicyIds, [

@@ -25,38 +25,37 @@ export const MEVVI_LEGAL_CONFIG = {
   appName: 'Mevvi',
   appCategory: 'Friendship & Dating',
   brandName: 'SM PLAY TECH',
-  platforms: 'Android Application and Website',
-  primaryMarket: 'India',
+  platforms: 'Android',
+  primaryMarket: 'World',
 
-  // --- EDITABLE BUSINESS & CONTACT PLACEHOLDERS ---
-  legalCompanyName: '[LEGAL_COMPANY_NAME]',
-  registeredBusinessAddress: '[REGISTERED_BUSINESS_ADDRESS]',
-  supportEmail: '[SUPPORT_EMAIL]',
-  privacyContactEmail: '[PRIVACY_CONTACT_EMAIL]',
-  refundSupportEmail: '[REFUND_SUPPORT_EMAIL]',
-  grievanceOfficerName: '[GRIEVANCE_OFFICER_NAME]',
-  grievanceOfficerEmail: '[GRIEVANCE_OFFICER_EMAIL]',
-  grievanceOfficerAddress: '[GRIEVANCE_OFFICER_ADDRESS]',
-  effectiveDate: '[EFFECTIVE_DATE]',
-  lastUpdatedDate: '[LAST_UPDATED_DATE]',
-  jurisdictionCityState: '[JURISDICTION_CITY_AND_STATE], India',
+  // --- BUSINESS & CONTACT DETAILS ---
+  legalCompanyName: 'SM PLAY TECH',
+  registeredBusinessAddress: 'Nadia, West Bengal, India - 741257',
+  supportEmail: 'smplaytechsoftware@gmail.com',
+  privacyContactEmail: 'smplaytechsoftware@gmail.com',
+  refundSupportEmail: 'smplaytechsoftware@gmail.com',
+  grievanceOfficerName: 'SM PLAY TECH Support Team',
+  grievanceOfficerEmail: 'smplaytechsoftware@gmail.com',
+  grievanceOfficerAddress: 'Nadia, West Bengal, India - 741257',
+  effectiveDate: 'December 14, 2026',
+  lastUpdatedDate: 'December 14, 2026',
+  jurisdictionCityState: 'Nadia, West Bengal, India',
 
-  // --- EDITABLE OPERATIONAL PLACEHOLDERS (DO NOT INVENT) ---
-  dataRetentionPeriod: '[DATA_RETENTION_PERIOD]',
-  deletionProcessingTimeline: '[DELETION_PROCESSING_TIMELINE]',
-  moderationResponseTime: '[MODERATION_RESPONSE_TIME]',
-  grievanceAcknowledgementTime: '[GRIEVANCE_ACKNOWLEDGEMENT_TIME]',
-  grievanceResolutionTime: '[GRIEVANCE_RESOLUTION_TIME]',
-  refundReviewTimeline: '[REFUND_REVIEW_TIMELINE]',
-  paymentGatewayName: '[WEBSITE_PAYMENT_PARTNER_NAME]',
-  cloudStorageDetails: '[DATA_STORAGE_PROVIDER_AND_REGION]',
+  // --- OPERATIONAL DETAILS ---
+  dataRetentionPeriod: 'around 30 days after verified deletion request (subject to legal requirements)',
+  deletionProcessingTimeline: 'around 30 days',
+  moderationResponseTime: 'as soon as reasonably possible',
+  grievanceAcknowledgementTime: 'within applicable timelines',
+  grievanceResolutionTime: 'within applicable timelines',
+  refundReviewTimeline: 'not applicable (completed payments are final and non-refundable)',
+  paymentGatewayName: 'Google Play Billing / Authorized Payment Gateway',
+  cloudStorageDetails: 'Firebase',
+  thirdPartyProcessors: 'Firebase',
 
   /**
-   * REAL BACKEND ENDPOINT FOR WEBSITE-BASED ACCOUNT DELETION REQUESTS
-   * Leave empty ('') until your real backend API endpoint is deployed and verified.
-   * When empty, the website form will NEVER simulate or claim a successful deletion.
+   * Direct email delivery endpoint via FormSubmit AJAX (matches Contact form).
    */
-  deletionRequestEndpoint: '',
+  deletionRequestEndpoint: 'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
 } as const;
 
 export const MEVVI_HUB_META = {
