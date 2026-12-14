@@ -61,6 +61,18 @@ test('GitHub Pages subpath routing and asset URL resolution work cleanly', () =>
     resolvePublicAssetUrl('/src/assets/images/cover.jpg', './'),
     './src/assets/images/cover.jpg'
   );
+
+  // Dotted project repo name (e.g. /skmplaytech.github.io/)
+  assert.equal(normalizeBasePath('/skmplaytech.github.io/'), '/skmplaytech.github.io');
+  assert.equal(resolveAppRoute('/skmplaytech.github.io/', '/skmplaytech.github.io/').type, 'home');
+  assert.equal(
+    resolveAppRoute('/skmplaytech.github.io/mevvi-legal', '/skmplaytech.github.io/').type,
+    'mevvi-hub'
+  );
+  assert.equal(
+    resolvePublicAssetUrl('/src/assets/images/cover.jpg', '/skmplaytech.github.io/'),
+    '/skmplaytech.github.io/src/assets/images/cover.jpg'
+  );
 });
 
 test('getAdjacentLegalRoutes chains all five legal pages in sequence', () => {
