@@ -143,10 +143,10 @@ export const PORTFOLIO_CONFIG = {
     {
       id: 'qrstudio',
       index: '04',
-      filterGroup: 'web-digital',
+      filterGroup: 'mobile',
       coverImage: '/src/assets/images/project_qrstudio_cover_1797103849038.jpg',
       isConceptualCover: true,
-      technologies: ['HTML', 'CSS', 'JavaScript', 'QR Code Design'],
+      technologies: ['Flutter', 'Dart', 'Android Studio', 'QR Code Design'],
     },
   ] as ProjectConfig[],
 } as const;

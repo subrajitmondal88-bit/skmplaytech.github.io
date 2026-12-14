@@ -17,7 +17,10 @@ interface ProjectsSectionProps {
   onNavigate?: (path: string) => void;
 }
 
-const FILTER_OPTIONS: ProjectFilterGroup[] = ['all', 'mobile', 'web-digital', 'concept'];
+const ALL_FILTER_OPTIONS: ProjectFilterGroup[] = ['all', 'mobile', 'web-digital', 'concept'];
+const FILTER_OPTIONS: ProjectFilterGroup[] = ALL_FILTER_OPTIONS.filter(
+  (group) => group === 'all' || PORTFOLIO_CONFIG.projects.some((p) => p.filterGroup === group)
+);
 
 export function ProjectsSection({ t, onNavigate }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilterGroup>('all');

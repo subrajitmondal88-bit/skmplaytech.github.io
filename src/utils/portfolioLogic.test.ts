@@ -61,9 +61,12 @@ test('projects order places Mevvi beside Epaisa and excludes SM Media', () => {
   assert.equal(PORTFOLIO_CONFIG.projects[0].id, 'epaisa');
   assert.equal(PORTFOLIO_CONFIG.projects[1].id, 'mevvi');
   assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'all').length, 4);
-  assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'mobile').length, 2);
-  assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'web-digital').length, 1);
+  assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'mobile').length, 3);
+  assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'web-digital').length, 0);
   assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'concept').length, 1);
+  const qr = PORTFOLIO_CONFIG.projects.find((p) => p.id === 'qrstudio');
+  assert.equal(qr?.filterGroup, 'mobile');
+  assert.ok(qr?.technologies.includes('Flutter'));
 });
 
 test('skills include all requested programming languages, IDEs, and MS Office tools', () => {

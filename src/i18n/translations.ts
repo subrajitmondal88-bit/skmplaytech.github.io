@@ -321,12 +321,12 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         qrstudio: {
           name: 'QRStudio',
-          category: 'Web Tool',
+          category: 'Mobile App',
           status: 'In Development',
           shortDescription:
-            'A fast browser-based QR toolkit for creating, styling, downloading, and scanning QR codes in seconds.',
+            'A fast Android QR app for creating, styling, downloading, and scanning QR codes in seconds.',
           fullDescription:
-            'QRStudio focuses on speed—generate QR codes for links or text, customize colors and styles, export ready-to-share images, and scan codes right from one simple web tool.',
+            'QRStudio focuses on speed—generate QR codes for links or text, customize colors and styles, export ready-to-share images, and scan codes right from one simple mobile app.',
           features: [
             'Instant QR code generation',
             'Color & style customization',
@@ -389,8 +389,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         {
           step: '04',
-          title: 'Building QRStudio Web Toolkit.',
-          detail: 'Developing a fast, no-clutter web tool to generate, customize, download, and scan QR codes.',
+          title: 'Building QRStudio Mobile App.',
+          detail: 'Developing a fast, no-clutter Android app to generate, customize, download, and scan QR codes.',
         },
         {
           step: '05',
@@ -611,12 +611,12 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         qrstudio: {
           name: 'কিউআর স্টুডিও (QRStudio)',
-          category: 'ওয়েব টুল',
+          category: 'মোবাইল অ্যাপ',
           status: 'উন্নয়নশীল',
           shortDescription:
-            'দ্রুত কিউআর কোড বানানো, রঙ সাজানো, ডাউনলোড করা এবং স্ক্যান করার সহজ ওয়েব টুল।',
+            'দ্রুত কিউআর কোড বানানো, রঙ সাজানো, ডাউনলোড করা এবং স্ক্যান করার সহজ মোবাইল অ্যাপ।',
           fullDescription:
-            'QRStudio দিয়ে যেকোনো লিংক বা টেক্সটের কিউআর কোড মুহূর্তেই বানিয়ে ডাউনলোড ও স্ক্যান করা যাবে।',
+            'QRStudio মোবাইল অ্যাপ দিয়ে যেকোনো লিংক বা টেক্সটের কিউআর কোড মুহূর্তেই বানিয়ে ডাউনলোড ও স্ক্যান করা যাবে।',
           features: [
             'দ্রুত কিউআর কোড তৈরি',
             'রঙ ও স্টাইল পরিবর্তন',
@@ -677,8 +677,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         {
           step: '04',
-          title: 'QRStudio ওয়েব টুলকিট নির্মাণ।',
-          detail: 'দ্রুত কিউআর কোড তৈরি, ডাউনলোড ও স্ক্যান করার ওয়েব টুল তৈরি চলছে।',
+          title: 'QRStudio মোবাইল অ্যাপ নির্মাণ।',
+          detail: 'দ্রুত কিউআর কোড তৈরি, ডাউনলোড ও স্ক্যান করার মোবাইল অ্যাপ তৈরি চলছে।',
         },
         {
           step: '05',
@@ -896,12 +896,12 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         qrstudio: {
           name: 'क्यूआर स्टूडियो (QRStudio)',
-          category: 'वेब टूल',
+          category: 'मोबाइल ऐप',
           status: 'काम जारी है',
           shortDescription:
-            'जल्दी से क्यूआर कोड बनाने, रंग बदलने, डाउनलोड करने और स्कैन करने का आसान वेब टूल।',
+            'जल्दी से क्यूआर कोड बनाने, रंग बदलने, डाउनलोड करने और स्कैन करने का आसान मोबाइल ऐप।',
           fullDescription:
-            'QRStudio किसी भी लिंक या टेक्स्ट के लिए तुरंत क्यूआर कोड बनाने, डाउनलोड करने और स्कैन करने के लिए एक हल्का वेब टूल है।',
+            'QRStudio किसी भी लिंक या टेक्स्ट के लिए तुरंत क्यूआर कोड बनाने, डाउनलोड करने और स्कैन करने के लिए एक हल्का मोबाइल ऐप है।',
           features: [
             'तेज़ क्यूआर कोड जनरेटर',
             'रंग और स्टाइल विकल्प',
@@ -962,8 +962,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         },
         {
           step: '04',
-          title: 'QRStudio वेब टूलकिट पर काम।',
-          detail: 'तेज़ क्यूआर कोड बनाने, स्टाइल करने, डाउनलोड और स्कैन करने का टूल बनाया जा रहा है।',
+          title: 'QRStudio मोबाइल ऐप पर काम।',
+          detail: 'तेज़ क्यूआर कोड बनाने, स्टाइल करने, डाउनलोड और स्कैन करने का मोबाइल ऐप बनाया जा रहा है।',
         },
         {
           step: '05',
