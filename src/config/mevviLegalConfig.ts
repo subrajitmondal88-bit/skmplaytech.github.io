@@ -25,6 +25,8 @@ export const MEVVI_LEGAL_CONFIG = {
   appName: 'Mevvi',
   appCategory: 'Friendship & Dating',
   brandName: 'SKM PLAY TECH',
+  websiteDomain: 'skmplaytech.bond',
+  websiteUrl: 'https://skmplaytech.bond',
   platforms: 'Android',
   primaryMarket: 'World',
 

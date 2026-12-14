@@ -32,6 +32,8 @@ export const PORTFOLIO_CONFIG = {
   site: {
     brandName: 'SKM PLAY TECH',
     monogram: 'SKM',
+    domain: 'skmplaytech.bond',
+    websiteUrl: 'https://skmplaytech.bond',
     location: 'Nadia, West Bengal, India - 741257',
   },
 

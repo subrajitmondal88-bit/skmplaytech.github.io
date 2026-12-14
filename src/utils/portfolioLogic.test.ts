@@ -8,7 +8,7 @@ import {
   resolveInitialLanguage,
 } from './portfolioLogic';
 import { PORTFOLIO_CONFIG } from '../config/portfolioConfig';
-import { LEGAL_ROUTES } from '../config/mevviLegalConfig';
+import { LEGAL_ROUTES, MEVVI_LEGAL_CONFIG } from '../config/mevviLegalConfig';
 import { MEVVI_LEGAL_DOCUMENTS } from '../data/legal';
 import { TRANSLATIONS } from '../i18n/translations';
 import {
@@ -79,6 +79,10 @@ test('skills include all requested programming languages, IDEs, and MS Office to
 test('site config uses SKM PLAY TECH company branding, location, real email/WhatsApp, and 5 legal policies', () => {
   assert.equal(PORTFOLIO_CONFIG.site.brandName, 'SKM PLAY TECH');
   assert.equal(PORTFOLIO_CONFIG.site.monogram, 'SKM');
+  assert.equal(PORTFOLIO_CONFIG.site.domain, 'skmplaytech.bond');
+  assert.equal(PORTFOLIO_CONFIG.site.websiteUrl, 'https://skmplaytech.bond');
+  assert.equal(MEVVI_LEGAL_CONFIG.websiteDomain, 'skmplaytech.bond');
+  assert.equal(MEVVI_LEGAL_CONFIG.websiteUrl, 'https://skmplaytech.bond');
   assert.equal(PORTFOLIO_CONFIG.company.name, 'SKM PLAY TECH');
   assert.ok(!JSON.stringify(PORTFOLIO_CONFIG).includes('photo_6303148022426177136'));
   assert.equal(PORTFOLIO_CONFIG.site.location, 'Nadia, West Bengal, India - 741257');

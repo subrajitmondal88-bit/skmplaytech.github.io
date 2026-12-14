@@ -20,7 +20,7 @@ import { ResumeSection } from './components/ResumeSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SkillsSection } from './components/SkillsSection';
 import { MEVVI_HUB_META } from './config/mevviLegalConfig';
-import type { LanguageCode, ThemeMode } from './config/portfolioConfig';
+import { PORTFOLIO_CONFIG, type LanguageCode, type ThemeMode } from './config/portfolioConfig';
 import { MEVVI_LEGAL_DOCUMENTS } from './data/legal';
 import { TRANSLATIONS } from './i18n/translations';
 import { normalizeBasePath, resolveAppRoute, withBasePath } from './utils/legalLogic';
@@ -132,13 +132,19 @@ export default function App() {
     document.documentElement.lang = isLegalRoute ? 'en' : language;
 
     const descMeta = document.querySelector('meta[name="description"]');
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    const ogUrlMeta = document.querySelector('meta[property="og:url"]');
+    let canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}/`;
+
     if (route.type === 'mevvi-hub') {
       document.title = MEVVI_HUB_META.seoTitle;
+      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${MEVVI_HUB_META.path}`;
       if (descMeta) {
         descMeta.setAttribute('content', MEVVI_HUB_META.seoDescription);
       }
     } else if (route.type === 'legal') {
       document.title = route.meta.seoTitle;
+      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${route.meta.path}`;
       if (descMeta) {
         descMeta.setAttribute('content', route.meta.seoDescription);
       }
@@ -147,6 +153,13 @@ export default function App() {
       if (descMeta) {
         descMeta.setAttribute('content', t.meta.description);
       }
+    }
+
+    if (canonicalLink) {
+      canonicalLink.setAttribute('href', canonicalUrl);
+    }
+    if (ogUrlMeta) {
+      ogUrlMeta.setAttribute('content', canonicalUrl);
     }
 
     try {
