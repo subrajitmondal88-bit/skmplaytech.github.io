@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-condensed: "Barlow Condensed", "Plus Jakarta Sans", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Manrope", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Pure Monochrome Black System (Zero Chromatic Colors) */
+:root {
+  --mono-ink: #000000;
+  --mono-muted: #525252;
+  --mono-surface: #ffffff;
+  --mono-border: #e5e5e5;
+}
+
+.dark {
+  --mono-ink: #ffffff;
+  --mono-muted: #a3a3a3;
+  --mono-surface: #000000;
+  --mono-border: #222222;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mono-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Monochrome editorial accent helpers (pure black & neutral silver) */
+.bg-mono-accent {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.dark .bg-mono-accent {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.text-mono-subtle {
+  color: #525252;
+}
+
+.dark .text-mono-subtle {
+  color: #a3a3a3;
+}
+
+/* Smooth GPU-accelerated motion keyframes */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes caretBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-scale {
+  animation: heroScaleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 18s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-caret-blink {
+  animation: caretBlink 0.9s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-up,
+  .animate-hero-scale,
+  .animate-slow-orbit,
+  .animate-float-gentle,
+  .animate-caret-blink {
+    animation: none !important;
+  }
+}

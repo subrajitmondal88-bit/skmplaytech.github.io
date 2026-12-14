@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Early theme init & third-party browser extension window.fetch compatibility guard -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sm_portfolio_theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+
+        try {
+          var proto = typeof Window !== 'undefined' ? Window.prototype : null;
+          var desc =
+            Object.getOwnPropertyDescriptor(window, 'fetch') ||
+            (proto ? Object.getOwnPropertyDescriptor(proto, 'fetch') : null);
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            var originalGetter = desc.get;
+            var customFetch = null;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: desc.enumerable,
+              get: function () {
+                return customFetch || originalGetter.call(this);
+              },
+              set: function (fn) {
+                if (typeof fn === 'function') {
+                  customFetch = fn;
+                }
+              },
+            });
+          }
+        } catch (e) {}
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var filename = event && event.filename ? String(event.filename) : '';
+            var message = event && event.message ? String(event.message) : '';
+            var stack =
+              event && event.error && event.error.stack ? String(event.error.stack) : '';
+            var isExtensionOrigin =
+              filename.indexOf('chrome-extension://') === 0 ||
+              filename.indexOf('moz-extension://') === 0 ||
+              stack.indexOf('chrome-extension://') !== -1 ||
+              stack.indexOf('moz-extension://') !== -1;
+            if (isExtensionOrigin && message.indexOf('fetch') !== -1) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true,
+        );
+      })();
+    </script>
+    <title>SM PLAY TECH — Mobile Apps & Digital Products</title>
+    <meta
+      name="description"
+      content="SM PLAY TECH builds practical Android apps and web tools — including Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio."
+    />
+    <meta name="author" content="SM PLAY TECH" />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SM PLAY TECH" />
+    <meta property="og:title" content="SM PLAY TECH — Mobile Apps & Digital Products" />
+    <meta
+      property="og:description"
+      content="Explore Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio — built by SM PLAY TECH."
+    />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SM PLAY TECH — Mobile Apps & Digital Products" />
+    <meta
+      name="twitter:description"
+      content="Explore Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio — built by SM PLAY TECH."
+    />
+
+    <!-- Typography: Barlow Condensed (Editorial Display), Plus Jakarta Sans, Manrope, JetBrains Mono, Noto Sans Bengali & Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org Structured Data (Organization + WebSite) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "SM PLAY TECH",
+            "email": "mailto:smplaytechsoftware@gmail.com",
+            "description": "SM PLAY TECH builds practical mobile applications and web utilities including Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio."
+          },
+          {
+            "@type": "WebSite",
+            "name": "SM PLAY TECH",
+            "description": "Apps and digital products built by SM PLAY TECH.",
+            "inLanguage": ["en", "bn", "hi"]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-white text-black dark:bg-black dark:text-white antialiased selection:bg-black/15 dark:selection:bg-white/20 selection:text-inherit">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

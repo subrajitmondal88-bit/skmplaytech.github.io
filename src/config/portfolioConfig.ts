@@ -1,0 +1,152 @@
+export type LanguageCode = 'en' | 'bn' | 'hi';
+export type ThemeMode = 'dark' | 'light';
+export type ProjectFilterGroup = 'all' | 'mobile' | 'web-digital' | 'concept';
+export type LegalPolicyId = 'privacy' | 'terms' | 'guidelines' | 'refund' | 'accountDeletion';
+
+export interface SocialLinkConfig {
+  id: 'email' | 'whatsapp' | 'instagram' | 'linkedin' | 'github' | 'facebook';
+  label: string;
+  value?: string;
+  href: string;
+  configured: boolean;
+}
+
+export interface SkillCategoryConfig {
+  id: 'appDev' | 'webDev' | 'tools' | 'design';
+  index: string;
+  items: string[];
+}
+
+export interface ProjectConfig {
+  id: 'epaisa' | 'mevvi' | 'stitchbook' | 'qrstudio';
+  index: string;
+  filterGroup: Exclude<ProjectFilterGroup, 'all'>;
+  coverImage: string;
+  isConceptualCover: boolean;
+  technologies: string[];
+  liveUrl?: string;
+  liveUrlConfirmed?: boolean;
+}
+
+export const PORTFOLIO_CONFIG = {
+  site: {
+    brandName: 'SM PLAY TECH',
+    monogram: 'SM',
+    location: 'India',
+  },
+
+  company: {
+    name: 'SM PLAY TECH',
+    displayNameUpper: 'SM PLAY TECH',
+  },
+
+  resume: {
+    fileName: 'SM_PLAY_TECH_Profile.pdf',
+  },
+
+  contact: {
+    email: 'smplaytechsoftware@gmail.com',
+    whatsappNumber: '+91 96095 66782',
+    whatsappUrl: 'https://wa.me/919609566782',
+    /**
+     * Direct email delivery endpoint via FormSubmit AJAX for smplaytechsoftware@gmail.com
+     */
+    formEndpoint: 'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
+  },
+
+  legalPolicyIds: [
+    'privacy',
+    'terms',
+    'guidelines',
+    'refund',
+    'accountDeletion',
+  ] as LegalPolicyId[],
+
+  socialLinks: [
+    {
+      id: 'email',
+      label: 'Email',
+      value: 'smplaytechsoftware@gmail.com',
+      href: 'mailto:smplaytechsoftware@gmail.com',
+      configured: true,
+    },
+    {
+      id: 'whatsapp',
+      label: 'WhatsApp',
+      value: '+91 96095 66782',
+      href: 'https://wa.me/919609566782',
+      configured: true,
+    },
+    { id: 'instagram', label: 'Instagram', href: '', configured: false },
+    { id: 'linkedin', label: 'LinkedIn', href: '', configured: false },
+    { id: 'github', label: 'GitHub', href: '', configured: false },
+    { id: 'facebook', label: 'Facebook', href: '', configured: false },
+  ] as SocialLinkConfig[],
+
+  skills: [
+    {
+      id: 'appDev',
+      index: '01',
+      items: ['Python', 'C++', 'Flutter', 'Dart', 'Firebase', 'Android App Development'],
+    },
+    {
+      id: 'webDev',
+      index: '02',
+      items: ['HTML', 'CSS', 'JavaScript', 'Responsive Web Design'],
+    },
+    {
+      id: 'tools',
+      index: '03',
+      items: ['Android Studio', 'VS Code', 'MS Word', 'MS Excel', 'MS Office', 'Tally'],
+    },
+    {
+      id: 'design',
+      index: '04',
+      items: [
+        'UI/UX Design',
+        'Website Design',
+        'Mobile App Interface Design',
+        'QR Code Design',
+        'Digital Branding',
+        'Project Planning',
+      ],
+    },
+  ] as SkillCategoryConfig[],
+
+  projects: [
+    {
+      id: 'epaisa',
+      index: '01',
+      filterGroup: 'mobile',
+      coverImage: '/src/assets/images/project_epaisa_cover_1797103847090.jpg',
+      isConceptualCover: true,
+      technologies: ['Flutter', 'Dart', 'Firebase', 'Android Studio'],
+      liveUrl: 'https://www.epaisataskapp.in/',
+      liveUrlConfirmed: true,
+    },
+    {
+      id: 'mevvi',
+      index: '02',
+      filterGroup: 'mobile',
+      coverImage: '/src/assets/images/project_mevvi_cover_1797103848100.jpg',
+      isConceptualCover: true,
+      technologies: ['Flutter', 'Mobile UI/UX', 'Social App Concept'],
+    },
+    {
+      id: 'stitchbook',
+      index: '03',
+      filterGroup: 'concept',
+      coverImage: '/src/assets/images/project_stitchbook_cover_1797103846738.jpg',
+      isConceptualCover: true,
+      technologies: ['Flutter', 'Mobile UI/UX', 'Product Planning'],
+    },
+    {
+      id: 'qrstudio',
+      index: '04',
+      filterGroup: 'web-digital',
+      coverImage: '/src/assets/images/project_qrstudio_cover_1797103849038.jpg',
+      isConceptualCover: true,
+      technologies: ['HTML', 'CSS', 'JavaScript', 'QR Code Design'],
+    },
+  ] as ProjectConfig[],
+} as const;

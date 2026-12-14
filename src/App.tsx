@@ -1,0 +1,248 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useCallback, useEffect, useState } from 'react';
+import { AboutSection } from './components/AboutSection';
+import { BackToTop } from './components/BackToTop';
+import { ContactSection } from './components/ContactSection';
+import { CustomCursor } from './components/CustomCursor';
+import { FocusAreasSection } from './components/FocusAreasSection';
+import { Footer } from './components/Footer';
+import { HeroSection } from './components/HeroSection';
+import { JourneySection } from './components/JourneySection';
+import { LegalPageLayout } from './components/legal/LegalPageLayout';
+import { MevviLegalHubPage } from './components/legal/MevviLegalHubPage';
+import { Navbar } from './components/Navbar';
+import { ProjectsSection } from './components/ProjectsSection';
+import { ResumeSection } from './components/ResumeSection';
+import { ScrollProgress } from './components/ScrollProgress';
+import { SkillsSection } from './components/SkillsSection';
+import { MEVVI_HUB_META } from './config/mevviLegalConfig';
+import type { LanguageCode, ThemeMode } from './config/portfolioConfig';
+import { MEVVI_LEGAL_DOCUMENTS } from './data/legal';
+import { TRANSLATIONS } from './i18n/translations';
+import { normalizeBasePath, resolveAppRoute, withBasePath } from './utils/legalLogic';
+import { resolveInitialLanguage, resolveInitialTheme } from './utils/portfolioLogic';
+
+const HOME_THEME_STORAGE_KEY = 'sm_portfolio_theme';
+const LEGAL_THEME_STORAGE_KEY = 'mevvi_legal_theme';
+const LANGUAGE_STORAGE_KEY = 'sm_portfolio_lang';
+const APP_BASE_PATH = normalizeBasePath(import.meta.env.BASE_URL);
+const SECTION_IDS = ['home', 'projects', 'focus-areas', 'skills', 'experience', 'about', 'contact'];
+
+function resolveInitialLegalTheme(stored: string | null): ThemeMode {
+  if (stored === 'dark' || stored === 'light') {
+    return stored;
+  }
+  return 'light';
+}
+
+export default function App() {
+  const [pathname, setPathname] = useState<string>(() => window.location.pathname || '/');
+
+  const [homeTheme, setHomeTheme] = useState<ThemeMode>(() => {
+    try {
+      return resolveInitialTheme(window.localStorage.getItem(HOME_THEME_STORAGE_KEY));
+    } catch {
+      return 'dark';
+    }
+  });
+
+  const [legalTheme, setLegalTheme] = useState<ThemeMode>(() => {
+    try {
+      return resolveInitialLegalTheme(window.localStorage.getItem(LEGAL_THEME_STORAGE_KEY));
+    } catch {
+      return 'light';
+    }
+  });
+
+  const [language, setLanguage] = useState<LanguageCode>(() => {
+    try {
+      return resolveInitialLanguage(window.localStorage.getItem(LANGUAGE_STORAGE_KEY));
+    } catch {
+      return 'en';
+    }
+  });
+
+  const [activeSection, setActiveSection] = useState<string>('home');
+
+  const route = resolveAppRoute(pathname, APP_BASE_PATH);
+  const isLegalRoute = route.type === 'legal' || route.type === 'mevvi-hub';
+  const activeTheme: ThemeMode = isLegalRoute ? legalTheme : homeTheme;
+  const t = TRANSLATIONS[language];
+
+  const navigate = useCallback((path: string) => {
+    const [targetPathname, hash] = path.split('#');
+    const normalizedPath = withBasePath(targetPathname || '/', APP_BASE_PATH);
+
+    if (window.location.pathname !== normalizedPath || (hash && window.location.hash !== `#${hash}`)) {
+      window.history.pushState({}, '', hash ? `${normalizedPath}#${hash}` : normalizedPath);
+    }
+    setPathname(normalizedPath);
+
+    if (hash) {
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  // Listen for browser back/forward navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(window.location.pathname || '/');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Sync theme class on <html> & persist active theme preference
+  useEffect(() => {
+    const root = document.documentElement;
+    if (activeTheme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', activeTheme === 'dark' ? '#000000' : '#FFFFFF');
+    }
+
+    try {
+      window.localStorage.setItem(HOME_THEME_STORAGE_KEY, homeTheme);
+      window.localStorage.setItem(LEGAL_THEME_STORAGE_KEY, legalTheme);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }, [activeTheme, homeTheme, legalTheme]);
+
+  // Sync language & route-specific document metadata
+  useEffect(() => {
+    document.documentElement.lang = isLegalRoute ? 'en' : language;
+
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (route.type === 'mevvi-hub') {
+      document.title = MEVVI_HUB_META.seoTitle;
+      if (descMeta) {
+        descMeta.setAttribute('content', MEVVI_HUB_META.seoDescription);
+      }
+    } else if (route.type === 'legal') {
+      document.title = route.meta.seoTitle;
+      if (descMeta) {
+        descMeta.setAttribute('content', route.meta.seoDescription);
+      }
+    } else {
+      document.title = t.meta.title;
+      if (descMeta) {
+        descMeta.setAttribute('content', t.meta.description);
+      }
+    }
+
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }, [isLegalRoute, language, route, t.meta.description, t.meta.title]);
+
+  // Track active navigation section on scroll when on homepage
+  useEffect(() => {
+    if (route.type !== 'home') return;
+
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -55% 0px',
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [route.type]);
+
+  const toggleHomeTheme = () => {
+    setHomeTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const toggleLegalTheme = () => {
+    setLegalTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  if (route.type === 'mevvi-hub') {
+    return (
+      <MevviLegalHubPage
+        theme={legalTheme}
+        onToggleTheme={toggleLegalTheme}
+        onNavigate={navigate}
+        t={t}
+      />
+    );
+  }
+
+  if (route.type === 'legal') {
+    const legalDocument = MEVVI_LEGAL_DOCUMENTS[route.slug];
+    return (
+      <LegalPageLayout
+        document={legalDocument}
+        theme={legalTheme}
+        onToggleTheme={toggleLegalTheme}
+        onNavigate={navigate}
+        t={t}
+      />
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-black dark:bg-black dark:text-white transition-colors duration-300">
+      <ScrollProgress />
+      <CustomCursor />
+
+      <Navbar
+        t={t}
+        language={language}
+        onLanguageChange={setLanguage}
+        theme={homeTheme}
+        onToggleTheme={toggleHomeTheme}
+        activeSection={activeSection}
+      />
+
+      <main id="main-content">
+        <HeroSection t={t} onNavigate={navigate} />
+        <ProjectsSection t={t} onNavigate={navigate} />
+        <FocusAreasSection t={t} />
+        <SkillsSection t={t} />
+        <JourneySection t={t} />
+        <AboutSection t={t} />
+        <ResumeSection t={t} />
+        <ContactSection t={t} />
+      </main>
+
+      <Footer t={t} onNavigate={navigate} />
+      <BackToTop label={t.footer.backToTop} />
+    </div>
+  );
+}
