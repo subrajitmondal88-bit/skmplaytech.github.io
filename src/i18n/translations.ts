@@ -220,7 +220,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       headlineLead: 'USEFUL',
       headlineRest: 'APPS & DIGITAL PRODUCTS.',
       description:
-        'Apps and lightweight web tools built by SKM PLAY TECH — from the live Epaisa Task App to Mevvi — Make Friend Online, StitchBook, and QRStudio.',
+        'Apps and digital tools built by SKM PLAY TECH — including upcoming Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio.',
       ctaWork: 'Explore Products',
       circleCta: "LET'S TALK",
       featuredLabel: 'Featured Products',
@@ -234,13 +234,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       paragraphs: [
         'SKM PLAY TECH builds and ships practical mobile apps and lightweight web tools—focused on solving everyday problems without bloated menus.',
         'Every product starts with a clear use case: earning rewards through daily tasks on Epaisa Task App, helping people make friends online through Mevvi, organizing shop orders in StitchBook, or generating quick QR codes in QRStudio.',
-        'Our products are engineered hands-on using Flutter, Dart, Firebase, Android Studio, Python, C++, and modern web technologies, with regular improvements across each release.',
+        'Our products are engineered hands-on using Flutter, Dart, Kotlin, Firebase, Android Studio, and modern web technologies, with regular improvements across each release.',
         'If you have feedback on any SKM PLAY TECH product or want to collaborate on a new app, reach out anytime.',
       ],
       productsLabel: 'Active Products',
       productsValue: 'Epaisa Task App · Mevvi — Make Friend Online · StitchBook · QRStudio',
       interestsLabel: 'Core Product Stack',
-      interestsValue: 'Flutter · Android Studio · Firebase · Python & C++ · Web Tools',
+      interestsValue: 'Flutter · Dart · Kotlin · Android Studio · Firebase',
       domainLabel: 'Company',
       emailLabel: 'Email',
       portraitLabel: 'SKM PLAY TECH Studio',
@@ -262,8 +262,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
           summary: 'Creating responsive product landing pages and fast browser tools.',
         },
         tools: {
-          title: 'Development & Productivity Tools',
-          summary: 'Daily IDEs, code editors, spreadsheets, documentation, and accounting tools.',
+          title: 'Development & Utility Tools',
+          summary: 'Daily IDEs, code editors, Android build workflows, and business utility tools.',
         },
         design: {
           title: 'Product UI & Planning',
@@ -295,11 +295,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         epaisa: {
           name: 'Epaisa Task App',
           category: 'Mobile Application',
-          status: 'Live Product',
+          status: 'Coming Soon',
           shortDescription:
-            'A task-based platform where users complete quick daily activities, collect coins in their built-in wallet, and track referral rewards from one clean dashboard.',
+            'An upcoming task-based Android app where users complete quick daily activities, collect coins in a built-in wallet, and track referral rewards from one clean dashboard.',
           fullDescription:
-            'Epaisa Task App lets users complete quick daily tasks, collect coins in their built-in wallet, and manage referral rewards smoothly from a single clean dashboard.',
+            'Epaisa Task App is an upcoming mobile app by SKM PLAY TECH built to let users complete quick daily tasks, collect coins in a built-in wallet, and manage referral rewards smoothly from a single clean dashboard.',
           features: [
             'Task-based coin earning system',
             'Built-in coin wallet',
@@ -368,7 +368,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         {
           index: '01',
           title: 'Android & Flutter Apps',
-          description: 'Fast, lightweight mobile apps built with Flutter, Dart, Firebase, and Android Studio.',
+          description: 'Fast, lightweight mobile apps built with Flutter, Dart, Kotlin, Firebase, and Android Studio.',
         },
         {
           index: '02',
@@ -395,8 +395,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       entries: [
         {
           step: '01',
-          title: 'Launched Epaisa Task App.',
-          detail: 'Shipped a live task-based coin earning and wallet rewards app with its own website.',
+          title: 'Designed Epaisa Task App.',
+          detail: 'Built the task-based coin earning and wallet rewards experience (Coming Soon).',
         },
         {
           step: '02',
@@ -534,7 +534,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       headlineLead: 'কার্যকর',
       headlineRest: 'অ্যাপ ও ডিজিটাল প্রোডাক্ট।',
       description:
-        'SKM PLAY TECH-এর তৈরি প্রোডাক্ট — লাইভ Epaisa Task App থেকে শুরু করে Mevvi — Make Friend Online, StitchBook এবং QRStudio।',
+        'SKM PLAY TECH-এর তৈরি মোবাইল অ্যাপ — আসছে Epaisa Task App, Mevvi — Make Friend Online, StitchBook এবং QRStudio।',
       ctaWork: 'প্রোডাক্ট দেখুন',
       circleCta: 'কথা বলুন',
       featuredLabel: 'প্রধান প্রোডাক্ট',
@@ -548,13 +548,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       paragraphs: [
         'SKM PLAY TECH সহজ ও কার্যকর মোবাইল অ্যাপ এবং ওয়েব টুল তৈরি করে—যেগুলো দৈনন্দিন বাস্তব কাজে লাগে।',
         'প্রতিটি প্রোডাক্টের লক্ষ্য স্পষ্ট: Epaisa Task App-এ দৈনিক টাস্ক ও কয়েন রিওয়ার্ড, Mevvi-তে অনলাইনে বন্ধু তৈরি, StitchBook-এ দর্জির দোকানের হিসাব এবং QRStudio-তে দ্রুত কিউআর কোড।',
-        'Flutter, Dart, Firebase, Android Studio, Python, C++ এবং আধুনিক ওয়েব টুল ব্যবহার করে প্রতিটি প্রোডাক্ট তৈরি ও উন্নত করা হচ্ছে।',
+        'Flutter, Dart, Kotlin, Firebase, Android Studio এবং আধুনিক ওয়েব টুল ব্যবহার করে প্রতিটি প্রোডাক্ট তৈরি ও উন্নত করা হচ্ছে।',
         'যেকোনো SKM PLAY TECH প্রোডাক্ট নিয়ে মতামত বা সাপোর্টের জন্য সরাসরি যোগাযোগ করতে পারেন।',
       ],
       productsLabel: 'সক্রিয় প্রোডাক্ট',
       productsValue: 'Epaisa Task App · Mevvi — Make Friend Online · StitchBook · QRStudio',
       interestsLabel: 'মূল প্রযুক্তি',
-      interestsValue: 'Flutter · Android Studio · Firebase · Python ও C++ · ওয়েব টুলস',
+      interestsValue: 'Flutter · Dart · Kotlin · Android Studio · Firebase',
       domainLabel: 'কোম্পানি',
       emailLabel: 'ইমেল',
       portraitLabel: 'SKM PLAY TECH স্টুডিও',
@@ -574,8 +574,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
           summary: 'রেসপনসিভ প্রোডাক্ট পেজ এবং দ্রুত ব্রাউজার টুল তৈরি।',
         },
         tools: {
-          title: 'ডেভেলপমেন্ট ও অফিস টুলস',
-          summary: 'কোডিং এডিটর, ডকুমেন্ট, এক্সেল শিট এবং ট্যালি।',
+          title: 'ডেভেলপমেন্ট ও প্রোডাক্ট টুলস',
+          summary: 'অ্যান্ড্রয়েড স্টুডিও, কোডিং এডিটর এবং ব্যবসায়িক ইউটিলিটি টুলস।',
         },
         design: {
           title: 'প্রোডাক্ট UI ও পরিকল্পনা',
@@ -606,11 +606,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         epaisa: {
           name: 'ই-পয়সা টাস্ক অ্যাপ (Epaisa Task App)',
           category: 'মোবাইল অ্যাপ্লিকেশন',
-          status: 'লাইভ প্রোডাক্ট',
+          status: 'শীঘ্রই আসছে',
           shortDescription:
-            'টাস্ক-ভিত্তিক প্ল্যাটফর্ম যেখানে সহজ দৈনিক কাজ সম্পন্ন করে বিল্ট-ইন ওয়ালেটে কয়েন আয় এবং রেফারেল বোনাস ট্র্যাক করা যায়।',
+            'আসন্ন টাস্ক-ভিত্তিক অ্যান্ড্রয়েড অ্যাপ যেখানে সহজ দৈনিক কাজ সম্পন্ন করে বিল্ট-ইন ওয়ালেটে কয়েন আয় এবং রেফারেল বোনাস ট্র্যাক করা যাবে।',
           fullDescription:
-            'Epaisa Task App-এ ব্যবহারকারীরা দ্রুত দৈনিক টাস্ক সম্পন্ন করে ওয়ালেটে কয়েন জমাতে এবং একটি পরিচ্ছন্ন ড্যাশবোর্ড থেকে রেফারেল বোনাস পরিচালনা করতে পারেন।',
+            'Epaisa Task App SKM PLAY TECH-এর একটি আসন্ন মোবাইল অ্যাপ যেখানে ব্যবহারকারীরা দ্রুত দৈনিক টাস্ক সম্পন্ন করে ওয়ালেটে কয়েন জমাতে এবং একটি পরিচ্ছন্ন ড্যাশবোর্ড থেকে রেফারেল বোনাস পরিচালনা করতে পারবেন।',
           features: [
             'টাস্ক-ভিত্তিক কয়েন আয়',
             'বিল্ট-ইন কয়েন ওয়ালেট',
@@ -678,7 +678,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         {
           index: '01',
           title: 'অ্যান্ড্রয়েড ও Flutter অ্যাপ',
-          description: 'Flutter, Dart, Firebase ও Android Studio দিয়ে দ্রুত ও হালকা মোবাইল অ্যাপ।',
+          description: 'Flutter, Dart, Kotlin, Firebase ও Android Studio দিয়ে দ্রুত ও হালকা মোবাইল অ্যাপ।',
         },
         {
           index: '02',
@@ -704,8 +704,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       entries: [
         {
           step: '01',
-          title: 'Epaisa Task App লঞ্চ।',
-          detail: 'টাস্ক-ভিত্তিক কয়েন আয় ও ওয়ালেট রিওয়ার্ড অ্যাপ এবং লাইভ ওয়েবসাইট চালু করা হয়েছে।',
+          title: 'Epaisa Task App ডিজাইন ও ডেভেলপমেন্ট।',
+          detail: 'টাস্ক-ভিত্তিক কয়েন আয় ও ওয়ালেট রিওয়ার্ড অ্যাপ তৈরি করা হয়েছে (শীঘ্রই আসছে)।',
         },
         {
           step: '02',
@@ -840,7 +840,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       headlineLead: 'उपयोगी',
       headlineRest: 'ऐप्स और डिजिटल प्रोडक्ट्स।',
       description:
-        'SKM PLAY TECH द्वारा बनाए गए प्रोडक्ट्स — लाइव Epaisa Task App से लेकर Mevvi — Make Friend Online, StitchBook और QRStudio तक।',
+        'SKM PLAY TECH द्वारा बनाए गए मोबाइल प्रोडक्ट्स — आगामी Epaisa Task App, Mevvi — Make Friend Online, StitchBook और QRStudio।',
       ctaWork: 'प्रोडक्ट्स देखें',
       circleCta: 'बात करें',
       featuredLabel: 'प्रमुख प्रोडक्ट्स',
@@ -854,13 +854,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       paragraphs: [
         'SKM PLAY TECH ऐसे मोबाइल ऐप्स और हल्के वेब टूल्स बनाता है जो रोज़मर्रा की असली ज़रूरतों को आसान बनाएं।',
         'हर प्रोडक्ट का साफ मकसद है: Epaisa Task App से रोज़ाना टास्क व कॉइन रिवॉर्ड्स, Mevvi से ऑनलाइन दोस्त बनाना, StitchBook से दर्जी की दुकान का रिकॉर्ड, और QRStudio से तेज़ क्यूआर कोड।',
-        'ये सभी प्रोडक्ट्स Flutter, Dart, Firebase, Android Studio, Python, C++ और आधुनिक वेब तकनीक से बनाए और लगातार बेहतर किए जा रहे हैं।',
+        'ये सभी प्रोडक्ट्स Flutter, Dart, Kotlin, Firebase, Android Studio और आधुनिक वेब तकनीक से बनाए और लगातार बेहतर किए जा रहे हैं।',
         'किसी भी SKM PLAY TECH ऐप पर सुझाव देने या सपोर्ट के लिए कभी भी संपर्क करें।',
       ],
       productsLabel: 'सक्रिय प्रोडक्ट्स',
       productsValue: 'Epaisa Task App · Mevvi — Make Friend Online · StitchBook · QRStudio',
       interestsLabel: 'मुख्य तकनीक',
-      interestsValue: 'Flutter · Android Studio · Firebase · Python और C++ · वेब टूल्स',
+      interestsValue: 'Flutter · Dart · Kotlin · Android Studio · Firebase',
       domainLabel: 'कंपनी',
       emailLabel: 'ईमेल',
       portraitLabel: 'SKM PLAY TECH स्टूडियो',
@@ -880,8 +880,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
           summary: 'रेस्पॉन्सिव प्रोडक्ट पेजेज़ और तेज़ ब्राउज़र टूल्स बनाना।',
         },
         tools: {
-          title: 'डेवलपमेंट और ऑफिस टूल्स',
-          summary: 'कोडिंग एडिटर, डॉक्यूमेंट्स, एक्सेल शीट्स और टैली।',
+          title: 'डेवलपमेंट और प्रोडक्ट टूल्स',
+          summary: 'एंड्रॉइड स्टूडियो, कोडिंग एडिटर और बिज़नेस यूटिलिटी टूल्स।',
         },
         design: {
           title: 'प्रोडक्ट UI और प्लानिंग',
@@ -912,11 +912,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         epaisa: {
           name: 'ई-पैसा टास्क ऐप (Epaisa Task App)',
           category: 'मोबाइल एप्लिकेशन',
-          status: 'लाइव प्रोडक्ट',
+          status: 'जल्द आ रहा है',
           shortDescription:
-            'टास्क-आधारित प्लेटफॉर्म जहाँ यूज़र्स आसान दैनिक टास्क पूरे करके बिल्ट-इन वॉलेट में कॉइन कमाते हैं और रेफरल रिवॉर्ड्स ट्रैक करते हैं।',
+            'एक आगामी टास्क-आधारित एंड्रॉइड ऐप जहाँ यूज़र्स आसान दैनिक टास्क पूरे करके बिल्ट-इन वॉलेट में कॉइन कमा सकेंगे और रेफरल रिवॉर्ड्स ट्रैक कर सकेंगे।',
           fullDescription:
-            'Epaisa Task App में यूज़र्स तेज़ दैनिक टास्क पूरे करके बिल्ट-इन वॉलेट में कॉइन जमा करते हैं और एक साफ डैशबोर्ड से अपने रेफरल रिवॉर्ड्स संभाल सकते हैं।',
+            'Epaisa Task App SKM PLAY TECH का एक आगामी मोबाइल ऐप है जहाँ यूज़र्स तेज़ दैनिक टास्क पूरे करके बिल्ट-इन वॉलेट में कॉइन जमा कर सकेंगे और एक साफ डैशबोर्ड से अपने रेफरल रिवॉर्ड्स संभाल सकेंगे।',
           features: [
             'टास्क से कॉइन कमाना',
             'बिल्ट-इन कॉइन वॉलेट',
@@ -984,7 +984,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         {
           index: '01',
           title: 'एंड्रॉइड और Flutter ऐप्स',
-          description: 'Flutter, Dart, Firebase और Android Studio से तेज़ और हल्के मोबाइल ऐप्स।',
+          description: 'Flutter, Dart, Kotlin, Firebase और Android Studio से तेज़ और हल्के मोबाइल ऐप्स।',
         },
         {
           index: '02',
@@ -1010,8 +1010,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       entries: [
         {
           step: '01',
-          title: 'Epaisa Task App लॉन्च किया।',
-          detail: 'टास्क-आधारित कॉइन कमाई और वॉलेट रिवॉर्ड ऐप व लाइव वेबसाइट शुरू की।',
+          title: 'Epaisa Task App डिज़ाइन और विकास।',
+          detail: 'टास्क-आधारित कॉइन कमाई और वॉलेट रिवॉर्ड ऐप तैयार किया गया (जल्द आ रहा है)।',
         },
         {
           step: '02',

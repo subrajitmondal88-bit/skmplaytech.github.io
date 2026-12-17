@@ -76,3 +76,25 @@ export function getAdjacentBlogPosts(
     next: index < posts.length - 1 ? posts[index + 1] : null,
   };
 }
+
+/**
+ * Counts words across the visible article body (sections, headings, paragraphs, bullets).
+ */
+export function countBlogPostWords(post: BlogPost): number {
+  const textParts = [
+    post.title,
+    post.excerpt,
+    ...post.sections.flatMap((section) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+    ]),
+  ];
+
+  return textParts
+    .join(' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+

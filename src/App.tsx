@@ -20,6 +20,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeSection } from './components/ResumeSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SkillsSection } from './components/SkillsSection';
+import { UniverseBackground } from './components/UniverseBackground';
 import { MEVVI_HUB_META } from './config/mevviLegalConfig';
 import { PORTFOLIO_CONFIG, type LanguageCode, type ThemeMode } from './config/portfolioConfig';
 import { BLOG_META, BLOG_POSTS } from './data/blogPosts';
@@ -265,46 +266,59 @@ export default function App() {
     setLegalTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  const universeLayer = activeTheme === 'dark' ? <UniverseBackground /> : null;
+
   if (route.type === 'blog-index' || route.type === 'blog-post') {
     return (
-      <BlogPage
-        t={t}
-        language={language}
-        onLanguageChange={setLanguage}
-        theme={homeTheme}
-        onToggleTheme={toggleHomeTheme}
-        onNavigate={navigate}
-        activePost={route.type === 'blog-post' ? route.post : undefined}
-      />
+      <>
+        {universeLayer}
+        <BlogPage
+          t={t}
+          language={language}
+          onLanguageChange={setLanguage}
+          theme={homeTheme}
+          onToggleTheme={toggleHomeTheme}
+          onNavigate={navigate}
+          activePost={route.type === 'blog-post' ? route.post : undefined}
+        />
+      </>
     );
   }
 
   if (route.type === 'mevvi-hub') {
     return (
-      <MevviLegalHubPage
-        theme={legalTheme}
-        onToggleTheme={toggleLegalTheme}
-        onNavigate={navigate}
-        t={t}
-      />
+      <>
+        {universeLayer}
+        <MevviLegalHubPage
+          theme={legalTheme}
+          onToggleTheme={toggleLegalTheme}
+          onNavigate={navigate}
+          t={t}
+        />
+      </>
     );
   }
 
   if (route.type === 'legal') {
     const legalDocument = MEVVI_LEGAL_DOCUMENTS[route.slug];
     return (
-      <LegalPageLayout
-        document={legalDocument}
-        theme={legalTheme}
-        onToggleTheme={toggleLegalTheme}
-        onNavigate={navigate}
-        t={t}
-      />
+      <>
+        {universeLayer}
+        <LegalPageLayout
+          document={legalDocument}
+          theme={legalTheme}
+          onToggleTheme={toggleLegalTheme}
+          onNavigate={navigate}
+          t={t}
+        />
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white text-black dark:bg-black dark:text-white transition-colors duration-300">
+    <>
+      {universeLayer}
+      <div className="relative z-10 min-h-screen bg-white text-black dark:bg-transparent dark:text-white transition-colors duration-300">
       <ScrollProgress />
       <CustomCursor />
 
@@ -333,5 +347,6 @@ export default function App() {
       <Footer t={t} onNavigate={navigate} />
       <BackToTop label={t.footer.backToTop} />
     </div>
+    </>
   );
 }

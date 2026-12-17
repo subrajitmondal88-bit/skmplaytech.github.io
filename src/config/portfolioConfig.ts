@@ -89,7 +89,7 @@ export const PORTFOLIO_CONFIG = {
     {
       id: 'appDev',
       index: '01',
-      items: ['Python', 'C++', 'Flutter', 'Dart', 'Firebase', 'Android App Development'],
+      items: ['Flutter', 'Dart', 'Kotlin', 'Firebase', 'Android App Development'],
     },
     {
       id: 'webDev',
@@ -99,7 +99,7 @@ export const PORTFOLIO_CONFIG = {
     {
       id: 'tools',
       index: '03',
-      items: ['Android Studio', 'VS Code', 'MS Word', 'MS Excel', 'MS Office', 'Tally'],
+      items: ['Android Studio', 'VS Code', 'Tally'],
     },
     {
       id: 'design',
@@ -122,9 +122,7 @@ export const PORTFOLIO_CONFIG = {
       filterGroup: 'mobile',
       coverImage: '/src/assets/images/project_epaisa_cover_1797103847090.jpg',
       isConceptualCover: true,
-      technologies: ['Flutter', 'Dart', 'Firebase', 'Android Studio'],
-      liveUrl: 'https://www.epaisataskapp.in/',
-      liveUrlConfirmed: true,
+      technologies: ['Flutter', 'Dart', 'Kotlin', 'Firebase', 'Android Studio'],
     },
     {
       id: 'mevvi',
@@ -148,7 +146,7 @@ export const PORTFOLIO_CONFIG = {
       filterGroup: 'mobile',
       coverImage: '/src/assets/images/project_qrstudio_cover_1797103849038.jpg',
       isConceptualCover: true,
-      technologies: ['Flutter', 'Dart', 'Android Studio', 'QR Code Design'],
+      technologies: ['Flutter', 'Dart', 'Kotlin', 'Android Studio', 'QR Code Design'],
     },
   ] as ProjectConfig[],
 } as const;

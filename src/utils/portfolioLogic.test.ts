@@ -56,9 +56,12 @@ test('validateContactForm accepts valid contact payload', () => {
   assert.equal(hasValidationErrors(errors), false);
 });
 
-test('projects order places Mevvi beside Epaisa and excludes SM Media', () => {
+test('projects order places Mevvi beside Epaisa, keeps Epaisa Coming Soon with no external link, and excludes SM Media', () => {
   assert.equal(PORTFOLIO_CONFIG.projects.length, 4);
-  assert.equal(PORTFOLIO_CONFIG.projects[0].id, 'epaisa');
+  const epaisa = PORTFOLIO_CONFIG.projects[0];
+  assert.equal(epaisa.id, 'epaisa');
+  assert.equal(epaisa.liveUrl, undefined);
+  assert.equal(epaisa.liveUrlConfirmed, undefined);
   assert.equal(PORTFOLIO_CONFIG.projects[1].id, 'mevvi');
   assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'all').length, 4);
   assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'mobile').length, 3);
@@ -67,12 +70,25 @@ test('projects order places Mevvi beside Epaisa and excludes SM Media', () => {
   const qr = PORTFOLIO_CONFIG.projects.find((p) => p.id === 'qrstudio');
   assert.equal(qr?.filterGroup, 'mobile');
   assert.ok(qr?.technologies.includes('Flutter'));
+  assert.equal(TRANSLATIONS.en.projects.items.epaisa.status, 'Coming Soon');
+  assert.equal(TRANSLATIONS.bn.projects.items.epaisa.status, 'শীঘ্রই আসছে');
+  assert.equal(TRANSLATIONS.hi.projects.items.epaisa.status, 'जल्द आ रहा है');
+  assert.ok(!JSON.stringify(TRANSLATIONS).toLowerCase().includes('epaisataskapp'));
 });
 
-test('skills include all requested programming languages, IDEs, and MS Office tools', () => {
+test('skills include Dart, Kotlin, Flutter, Android Studio, VS Code and exclude Python, C++, MS Office', () => {
   const allSkills = PORTFOLIO_CONFIG.skills.flatMap((c) => c.items);
-  for (const required of ['Python', 'C++', 'Flutter', 'Android Studio', 'VS Code', 'MS Word', 'MS Excel', 'MS Office']) {
+  for (const required of ['Flutter', 'Dart', 'Kotlin', 'Firebase', 'Android Studio', 'VS Code']) {
     assert.ok(allSkills.includes(required), `Missing required skill: ${required}`);
+  }
+  for (const removed of ['Python', 'C++', 'MS Word', 'MS Excel', 'MS Office']) {
+    assert.ok(!allSkills.includes(removed), `Removed skill still present: ${removed}`);
+  }
+  const serializedConfig = JSON.stringify(PORTFOLIO_CONFIG).toLowerCase();
+  const serializedTranslations = JSON.stringify(TRANSLATIONS).toLowerCase();
+  for (const forbidden of ['python', 'c++', 'ms office', 'ms word', 'ms excel']) {
+    assert.ok(!serializedConfig.includes(forbidden), `Config still includes ${forbidden}`);
+    assert.ok(!serializedTranslations.includes(forbidden), `Translations still include ${forbidden}`);
   }
 });
 

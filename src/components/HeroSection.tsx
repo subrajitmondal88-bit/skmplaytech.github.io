@@ -93,13 +93,11 @@ export function HeroSection({ t, onNavigate }: HeroSectionProps) {
               {t.hero.featuredLabel}:
             </span>
             <a
-              href="https://www.epaisataskapp.in/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#projects"
               className="inline-flex items-center gap-1 font-semibold text-black dark:text-white hover:underline transition-colors"
             >
               <span>Epaisa Task App</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#525252] dark:text-[#A3A3A3]" aria-hidden="true" />
+              <span className="text-[#737373] dark:text-[#8A8A8A] font-normal">· Coming Soon</span>
             </a>
             <a
               href={MEVVI_HUB_META.path}

@@ -85,7 +85,7 @@ export function BlogPage({
   };
 
   return (
-    <div className="min-h-screen bg-white text-black dark:bg-black dark:text-white transition-colors duration-300">
+    <div className="relative z-10 min-h-screen bg-white text-black dark:bg-transparent dark:text-white transition-colors duration-300">
       <CustomCursor />
 
       <Navbar

@@ -39,7 +39,7 @@ export function MevviLegalHubPage({
   const data = MEVVI_PRODUCT_OVERVIEW;
 
   return (
-    <div className="min-h-screen bg-white text-[#111111] dark:bg-black dark:text-white transition-colors duration-200">
+    <div className="relative z-10 min-h-screen bg-white text-[#111111] dark:bg-transparent dark:text-white transition-colors duration-200">
       {/* Unified Minimalist Mevvi Legal Header */}
       <header className="sticky top-0 z-40 border-b border-[#E5E5E5] dark:border-[#222222] bg-white/95 dark:bg-black/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">

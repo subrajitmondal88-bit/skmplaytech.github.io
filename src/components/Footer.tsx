@@ -27,7 +27,7 @@ export function Footer({ t, onNavigate, activeLegalSlug, isLegalSurface = false 
   };
 
   return (
-    <footer className="bg-white dark:bg-black py-14 sm:py-16">
+    <footer className="bg-white dark:bg-black/65 dark:backdrop-blur-[2px] py-14 sm:py-16">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         {/* Top Row: SKM PLAY TECH Identity, Site Navigation, Direct Contact */}
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
