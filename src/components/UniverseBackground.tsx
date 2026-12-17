@@ -6,6 +6,12 @@ import {
   normalizeCycleProgress,
   projectUniverseParticle,
 } from '../utils/universeLifecycle';
+import {
+  type ClickMeteor,
+  createClickMeteor,
+  evaluateClickMeteor,
+  pruneExpiredMeteors,
+} from '../utils/meteorShower';
 
 interface DeepStar {
   xNorm: number;
@@ -56,20 +62,28 @@ const DEEP_STARS = createDeepStars(110);
 /**
  * Full-viewport dark-mode background cosmos animation depicting a complete
  * universe lifecycle from Big Bang creation to expansion, supernova, and
- * gravitational Big Crunch collapse before rebirth.
+ * gravitational Big Crunch collapse before rebirth, plus interactive click-triggered
+ * falling comets/meteors.
  */
 export function UniverseBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const meteorCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const meteorCanvas = meteorCanvasRef.current;
+    if (!canvas || !meteorCanvas) return;
     const ctx = canvas.getContext('2d', { alpha: false });
-    if (!ctx) return;
+    const meteorCtx = meteorCanvas.getContext('2d');
+    if (!ctx || !meteorCtx) return;
 
     const warmSprite = createGlowSprite(
       'rgba(255, 250, 240, 0.95)',
       'rgba(245, 224, 182, 0.34)'
+    );
+    const coolMeteorSprite = createGlowSprite(
+      'rgba(255, 255, 255, 0.96)',
+      'rgba(191, 219, 254, 0.38)'
     );
     const nebulaSprite = createGlowSprite(
       'rgba(226, 232, 240, 0.28)',
@@ -94,10 +108,152 @@ export function UniverseBackground() {
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      meteorCanvas.width = Math.max(1, Math.floor(width * dpr));
+      meteorCanvas.height = Math.max(1, Math.floor(height * dpr));
+      meteorCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     updateSize();
     window.addEventListener('resize', updateSize, { passive: true });
+
+    let activeMeteors: ClickMeteor[] = [];
+    let meteorSeq = 0;
+    let meteorRafId = 0;
+
+    const drawMeteorsFrame = (now: number) => {
+      activeMeteors = pruneExpiredMeteors(activeMeteors, now);
+      meteorCanvas.dataset.activeMeteors = String(activeMeteors.length);
+
+      meteorCtx.clearRect(0, 0, width, height);
+
+      if (activeMeteors.length === 0) {
+        meteorRafId = 0;
+        return;
+      }
+
+      meteorCtx.save();
+      meteorCtx.globalCompositeOperation = 'lighter';
+
+      for (let i = 0; i < activeMeteors.length; i += 1) {
+        const meteor = activeMeteors[i];
+        const frame = evaluateClickMeteor(meteor, now);
+        if (!frame.isAlive) continue;
+
+        const rMid = Math.round(215 + frame.warmth * 40);
+        const gMid = Math.round(228 + frame.warmth * 12);
+        const bMid = Math.round(255 - frame.warmth * 72);
+
+        // 1. Origin click ignition ring & pinpoint star flare
+        if (frame.burstAlpha > 0.02) {
+          meteorCtx.strokeStyle = `rgba(${rMid}, ${gMid}, ${bMid}, ${(frame.burstAlpha * 0.72).toFixed(2)})`;
+          meteorCtx.lineWidth = 1.4;
+          meteorCtx.beginPath();
+          meteorCtx.arc(meteor.originX, meteor.originY, frame.burstRadius, 0, Math.PI * 2);
+          meteorCtx.stroke();
+
+          const flareArm = 6 + (1 - frame.burstAlpha) * 7;
+          meteorCtx.strokeStyle = `rgba(255, 255, 255, ${(frame.burstAlpha * 0.85).toFixed(2)})`;
+          meteorCtx.lineWidth = 1.2;
+          meteorCtx.beginPath();
+          meteorCtx.moveTo(meteor.originX - flareArm, meteor.originY);
+          meteorCtx.lineTo(meteor.originX + flareArm, meteor.originY);
+          meteorCtx.moveTo(meteor.originX, meteor.originY - flareArm);
+          meteorCtx.lineTo(meteor.originX, meteor.originY + flareArm);
+          meteorCtx.stroke();
+        }
+
+        // 2. Outer luminous comet tail tapered toward the tip
+        const outerGrad = meteorCtx.createLinearGradient(
+          frame.tailX,
+          frame.tailY,
+          frame.headX,
+          frame.headY
+        );
+        outerGrad.addColorStop(0, `rgba(${rMid}, ${gMid}, ${bMid}, 0)`);
+        outerGrad.addColorStop(
+          0.6,
+          `rgba(${rMid}, ${gMid}, ${bMid}, ${(frame.tailAlpha * 0.36).toFixed(2)})`
+        );
+        outerGrad.addColorStop(
+          1,
+          `rgba(255, 255, 255, ${(frame.tailAlpha * 0.85).toFixed(2)})`
+        );
+
+        meteorCtx.strokeStyle = outerGrad;
+        meteorCtx.lineWidth = frame.headRadius * 2.1;
+        meteorCtx.lineCap = 'round';
+        meteorCtx.beginPath();
+        meteorCtx.moveTo(frame.tailX, frame.tailY);
+        meteorCtx.lineTo(frame.headX, frame.headY);
+        meteorCtx.stroke();
+
+        // 3. Bright plasma inner tail
+        const innerGrad = meteorCtx.createLinearGradient(
+          frame.innerTailX,
+          frame.innerTailY,
+          frame.headX,
+          frame.headY
+        );
+        innerGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        innerGrad.addColorStop(1, `rgba(255, 255, 255, ${frame.headAlpha.toFixed(2)})`);
+        meteorCtx.strokeStyle = innerGrad;
+        meteorCtx.lineWidth = Math.max(1.2, frame.headRadius * 0.9);
+        meteorCtx.beginPath();
+        meteorCtx.moveTo(frame.innerTailX, frame.innerTailY);
+        meteorCtx.lineTo(frame.headX, frame.headY);
+        meteorCtx.stroke();
+
+        // 4. Comet coma glow & crisp white-hot core
+        const glowSize = 18 + frame.headRadius * 4.5;
+        meteorCtx.globalAlpha = frame.headAlpha * 0.85;
+        meteorCtx.drawImage(
+          frame.warmth > 0.5 ? warmSprite : coolMeteorSprite,
+          frame.headX - glowSize,
+          frame.headY - glowSize,
+          glowSize * 2,
+          glowSize * 2
+        );
+
+        meteorCtx.globalAlpha = 1;
+        meteorCtx.fillStyle = `rgba(255, 255, 255, ${frame.headAlpha.toFixed(2)})`;
+        meteorCtx.beginPath();
+        meteorCtx.arc(frame.headX, frame.headY, frame.headRadius, 0, Math.PI * 2);
+        meteorCtx.fill();
+
+        // 5. Shedding stardust sparks along the wake
+        for (let j = 0; j < frame.sparks.length; j += 1) {
+          const spark = frame.sparks[j];
+          if (spark.alpha <= 0.02) continue;
+          meteorCtx.fillStyle = `rgba(${rMid}, ${gMid}, ${bMid}, ${spark.alpha.toFixed(2)})`;
+          meteorCtx.fillRect(
+            spark.x - spark.size * 0.5,
+            spark.y - spark.size * 0.5,
+            spark.size,
+            spark.size
+          );
+        }
+      }
+
+      meteorCtx.restore();
+      meteorRafId = window.requestAnimationFrame(drawMeteorsFrame);
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (prefersReducedMotion) return;
+      if (e.button !== undefined && e.button > 0) return;
+      const now = performance.now();
+      meteorSeq += 1;
+      const meteor = createClickMeteor(e.clientX, e.clientY, now, meteorSeq);
+      activeMeteors = pruneExpiredMeteors([...activeMeteors, meteor], now);
+      meteorCanvas.dataset.activeMeteors = String(activeMeteors.length);
+      meteorCanvas.dataset.lastOrigin = `${Math.round(e.clientX)},${Math.round(e.clientY)}`;
+      if (meteorRafId === 0) {
+        meteorRafId = window.requestAnimationFrame(drawMeteorsFrame);
+      }
+    };
+
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
 
     let rafId = 0;
     const startTime = performance.now();
@@ -270,23 +426,36 @@ export function UniverseBackground() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      if (meteorRafId !== 0) {
+        window.cancelAnimationFrame(meteorRafId);
+      }
+      window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('resize', updateSize);
       motionQuery.removeEventListener('change', handleMotionChange);
     };
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
-    >
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      >
+        <canvas
+          ref={canvasRef}
+          data-testid="universe-background"
+          className="block h-full w-full opacity-85"
+        />
+        {/* Static CSS contrast scrim so white typography remains sharp without per-frame canvas gradients */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_35%_45%,rgba(0,0,0,0.42)_0%,rgba(0,0,0,0.32)_55%,rgba(0,0,0,0.62)_100%)]" />
+      </div>
       <canvas
-        ref={canvasRef}
-        data-testid="universe-background"
-        className="block h-full w-full opacity-85"
+        ref={meteorCanvasRef}
+        aria-hidden="true"
+        data-testid="meteor-overlay"
+        data-active-meteors="0"
+        className="pointer-events-none fixed inset-0 z-[25] h-full w-full mix-blend-screen select-none"
       />
-      {/* Static CSS contrast scrim so white typography remains sharp without per-frame canvas gradients */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_35%_45%,rgba(0,0,0,0.42)_0%,rgba(0,0,0,0.32)_55%,rgba(0,0,0,0.62)_100%)]" />
-    </div>
+    </>
   );
 }

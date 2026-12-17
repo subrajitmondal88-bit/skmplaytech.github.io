@@ -165,6 +165,20 @@ test('translations use SKM PLAY TECH everywhere with zero personal names, zero I
     assert.equal(t.about.paragraphs.length, 4);
     assert.equal(t.focusAreas.items.length, 4);
     assert.equal(t.journey.entries.length, 5);
+
+    const aboutText = JSON.stringify(t.about).toLowerCase();
+    for (const appName of ['epaisa', 'mevvi', 'stitchbook', 'qrstudio', 'make friend online']) {
+      assert.ok(!aboutText.includes(appName), `${lang} About must not mention app name: ${appName}`);
+    }
+    const aboutParagraphWords = t.about.paragraphs
+      .join(' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+    assert.ok(
+      aboutParagraphWords >= 500,
+      `Expected >= 500 words in ${lang} About paragraphs, got ${aboutParagraphWords}`
+    );
   }
 });
 

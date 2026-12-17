@@ -40,8 +40,8 @@ export function AboutSection({ t }: AboutSectionProps) {
             ))}
           </Reveal>
 
-          {/* Right: Clean Company & Product Facts (Emblem Frame Removed) */}
-          <Reveal delay={0.12} className="lg:col-span-5">
+          {/* Right: Clean Company Overview Facts */}
+          <Reveal delay={0.12} className="lg:col-span-5 lg:sticky lg:top-24">
             <dl className="divide-y divide-[#E5E5E5] dark:divide-[#222222] border-t border-b border-[#E5E5E5] dark:border-[#222222]">
               <div className="py-4">
                 <dt className="text-xs font-medium uppercase tracking-[0.08em] text-[#737373] dark:text-[#A3A3A3]">
