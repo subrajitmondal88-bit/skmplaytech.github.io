@@ -47,13 +47,13 @@ export const PORTFOLIO_CONFIG = {
   },
 
   contact: {
-    email: 'smplaytechsoftware@gmail.com',
+    email: 'skmplaytech@gmail.com',
     whatsappNumber: '+91 96095 66782',
     whatsappUrl: 'https://wa.me/919609566782',
     /**
-     * Direct email delivery endpoint via FormSubmit AJAX for smplaytechsoftware@gmail.com
+     * Direct email delivery endpoint via FormSubmit AJAX for skmplaytech@gmail.com
      */
-    formEndpoint: 'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
+    formEndpoint: 'https://formsubmit.co/ajax/skmplaytech@gmail.com',
   },
 
   legalPolicyIds: [
@@ -68,8 +68,8 @@ export const PORTFOLIO_CONFIG = {
     {
       id: 'email',
       label: 'Email',
-      value: 'smplaytechsoftware@gmail.com',
-      href: 'mailto:smplaytechsoftware@gmail.com',
+      value: 'skmplaytech@gmail.com',
+      href: 'mailto:skmplaytech@gmail.com',
       configured: true,
     },
     {

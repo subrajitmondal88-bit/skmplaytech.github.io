@@ -11,7 +11,7 @@ interface FooterProps {
   isLegalSurface?: boolean;
 }
 
-const FOOTER_LINKS = ['home', 'projects', 'skills', 'experience', 'about', 'contact'] as const;
+const FOOTER_LINKS = ['home', 'projects', 'skills', 'experience', 'about', 'blog', 'contact'] as const;
 
 export function Footer({ t, onNavigate, activeLegalSlug, isLegalSurface = false }: FooterProps) {
   const currentYear = new Date().getFullYear();
@@ -55,12 +55,13 @@ export function Footer({ t, onNavigate, activeLegalSlug, isLegalSurface = false 
 
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {FOOTER_LINKS.map((id) => {
-              const targetHref = isOnLegalArea ? `/#${id}` : `#${id}`;
+              const isBlog = id === 'blog';
+              const targetHref = isBlog ? '/blog' : isOnLegalArea ? `/#${id}` : `#${id}`;
               return (
                 <a
                   key={id}
                   href={targetHref}
-                  onClick={(e) => (isOnLegalArea ? handleLinkClick(e, targetHref) : undefined)}
+                  onClick={(e) => (isBlog || isOnLegalArea ? handleLinkClick(e, targetHref) : undefined)}
                   className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3] hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
                 >
                   {t.nav[id]}

@@ -86,7 +86,7 @@ test('site config uses SKM PLAY TECH company branding, location, real email/What
   assert.equal(PORTFOLIO_CONFIG.company.name, 'SKM PLAY TECH');
   assert.ok(!JSON.stringify(PORTFOLIO_CONFIG).includes('photo_6303148022426177136'));
   assert.equal(PORTFOLIO_CONFIG.site.location, 'Nadia, West Bengal, India - 741257');
-  assert.equal(PORTFOLIO_CONFIG.contact.email, 'smplaytechsoftware@gmail.com');
+  assert.equal(PORTFOLIO_CONFIG.contact.email, 'skmplaytech@gmail.com');
   assert.equal(PORTFOLIO_CONFIG.contact.whatsappUrl, 'https://wa.me/919609566782');
   assert.deepEqual(PORTFOLIO_CONFIG.legalPolicyIds, [
     'privacy',
@@ -131,6 +131,7 @@ test('translations use SKM PLAY TECH everywhere with zero personal names, zero I
     assert.ok(!serialized.includes('সুব্রজিৎ'), `${lang} still contains সুব্রজিৎ`);
     assert.ok(!serialized.includes('सुब्रजीत'), `${lang} still contains सुब्रजीत`);
     assert.ok(!serialized.includes('smplaytech.com'), `${lang} still contains smplaytech.com`);
+    assert.ok(!serialized.includes('smplaytechsoftware@gmail.com'), `${lang} still contains old email`);
     assert.ok(!serialized.includes('Instagram'), `${lang} still mentions Instagram`);
     assert.ok(!serialized.includes('Facebook'), `${lang} still mentions Facebook`);
     assert.ok(!serialized.includes('ইনস্টাগ্রাম'), `${lang} still mentions ইনস্টাগ্রাম`);
@@ -139,6 +140,8 @@ test('translations use SKM PLAY TECH everywhere with zero personal names, zero I
     assert.ok(!serialized.includes('फेसबुक'), `${lang} still mentions फेसबुक`);
     assert.ok(serialized.includes('SKM PLAY TECH'), `${lang} missing SKM PLAY TECH branding`);
     assert.ok(!serialized.includes('SM PLAY TECH'), `${lang} still contains old SM PLAY TECH branding`);
+    assert.ok(t.nav.blog.length > 0, `${lang} missing blog nav label`);
+    assert.ok(t.blog.heading.length > 0, `${lang} missing blog heading`);
     assert.ok(t.footer.locationValue.length > 0, `${lang} missing footer location`);
     for (const id of PORTFOLIO_CONFIG.legalPolicyIds) {
       assert.ok(t.footer.legal[id].length > 0, `${lang} missing legal label ${id}`);

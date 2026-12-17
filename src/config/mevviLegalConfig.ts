@@ -33,11 +33,11 @@ export const MEVVI_LEGAL_CONFIG = {
   // --- BUSINESS & CONTACT DETAILS ---
   legalCompanyName: 'SKM PLAY TECH',
   registeredBusinessAddress: 'Nadia, West Bengal, India - 741257',
-  supportEmail: 'smplaytechsoftware@gmail.com',
-  privacyContactEmail: 'smplaytechsoftware@gmail.com',
-  refundSupportEmail: 'smplaytechsoftware@gmail.com',
+  supportEmail: 'skmplaytech@gmail.com',
+  privacyContactEmail: 'skmplaytech@gmail.com',
+  refundSupportEmail: 'skmplaytech@gmail.com',
   grievanceOfficerName: 'SKM PLAY TECH Support Team',
-  grievanceOfficerEmail: 'smplaytechsoftware@gmail.com',
+  grievanceOfficerEmail: 'skmplaytech@gmail.com',
   grievanceOfficerAddress: 'Nadia, West Bengal, India - 741257',
   effectiveDate: 'December 14, 2026',
   lastUpdatedDate: 'December 14, 2026',
@@ -57,7 +57,7 @@ export const MEVVI_LEGAL_CONFIG = {
   /**
    * Direct email delivery endpoint via FormSubmit AJAX (matches Contact form).
    */
-  deletionRequestEndpoint: 'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
+  deletionRequestEndpoint: 'https://formsubmit.co/ajax/skmplaytech@gmail.com',
 } as const;
 
 export const MEVVI_HUB_META = {

@@ -19,6 +19,9 @@ import {
 test('resolveAppRoute resolves Mevvi hub and all five Mevvi legal paths, falling back to home', () => {
   assert.equal(resolveAppRoute('/').type, 'home');
   assert.equal(resolveAppRoute('/unknown').type, 'home');
+  assert.equal(resolveAppRoute('/blog').type, 'blog-index');
+  assert.equal(resolveAppRoute('/blog/').type, 'blog-index');
+  assert.equal(resolveAppRoute('/blog/skmplaytech-android-apps-india').type, 'blog-post');
   assert.equal(resolveAppRoute('/mevvi-legal').type, 'mevvi-hub');
   assert.equal(resolveAppRoute('/mevvi-legal/').type, 'mevvi-hub');
   assert.equal(resolveAppRoute('/mevvi').type, 'mevvi-hub');
@@ -141,7 +144,7 @@ test('all five Mevvi legal documents include exact required section counts and k
   assert.equal(deletion.sections[2].includeDeletionForm, true);
 });
 
-test('legal documents use verified SKM PLAY TECH details, Firebase storage, smplaytechsoftware@gmail.com, and December 14, 2026', () => {
+test('legal documents use verified SKM PLAY TECH details, Firebase storage, skmplaytech@gmail.com, and December 14, 2026', () => {
   const allSerialized = JSON.stringify(MEVVI_LEGAL_DOCUMENTS);
 
   assert.equal(MEVVI_LEGAL_CONFIG.legalCompanyName, 'SKM PLAY TECH');
@@ -153,14 +156,14 @@ test('legal documents use verified SKM PLAY TECH details, Firebase storage, smpl
   );
   assert.equal(MEVVI_LEGAL_CONFIG.effectiveDate, 'December 14, 2026');
   assert.equal(MEVVI_LEGAL_CONFIG.lastUpdatedDate, 'December 14, 2026');
-  assert.equal(MEVVI_LEGAL_CONFIG.supportEmail, 'smplaytechsoftware@gmail.com');
-  assert.equal(MEVVI_LEGAL_CONFIG.privacyContactEmail, 'smplaytechsoftware@gmail.com');
-  assert.equal(MEVVI_LEGAL_CONFIG.refundSupportEmail, 'smplaytechsoftware@gmail.com');
+  assert.equal(MEVVI_LEGAL_CONFIG.supportEmail, 'skmplaytech@gmail.com');
+  assert.equal(MEVVI_LEGAL_CONFIG.privacyContactEmail, 'skmplaytech@gmail.com');
+  assert.equal(MEVVI_LEGAL_CONFIG.refundSupportEmail, 'skmplaytech@gmail.com');
   assert.equal(MEVVI_LEGAL_CONFIG.cloudStorageDetails, 'Firebase');
   assert.equal(MEVVI_LEGAL_CONFIG.deletionProcessingTimeline, 'around 30 days');
   assert.equal(
     MEVVI_LEGAL_CONFIG.deletionRequestEndpoint,
-    'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com'
+    'https://formsubmit.co/ajax/skmplaytech@gmail.com'
   );
 
   const platformFact = MEVVI_PRODUCT_OVERVIEW.quickFacts.find((f) => f.label === 'Platforms');
@@ -177,7 +180,8 @@ test('legal documents use verified SKM PLAY TECH details, Firebase storage, smpl
   assert.ok(!allSerialized.includes('[DELETION_PROCESSING_TIMELINE]'));
   assert.ok(allSerialized.includes('SKM PLAY TECH'));
   assert.ok(!allSerialized.includes('SM PLAY TECH'));
-  assert.ok(allSerialized.includes('smplaytechsoftware@gmail.com'));
+  assert.ok(!allSerialized.includes('smplaytechsoftware@gmail.com'));
+  assert.ok(allSerialized.includes('skmplaytech@gmail.com'));
   assert.ok(allSerialized.includes('Firebase'));
   assert.ok(allSerialized.includes('around 30 days'));
   assert.ok(allSerialized.includes('Nadia, West Bengal, India - 741257'));
@@ -244,7 +248,7 @@ test('submitDeletionRequest never simulates deletion when backend endpoint is em
   }) as unknown as typeof fetch;
   const submitted = await submitDeletionRequest(
     payload,
-    'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
+    'https://formsubmit.co/ajax/skmplaytech@gmail.com',
     mockOkFetch
   );
   assert.equal(submitted.status, 'submitted');
@@ -262,7 +266,7 @@ test('submitDeletionRequest never simulates deletion when backend endpoint is em
     }) as Response) as unknown as typeof fetch;
   const activationNeeded = await submitDeletionRequest(
     payload,
-    'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
+    'https://formsubmit.co/ajax/skmplaytech@gmail.com',
     mockActivationFetch
   );
   assert.equal(activationNeeded.status, 'activation_required');
@@ -281,17 +285,17 @@ test('submitDeletionRequest never simulates deletion when backend endpoint is em
   );
   assert.equal(failed.status, 'error');
 
-  const gmailHref = buildDeletionGmailHref(payload, 'smplaytechsoftware@gmail.com');
-  const mailtoHref = buildDeletionMailtoHref(payload, 'smplaytechsoftware@gmail.com');
+  const gmailHref = buildDeletionGmailHref(payload, 'skmplaytech@gmail.com');
+  const mailtoHref = buildDeletionMailtoHref(payload, 'skmplaytech@gmail.com');
   assert.ok(gmailHref.startsWith('https://mail.google.com/mail/?view=cm'));
-  assert.ok(gmailHref.includes('smplaytechsoftware%40gmail.com'));
-  assert.ok(mailtoHref.startsWith('mailto:smplaytechsoftware@gmail.com?subject='));
+  assert.ok(gmailHref.includes('skmplaytech%40gmail.com'));
+  assert.ok(mailtoHref.startsWith('mailto:skmplaytech@gmail.com?subject='));
 
   // Hanging FormSubmit SMTP response must stop spinning and confirm submission after timeout
   const hangingFetch = (() => new Promise<Response>(() => {})) as unknown as typeof fetch;
   const timedOutResult = await submitDeletionRequest(
     payload,
-    'https://formsubmit.co/ajax/smplaytechsoftware@gmail.com',
+    'https://formsubmit.co/ajax/skmplaytech@gmail.com',
     hangingFetch,
     40
   );

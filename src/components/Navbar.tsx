@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { ArrowRight, Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import type { LanguageCode, ThemeMode } from '../config/portfolioConfig';
 import { LANGUAGE_OPTIONS, type TranslationDictionary } from '../i18n/translations';
@@ -11,9 +11,11 @@ interface NavbarProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   activeSection: string;
+  onNavigate?: (path: string) => void;
+  isHomePage?: boolean;
 }
 
-const NAV_IDS = ['projects', 'skills', 'experience', 'about', 'contact'] as const;
+const NAV_IDS = ['projects', 'skills', 'experience', 'about', 'blog', 'contact'] as const;
 
 export function Navbar({
   t,
@@ -22,6 +24,8 @@ export function Navbar({
   theme,
   onToggleTheme,
   activeSection,
+  onNavigate,
+  isHomePage = true,
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -64,6 +68,23 @@ export function Navbar({
 
   const currentLang = LANGUAGE_OPTIONS.find((item) => item.code === language) ?? LANGUAGE_OPTIONS[0];
 
+  const resolveNavHref = (id: 'home' | (typeof NAV_IDS)[number]) => {
+    if (id === 'blog') return '/blog';
+    if (id === 'home') return isHomePage ? '#home' : '/';
+    return isHomePage ? `#${id}` : `/#${id}`;
+  };
+
+  const handleNavClick = (event: ReactMouseEvent<HTMLAnchorElement>, targetPath: string, isPageRoute: boolean) => {
+    if (!onNavigate) return;
+    if (!isPageRoute && isHomePage) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigate(targetPath);
+  };
+
   return (
     <>
       <a
@@ -83,7 +104,8 @@ export function Navbar({
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-8">
           {/* Animated SKM PLAY TECH Condensed Wordmark */}
           <a
-            href="#home"
+            href={resolveNavHref('home')}
+            onClick={(e) => handleNavClick(e, '/', !isHomePage)}
             aria-label="SKM PLAY TECH"
             className="inline-flex items-center gap-2 font-condensed text-[19px] sm:text-2xl font-extrabold uppercase tracking-[0.04em] text-black dark:text-white whitespace-nowrap shrink-0 group"
           >
@@ -102,10 +124,13 @@ export function Navbar({
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
             {NAV_IDS.map((id) => {
               const isActive = activeSection === id;
+              const isBlog = id === 'blog';
+              const href = resolveNavHref(id);
               return (
                 <a
                   key={id}
-                  href={`#${id}`}
+                  href={href}
+                  onClick={(e) => handleNavClick(e, href, isBlog || !isHomePage)}
                   className={`relative py-1 text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-black dark:text-white'
@@ -189,7 +214,8 @@ export function Navbar({
 
             {/* Split Monochrome CTA Button: [→] LET'S TALK */}
             <a
-              href="#contact"
+              href={resolveNavHref('contact')}
+              onClick={(e) => handleNavClick(e, '/#contact', !isHomePage)}
               className="hidden sm:inline-flex h-10 items-stretch overflow-hidden rounded-md border border-[#D4D4D4] dark:border-[#2E2E2E] bg-white dark:bg-[#0A0A0A] text-xs font-semibold uppercase tracking-[0.08em] text-black dark:text-white hover:border-black dark:hover:border-white transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 group"
             >
               <span className="flex w-9 items-center justify-center bg-black text-white dark:bg-white dark:text-black">
@@ -228,11 +254,17 @@ export function Navbar({
         >
           <div className="flex h-16 items-center justify-between border-b border-[#E5E5E5] dark:border-[#222222] px-5">
             <a
-              href="#home"
-              onClick={() => setMobileMenuOpen(false)}
+              href={resolveNavHref('home')}
+              onClick={(e) => {
+                if (!isHomePage && onNavigate) {
+                  handleNavClick(e, '/', true);
+                } else {
+                  setMobileMenuOpen(false);
+                }
+              }}
               className="font-condensed text-lg font-extrabold uppercase tracking-[0.04em] text-black dark:text-white"
             >
-              SM <span className="text-[#525252] dark:text-[#A3A3A3]">PLAY TECH</span>
+              SKM <span className="text-[#525252] dark:text-[#A3A3A3]">PLAY TECH</span>
             </a>
             <button
               type="button"
@@ -248,11 +280,19 @@ export function Navbar({
             <ul className="space-y-1">
               {(['home', ...NAV_IDS] as const).map((id) => {
                 const isActive = activeSection === id;
+                const isBlog = id === 'blog';
+                const href = resolveNavHref(id);
                 return (
                   <li key={id}>
                     <a
-                      href={`#${id}`}
-                      onClick={() => setMobileMenuOpen(false)}
+                      href={href}
+                      onClick={(e) => {
+                        if ((isBlog || !isHomePage) && onNavigate) {
+                          handleNavClick(e, href, true);
+                        } else {
+                          setMobileMenuOpen(false);
+                        }
+                      }}
                       className={`flex min-h-[48px] items-center justify-between rounded-lg px-4 text-base font-medium transition-colors ${
                         isActive
                           ? 'bg-black text-white dark:bg-white dark:text-black'
@@ -285,8 +325,14 @@ export function Navbar({
               </div>
 
               <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
+                href={resolveNavHref('contact')}
+                onClick={(e) => {
+                  if (!isHomePage && onNavigate) {
+                    handleNavClick(e, '/#contact', true);
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
+                }}
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-black text-white dark:bg-white dark:text-black px-4 text-sm font-semibold uppercase tracking-[0.06em] transition-transform active:scale-[0.98]"
               >
                 <span>{t.nav.letsTalk}</span>

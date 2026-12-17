@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { BackToTop } from './components/BackToTop';
+import { BlogPage } from './components/BlogPage';
 import { ContactSection } from './components/ContactSection';
 import { CustomCursor } from './components/CustomCursor';
 import { FocusAreasSection } from './components/FocusAreasSection';
@@ -21,6 +22,7 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { SkillsSection } from './components/SkillsSection';
 import { MEVVI_HUB_META } from './config/mevviLegalConfig';
 import { PORTFOLIO_CONFIG, type LanguageCode, type ThemeMode } from './config/portfolioConfig';
+import { BLOG_META, BLOG_POSTS } from './data/blogPosts';
 import { MEVVI_LEGAL_DOCUMENTS } from './data/legal';
 import { TRANSLATIONS } from './i18n/translations';
 import { normalizeBasePath, resolveAppRoute, withBasePath } from './utils/legalLogic';
@@ -127,39 +129,97 @@ export default function App() {
     }
   }, [activeTheme, homeTheme, legalTheme]);
 
-  // Sync language & route-specific document metadata
+  // Sync language & route-specific document metadata + Blog JSON-LD
   useEffect(() => {
+    const isBlogRoute = route.type === 'blog-index' || route.type === 'blog-post';
     document.documentElement.lang = isLegalRoute ? 'en' : language;
 
     const descMeta = document.querySelector('meta[name="description"]');
     const canonicalLink = document.querySelector('link[rel="canonical"]');
+    const ogTitleMeta = document.querySelector('meta[property="og:title"]');
+    const ogDescMeta = document.querySelector('meta[property="og:description"]');
     const ogUrlMeta = document.querySelector('meta[property="og:url"]');
     let canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}/`;
+    let activeTitle = t.meta.title;
+    let activeDescription = t.meta.description;
 
-    if (route.type === 'mevvi-hub') {
-      document.title = MEVVI_HUB_META.seoTitle;
+    if (route.type === 'blog-index') {
+      activeTitle = BLOG_META.seoTitle;
+      activeDescription = BLOG_META.seoDescription;
+      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${BLOG_META.path}`;
+    } else if (route.type === 'blog-post') {
+      activeTitle = route.post.seoTitle;
+      activeDescription = route.post.seoDescription;
+      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${BLOG_META.path}/${route.post.slug}`;
+    } else if (route.type === 'mevvi-hub') {
+      activeTitle = MEVVI_HUB_META.seoTitle;
+      activeDescription = MEVVI_HUB_META.seoDescription;
       canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${MEVVI_HUB_META.path}`;
-      if (descMeta) {
-        descMeta.setAttribute('content', MEVVI_HUB_META.seoDescription);
-      }
     } else if (route.type === 'legal') {
-      document.title = route.meta.seoTitle;
+      activeTitle = route.meta.seoTitle;
+      activeDescription = route.meta.seoDescription;
       canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${route.meta.path}`;
-      if (descMeta) {
-        descMeta.setAttribute('content', route.meta.seoDescription);
-      }
-    } else {
-      document.title = t.meta.title;
-      if (descMeta) {
-        descMeta.setAttribute('content', t.meta.description);
-      }
     }
 
-    if (canonicalLink) {
-      canonicalLink.setAttribute('href', canonicalUrl);
-    }
-    if (ogUrlMeta) {
-      ogUrlMeta.setAttribute('content', canonicalUrl);
+    document.title = activeTitle;
+    if (descMeta) descMeta.setAttribute('content', activeDescription);
+    if (ogTitleMeta) ogTitleMeta.setAttribute('content', activeTitle);
+    if (ogDescMeta) ogDescMeta.setAttribute('content', activeDescription);
+    if (canonicalLink) canonicalLink.setAttribute('href', canonicalUrl);
+    if (ogUrlMeta) ogUrlMeta.setAttribute('content', canonicalUrl);
+
+    const existingJsonLd = document.getElementById('route-blog-jsonld');
+    if (isBlogRoute) {
+      const script = existingJsonLd ?? document.createElement('script');
+      script.id = 'route-blog-jsonld';
+      script.setAttribute('type', 'application/ld+json');
+      const payload =
+        route.type === 'blog-post'
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'BlogPosting',
+              headline: route.post.title,
+              description: route.post.seoDescription,
+              datePublished: route.post.publishedIso,
+              dateModified: route.post.publishedIso,
+              keywords: route.post.keywords.join(', '),
+              url: canonicalUrl,
+              author: {
+                '@type': 'Organization',
+                name: PORTFOLIO_CONFIG.company.name,
+                url: PORTFOLIO_CONFIG.site.websiteUrl,
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: PORTFOLIO_CONFIG.company.name,
+                url: PORTFOLIO_CONFIG.site.websiteUrl,
+              },
+            }
+          : {
+              '@context': 'https://schema.org',
+              '@type': 'Blog',
+              name: BLOG_META.seoTitle,
+              description: BLOG_META.seoDescription,
+              url: canonicalUrl,
+              publisher: {
+                '@type': 'Organization',
+                name: PORTFOLIO_CONFIG.company.name,
+                url: PORTFOLIO_CONFIG.site.websiteUrl,
+              },
+              blogPost: BLOG_POSTS.map((post) => ({
+                '@type': 'BlogPosting',
+                headline: post.title,
+                url: `${PORTFOLIO_CONFIG.site.websiteUrl}${BLOG_META.path}/${post.slug}`,
+                datePublished: post.publishedIso,
+                keywords: post.keywords.join(', '),
+              })),
+            };
+      script.textContent = JSON.stringify(payload);
+      if (!existingJsonLd) {
+        document.head.appendChild(script);
+      }
+    } else if (existingJsonLd) {
+      existingJsonLd.remove();
     }
 
     try {
@@ -205,6 +265,20 @@ export default function App() {
     setLegalTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  if (route.type === 'blog-index' || route.type === 'blog-post') {
+    return (
+      <BlogPage
+        t={t}
+        language={language}
+        onLanguageChange={setLanguage}
+        theme={homeTheme}
+        onToggleTheme={toggleHomeTheme}
+        onNavigate={navigate}
+        activePost={route.type === 'blog-post' ? route.post : undefined}
+      />
+    );
+  }
+
   if (route.type === 'mevvi-hub') {
     return (
       <MevviLegalHubPage
@@ -241,6 +315,8 @@ export default function App() {
         theme={homeTheme}
         onToggleTheme={toggleHomeTheme}
         activeSection={activeSection}
+        onNavigate={navigate}
+        isHomePage
       />
 
       <main id="main-content">

@@ -4,9 +4,12 @@ import {
   type LegalPageSlug,
   type LegalRouteMeta,
 } from '../config/mevviLegalConfig';
+import { BLOG_META, BLOG_POSTS, type BlogPost } from '../data/blogPosts';
 
 export type AppRoute =
   | { type: 'home' }
+  | { type: 'blog-index' }
+  | { type: 'blog-post'; slug: string; post: BlogPost }
   | { type: 'mevvi-hub' }
   | { type: 'legal'; slug: LegalPageSlug; meta: LegalRouteMeta };
 
@@ -79,11 +82,24 @@ export function resolvePublicAssetUrl(src: string, baseUrl = '/'): string {
 
 /**
  * Normalizes a browser pathname and resolves it to the main home page,
- * the Mevvi Product & Legal Hub (/mevvi-legal or /mevvi), or one of the five legal pages.
- * Works cleanly on root domains as well as GitHub Pages repository subpaths.
+ * the Blog index (/blog) or article (/blog/:slug), the Mevvi Product & Legal Hub,
+ * or one of the five legal pages. Works cleanly on root domains and subpaths.
  */
 export function resolveAppRoute(pathname: string, basePath = ''): AppRoute {
   const cleaned = stripBasePath(pathname, basePath);
+
+  if (cleaned === BLOG_META.path) {
+    return { type: 'blog-index' };
+  }
+
+  if (cleaned.startsWith(`${BLOG_META.path}/`)) {
+    const slug = cleaned.slice(BLOG_META.path.length + 1);
+    const post = BLOG_POSTS.find((item) => item.slug === slug);
+    if (post) {
+      return { type: 'blog-post', slug: post.slug, post };
+    }
+    return { type: 'blog-index' };
+  }
 
   if (MEVVI_HUB_META.aliasPaths.includes(cleaned)) {
     return { type: 'mevvi-hub' };
@@ -95,6 +111,19 @@ export function resolveAppRoute(pathname: string, basePath = ''): AppRoute {
 
   // Fallback suffix check when built with relative base './' under a repo subpath
   if (!normalizeBasePath(basePath)) {
+    if (cleaned.endsWith(BLOG_META.path)) {
+      return { type: 'blog-index' };
+    }
+    const blogSegmentIndex = cleaned.lastIndexOf(`${BLOG_META.path}/`);
+    if (blogSegmentIndex !== -1) {
+      const slug = cleaned.slice(blogSegmentIndex + BLOG_META.path.length + 1);
+      const post = BLOG_POSTS.find((item) => item.slug === slug);
+      if (post) {
+        return { type: 'blog-post', slug: post.slug, post };
+      }
+      return { type: 'blog-index' };
+    }
+
     for (const alias of MEVVI_HUB_META.aliasPaths) {
       if (cleaned.endsWith(alias)) {
         return { type: 'mevvi-hub' };
@@ -281,7 +310,7 @@ export async function submitDeletionRequest(
           return {
             status: 'activation_required',
             message:
-              'Automatic email relay needs one-time activation: FormSubmit sent an "Activate Form" email to smplaytechsoftware@gmail.com (check Inbox and Spam). Click that link once to activate automatic delivery, or send your request directly right now using Gmail / Email below.',
+              'Automatic email relay needs one-time activation: FormSubmit sent an "Activate Form" email to skmplaytech@gmail.com (check Inbox and Spam). Click that link once to activate automatic delivery, or send your request directly right now using Gmail / Email below.',
           };
         }
 
@@ -291,20 +320,20 @@ export async function submitDeletionRequest(
             serverMessage ||
             'We could not deliver your request automatically right now (HTTP ' +
               response.status +
-              '). Please use the direct Gmail or Email button below to send your deletion request to smplaytechsoftware@gmail.com.',
+              '). Please use the direct Gmail or Email button below to send your deletion request to skmplaytech@gmail.com.',
         };
       }
 
       return {
         status: 'submitted',
         message:
-          'Your account deletion request has been sent directly to smplaytechsoftware@gmail.com for ownership verification. Eligible account deletion is processed within around 30 days.',
+          'Your account deletion request has been sent directly to skmplaytech@gmail.com for ownership verification. Eligible account deletion is processed within around 30 days.',
       };
     } catch {
       return {
         status: 'error',
         message:
-          'Unable to reach the automatic email delivery service right now. Please use the direct Gmail or Email button below to send your deletion request to smplaytechsoftware@gmail.com.',
+          'Unable to reach the automatic email delivery service right now. Please use the direct Gmail or Email button below to send your deletion request to skmplaytech@gmail.com.',
       };
     }
   })();
@@ -319,7 +348,7 @@ export async function submitDeletionRequest(
       resolve({
         status: 'submitted',
         message:
-          'Your account deletion request has been submitted to smplaytechsoftware@gmail.com for ownership verification. Eligible account deletion is processed within around 30 days.',
+          'Your account deletion request has been submitted to skmplaytech@gmail.com for ownership verification. Eligible account deletion is processed within around 30 days.',
       });
     }, responseTimeoutMs);
   });

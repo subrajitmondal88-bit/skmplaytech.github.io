@@ -24,6 +24,7 @@ export interface TranslationDictionary {
   nav: {
     home: string;
     about: string;
+    blog: string;
     skills: string;
     projects: string;
     experience: string;
@@ -150,6 +151,25 @@ export interface TranslationDictionary {
       };
     };
   };
+  blog: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    searchAriaLabel: string;
+    allCategories: string;
+    readArticle: string;
+    backToBlog: string;
+    backToHome: string;
+    publishedLabel: string;
+    keywordsHeading: string;
+    noResults: string;
+    resetFilters: string;
+    previousPost: string;
+    nextPost: string;
+    relatedProductCta: string;
+    articlesCountSuffix: string;
+  };
   footer: {
     tagline: string;
     rights: string;
@@ -182,6 +202,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     nav: {
       home: 'Home',
       about: 'About',
+      blog: 'Blog',
       skills: 'Tech Stack',
       projects: 'Products',
       experience: 'Product Roadmap',
@@ -432,10 +453,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         submittingButton: 'Sending...',
         successTitle: 'Message sent to SKM PLAY TECH.',
         successMessage:
-          'Your message has been delivered to smplaytechsoftware@gmail.com. Our team will reply to your email soon.',
+          'Your message has been delivered to skmplaytech@gmail.com. Our team will reply to your email soon.',
         fallbackTitle: 'Open your email app to finish sending.',
         fallbackMessage:
-          'Direct delivery was blocked in this browser. Click below to send directly to smplaytechsoftware@gmail.com.',
+          'Direct delivery was blocked in this browser. Click below to send directly to skmplaytech@gmail.com.',
         fallbackEmailButton: 'Send via Email App',
         errors: {
           nameRequired: 'Please enter your name.',
@@ -448,6 +469,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
           messageShort: 'Please include at least 10 characters.',
         },
       },
+    },
+    blog: {
+      eyebrow: 'SKM PLAY TECH Blog & Updates',
+      heading: 'Product Guides, App Releases & Tech Notes.',
+      subtitle:
+        'Official articles from SKM PLAY TECH covering Epaisa Task App, Mevvi — Make Friend Online, StitchBook, QRStudio, and Android app development.',
+      searchPlaceholder: 'Search apps, topics, or keywords...',
+      searchAriaLabel: 'Search SKM PLAY TECH blog articles',
+      allCategories: 'All Articles',
+      readArticle: 'Read Article',
+      backToBlog: 'All Blog Articles',
+      backToHome: 'Back to Home',
+      publishedLabel: 'Published',
+      keywordsHeading: 'Related Search Topics',
+      noResults: 'No articles matched your search. Clear the filter to view all SKM PLAY TECH guides.',
+      resetFilters: 'Show All Articles',
+      previousPost: 'Previous Article',
+      nextPost: 'Next Article',
+      relatedProductCta: 'Explore SKM PLAY TECH Products',
+      articlesCountSuffix: 'articles',
     },
     footer: {
       tagline: 'SKM PLAY TECH — Mobile Apps & Digital Products.',
@@ -475,6 +516,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     nav: {
       home: 'হোম',
       about: 'সম্পর্কে',
+      blog: 'ব্লগ',
       skills: 'প্রযুক্তি',
       projects: 'প্রোডাক্ট',
       experience: 'রোডম্যাপ',
@@ -718,9 +760,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         submitButton: 'বার্তা পাঠান',
         submittingButton: 'পাঠানো হচ্ছে...',
         successTitle: 'SKM PLAY TECH-এ বার্তা পৌঁছে গেছে।',
-        successMessage: 'আপনার বার্তা smplaytechsoftware@gmail.com-এ পাঠানো হয়েছে। দ্রুত উত্তর দেওয়া হবে।',
+        successMessage: 'আপনার বার্তা skmplaytech@gmail.com-এ পাঠানো হয়েছে। দ্রুত উত্তর দেওয়া হবে।',
         fallbackTitle: 'ইমেল অ্যাপ দিয়ে পাঠান।',
-        fallbackMessage: 'নিচের বাটনে ক্লিক করে সরাসরি smplaytechsoftware@gmail.com-এ বার্তা পাঠান।',
+        fallbackMessage: 'নিচের বাটনে ক্লিক করে সরাসরি skmplaytech@gmail.com-এ বার্তা পাঠান।',
         fallbackEmailButton: 'ইমেল অ্যাপ খুলুন',
         errors: {
           nameRequired: 'অনুগ্রহ করে আপনার নাম লিখুন।',
@@ -733,6 +775,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
           messageShort: 'বার্তা কমপক্ষে ১০ অক্ষরের হতে হবে।',
         },
       },
+    },
+    blog: {
+      eyebrow: 'SKM PLAY TECH ব্লগ ও আপডেট',
+      heading: 'অ্যাপ গাইড, প্রোডাক্ট আপডেট ও টেক নোটস।',
+      subtitle:
+        'Epaisa Task App, Mevvi — Make Friend Online, StitchBook, QRStudio এবং অ্যান্ড্রয়েড অ্যাপ ডেভেলপমেন্ট নিয়ে SKM PLAY TECH-এর অফিসিয়াল ব্লগ।',
+      searchPlaceholder: 'কীওয়ার্ড বা অ্যাপের নাম খুঁজুন (যেমন Mevvi, Epaisa, QRStudio)...',
+      searchAriaLabel: 'ব্লগ আর্টিকেল খুঁজুন',
+      allCategories: 'সব আর্টিকেল',
+      readArticle: 'সম্পূর্ণ পড়ুন',
+      backToBlog: 'সব ব্লগ আর্টিকেল',
+      backToHome: 'হোমে ফিরে যান',
+      publishedLabel: 'প্রকাশিত',
+      keywordsHeading: 'সম্পর্কিত সার্চ বিষয়সমূহ',
+      noResults: 'এই কীওয়ার্ডে কোনো আর্টিকেল পাওয়া যায়নি। সব আর্টিকেল দেখতে ফিল্টার রিসেট করুন।',
+      resetFilters: 'সব আর্টিকেল দেখুন',
+      previousPost: 'আগের আর্টিকেল',
+      nextPost: 'পরবর্তী আর্টিকেল',
+      relatedProductCta: 'SKM PLAY TECH প্রোডাক্ট দেখুন',
+      articlesCountSuffix: 'টি আর্টিকেল',
     },
     footer: {
       tagline: 'SKM PLAY TECH — মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট।',
@@ -760,6 +822,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     nav: {
       home: 'होम',
       about: 'परिचय',
+      blog: 'ब्लॉग',
       skills: 'टेक स्टैक',
       projects: 'प्रोडक्ट्स',
       experience: 'रोडमैप',
@@ -1003,9 +1066,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         submitButton: 'संदेश भेजें',
         submittingButton: 'भेजा जा रहा है...',
         successTitle: 'SKM PLAY TECH को संदेश मिल गया है।',
-        successMessage: 'आपका संदेश smplaytechsoftware@gmail.com पर सफलतापूर्वक भेज दिया गया है। हमारी टीम जल्द जवाब देगी।',
+        successMessage: 'आपका संदेश skmplaytech@gmail.com पर सफलतापूर्वक भेज दिया गया है। हमारी टीम जल्द जवाब देगी।',
         fallbackTitle: 'ईमेल ऐप से भेजें।',
-        fallbackMessage: 'नीचे क्लिक करके सीधे smplaytechsoftware@gmail.com पर संदेश भेजें।',
+        fallbackMessage: 'नीचे क्लिक करके सीधे skmplaytech@gmail.com पर संदेश भेजें।',
         fallbackEmailButton: 'ईमेल ऐप खोलें',
         errors: {
           nameRequired: 'कृपया अपना नाम लिखें।',
@@ -1018,6 +1081,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
           messageShort: 'संदेश कम से कम 10 अक्षरों का होना चाहिए।',
         },
       },
+    },
+    blog: {
+      eyebrow: 'SKM PLAY TECH ब्लॉग और अपडेट्स',
+      heading: 'प्रोडक्ट गाइड्स, ऐप अपडेट्स और टेक नोट्स।',
+      subtitle:
+        'Epaisa Task App, Mevvi — Make Friend Online, StitchBook, QRStudio और एंड्रॉइड ऐप डेवलपमेंट पर SKM PLAY TECH के आधिकारिक लेख।',
+      searchPlaceholder: 'कीवर्ड या ऐप खोजें (जैसे Mevvi, Epaisa, QRStudio)...',
+      searchAriaLabel: 'ब्लॉग लेख खोजें',
+      allCategories: 'सभी लेख',
+      readArticle: 'पूरा लेख पढ़ें',
+      backToBlog: 'सभी ब्लॉग लेख',
+      backToHome: 'होम पर वापस जाएं',
+      publishedLabel: 'प्रकाशित',
+      keywordsHeading: 'संबंधित सर्च विषय',
+      noResults: 'आपकी खोज से कोई लेख नहीं मिला। सभी लेख देखने के लिए फ़िल्टर रीसेट करें।',
+      resetFilters: 'सभी लेख दिखाएं',
+      previousPost: 'पिछला लेख',
+      nextPost: 'अगला लेख',
+      relatedProductCta: 'SKM PLAY TECH प्रोडक्ट्स देखें',
+      articlesCountSuffix: 'लेख',
     },
     footer: {
       tagline: 'SKM PLAY TECH — मोबाइल ऐप्स और डिजिटल प्रोडक्ट्स।',
