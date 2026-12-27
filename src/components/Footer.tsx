@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { Mail, MapPin, MessageCircle } from 'lucide-react';
-import { LEGAL_ROUTES, type LegalPageSlug } from '../config/mevviLegalConfig';
+import { COMPANY_LEGAL_ROUTES } from '../config/legalSuiteConfig';
+import type { LegalPageSlug } from '../config/mevviLegalConfig';
 import { PORTFOLIO_CONFIG } from '../config/portfolioConfig';
 import type { TranslationDictionary } from '../i18n/translations';
 
@@ -90,7 +91,7 @@ export function Footer({ t, onNavigate, activeLegalSlug, isLegalSurface = false 
           </div>
         </div>
 
-        {/* Location Row (Followed by Legal & Policies) */}
+        {/* Location Row (Followed by Legal & Policies — Company-Only) */}
         <div className="mt-10 border-t border-[#E5E5E5] dark:border-[#222222] pt-8 space-y-5">
           {/* Location */}
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#525252] dark:text-[#A3A3A3]">
@@ -101,12 +102,12 @@ export function Footer({ t, onNavigate, activeLegalSlug, isLegalSurface = false 
             <span>{t.footer.locationValue}</span>
           </div>
 
-          {/* Dedicated Legal & Policy Page Routes */}
+          {/* Company-Only Legal & Policy Page Routes */}
           <nav
             aria-label={t.footer.legalHeading}
             className="flex flex-wrap items-center gap-x-5 gap-y-2.5"
           >
-            {LEGAL_ROUTES.map((route, idx) => {
+            {COMPANY_LEGAL_ROUTES.map((route, idx) => {
               const isCurrent = activeLegalSlug === route.slug;
               return (
                 <div key={route.slug} className="inline-flex items-center gap-5">
@@ -122,7 +123,7 @@ export function Footer({ t, onNavigate, activeLegalSlug, isLegalSurface = false 
                   >
                     {route.navLabel}
                   </a>
-                  {idx < LEGAL_ROUTES.length - 1 && (
+                  {idx < COMPANY_LEGAL_ROUTES.length - 1 && (
                     <span
                       aria-hidden="true"
                       className="text-[#D4D4D4] dark:text-[#333333] select-none"

@@ -12,19 +12,25 @@ import { CustomCursor } from './components/CustomCursor';
 import { FocusAreasSection } from './components/FocusAreasSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { HowToUsePage } from './components/HowToUsePage';
 import { JourneySection } from './components/JourneySection';
+import { AppLegalHubPage } from './components/legal/AppLegalHubPage';
 import { LegalPageLayout } from './components/legal/LegalPageLayout';
-import { MevviLegalHubPage } from './components/legal/MevviLegalHubPage';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeSection } from './components/ResumeSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SkillsSection } from './components/SkillsSection';
 import { UniverseBackground } from './components/UniverseBackground';
-import { MEVVI_HUB_META } from './config/mevviLegalConfig';
+import { COMPANY_LEGAL_CONFIG, COMPANY_LEGAL_ROUTES } from './config/legalSuiteConfig';
 import { PORTFOLIO_CONFIG, type LanguageCode, type ThemeMode } from './config/portfolioConfig';
 import { BLOG_META, BLOG_POSTS } from './data/blogPosts';
-import { MEVVI_LEGAL_DOCUMENTS } from './data/legal';
+import {
+  HOW_TO_USE_BASE_PATH,
+  HOW_TO_USE_UI_LABELS,
+} from './data/howToUseGuides';
+import { APP_LEGAL_DOCUMENTS } from './data/legal/appLegalSuites';
+import { COMPANY_LEGAL_DOCUMENTS } from './data/legal/companyLegal';
 import { TRANSLATIONS } from './i18n/translations';
 import { normalizeBasePath, resolveAppRoute, withBasePath } from './utils/legalLogic';
 import { resolveInitialLanguage, resolveInitialTheme } from './utils/portfolioLogic';
@@ -72,7 +78,10 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
 
   const route = resolveAppRoute(pathname, APP_BASE_PATH);
-  const isLegalRoute = route.type === 'legal' || route.type === 'mevvi-hub';
+  const isLegalRoute =
+    route.type === 'legal' ||
+    route.type === 'app-legal-hub' ||
+    route.type === 'app-legal-doc';
   const activeTheme: ThemeMode = isLegalRoute ? legalTheme : homeTheme;
   const t = TRANSLATIONS[language];
 
@@ -152,10 +161,22 @@ export default function App() {
       activeTitle = route.post.seoTitle;
       activeDescription = route.post.seoDescription;
       canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${BLOG_META.path}/${route.post.slug}`;
-    } else if (route.type === 'mevvi-hub') {
-      activeTitle = MEVVI_HUB_META.seoTitle;
-      activeDescription = MEVVI_HUB_META.seoDescription;
-      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${MEVVI_HUB_META.path}`;
+    } else if (route.type === 'how-to-use-index') {
+      activeTitle = HOW_TO_USE_UI_LABELS[language].indexSeoTitle;
+      activeDescription = HOW_TO_USE_UI_LABELS[language].indexSeoDescription;
+      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${HOW_TO_USE_BASE_PATH}`;
+    } else if (route.type === 'how-to-use') {
+      activeTitle = route.guide.locales[language].seoTitle;
+      activeDescription = route.guide.locales[language].seoDescription;
+      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${route.guide.path}`;
+    } else if (route.type === 'app-legal-hub') {
+      activeTitle = route.hub.seoTitle;
+      activeDescription = route.hub.seoDescription;
+      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${route.hub.hubPath}`;
+    } else if (route.type === 'app-legal-doc') {
+      activeTitle = route.meta.seoTitle;
+      activeDescription = route.meta.seoDescription;
+      canonicalUrl = `${PORTFOLIO_CONFIG.site.websiteUrl}${route.meta.routePath}`;
     } else if (route.type === 'legal') {
       activeTitle = route.meta.seoTitle;
       activeDescription = route.meta.seoDescription;
@@ -219,6 +240,27 @@ export default function App() {
       if (!existingJsonLd) {
         document.head.appendChild(script);
       }
+    } else if (route.type === 'how-to-use') {
+      const script = existingJsonLd ?? document.createElement('script');
+      script.id = 'route-blog-jsonld';
+      script.setAttribute('type', 'application/ld+json');
+      const guideLocale = route.guide.locales[language];
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: guideLocale.title,
+        description: guideLocale.seoDescription,
+        url: canonicalUrl,
+        step: guideLocale.steps.map((s, idx) => ({
+          '@type': 'HowToStep',
+          position: idx + 1,
+          name: s.title,
+          text: s.description,
+        })),
+      });
+      if (!existingJsonLd) {
+        document.head.appendChild(script);
+      }
     } else if (existingJsonLd) {
       existingJsonLd.remove();
     }
@@ -268,6 +310,23 @@ export default function App() {
 
   const universeLayer = activeTheme === 'dark' ? <UniverseBackground /> : null;
 
+  if (route.type === 'how-to-use-index' || route.type === 'how-to-use') {
+    return (
+      <>
+        {universeLayer}
+        <HowToUsePage
+          t={t}
+          language={language}
+          onLanguageChange={setLanguage}
+          theme={homeTheme}
+          onToggleTheme={toggleHomeTheme}
+          onNavigate={navigate}
+          activeGuide={route.type === 'how-to-use' ? route.guide : undefined}
+        />
+      </>
+    );
+  }
+
   if (route.type === 'blog-index' || route.type === 'blog-post') {
     return (
       <>
@@ -285,11 +344,12 @@ export default function App() {
     );
   }
 
-  if (route.type === 'mevvi-hub') {
+  if (route.type === 'app-legal-hub') {
     return (
       <>
         {universeLayer}
-        <MevviLegalHubPage
+        <AppLegalHubPage
+          hub={route.hub}
           theme={legalTheme}
           onToggleTheme={toggleLegalTheme}
           onNavigate={navigate}
@@ -299,17 +359,55 @@ export default function App() {
     );
   }
 
-  if (route.type === 'legal') {
-    const legalDocument = MEVVI_LEGAL_DOCUMENTS[route.slug];
+  if (route.type === 'app-legal-doc') {
+    const appDoc = APP_LEGAL_DOCUMENTS[route.appId][route.slug];
     return (
       <>
         {universeLayer}
         <LegalPageLayout
-          document={legalDocument}
+          document={appDoc}
           theme={legalTheme}
           onToggleTheme={toggleLegalTheme}
           onNavigate={navigate}
           t={t}
+          isCompanyScope={false}
+          entityName={route.hub.appName}
+          applicationLabel={`${route.hub.appName} (${route.hub.category})`}
+          platformsLabel={route.hub.platforms}
+          hubPath={route.hub.hubPath}
+          hubLabel={`${route.hub.appName} Legal`}
+          routes={route.hub.routes}
+          supportEmail={COMPANY_LEGAL_CONFIG.supportEmail}
+          deletionEndpoint={COMPANY_LEGAL_CONFIG.deletionRequestEndpoint}
+          usernameLabel={route.hub.usernameLabel}
+          usernamePlaceholder={route.hub.usernamePlaceholder}
+        />
+      </>
+    );
+  }
+
+  if (route.type === 'legal') {
+    const companyDoc = COMPANY_LEGAL_DOCUMENTS[route.slug];
+    return (
+      <>
+        {universeLayer}
+        <LegalPageLayout
+          document={companyDoc}
+          theme={legalTheme}
+          onToggleTheme={toggleLegalTheme}
+          onNavigate={navigate}
+          t={t}
+          isCompanyScope
+          entityName={COMPANY_LEGAL_CONFIG.entityName}
+          applicationLabel={`${COMPANY_LEGAL_CONFIG.entityName} (${COMPANY_LEGAL_CONFIG.category})`}
+          platformsLabel={COMPANY_LEGAL_CONFIG.platforms}
+          hubPath="/privacy-policy"
+          hubLabel="Company Legal"
+          routes={COMPANY_LEGAL_ROUTES}
+          supportEmail={COMPANY_LEGAL_CONFIG.supportEmail}
+          deletionEndpoint={COMPANY_LEGAL_CONFIG.deletionRequestEndpoint}
+          usernameLabel="Full name or inquiry reference"
+          usernamePlaceholder="Your name or email subject"
         />
       </>
     );
@@ -335,7 +433,7 @@ export default function App() {
 
       <main id="main-content">
         <HeroSection t={t} onNavigate={navigate} />
-        <ProjectsSection t={t} onNavigate={navigate} />
+        <ProjectsSection t={t} language={language} onNavigate={navigate} />
         <FocusAreasSection t={t} />
         <SkillsSection t={t} />
         <JourneySection t={t} />

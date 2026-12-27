@@ -1,16 +1,36 @@
 import {
+  APP_LEGAL_HUB_LIST,
+  COMPANY_LEGAL_ROUTES,
+  type AppLegalHubConfig,
+  type AppLegalId,
+  type ScopedLegalRouteMeta,
+} from '../config/legalSuiteConfig';
+import {
   LEGAL_ROUTES,
-  MEVVI_HUB_META,
   type LegalPageSlug,
   type LegalRouteMeta,
 } from '../config/mevviLegalConfig';
 import { BLOG_META, BLOG_POSTS, type BlogPost } from '../data/blogPosts';
+import {
+  HOW_TO_USE_BASE_PATH,
+  getHowToUseGuideBySlug,
+  type AppHowToUseGuide,
+} from '../data/howToUseGuides';
 
 export type AppRoute =
   | { type: 'home' }
   | { type: 'blog-index' }
   | { type: 'blog-post'; slug: string; post: BlogPost }
-  | { type: 'mevvi-hub' }
+  | { type: 'how-to-use-index' }
+  | { type: 'how-to-use'; slug: string; guide: AppHowToUseGuide }
+  | { type: 'app-legal-hub'; appId: AppLegalId; hub: AppLegalHubConfig }
+  | {
+      type: 'app-legal-doc';
+      appId: AppLegalId;
+      slug: LegalPageSlug;
+      hub: AppLegalHubConfig;
+      meta: ScopedLegalRouteMeta;
+    }
   | { type: 'legal'; slug: LegalPageSlug; meta: LegalRouteMeta };
 
 /**
@@ -80,10 +100,33 @@ export function resolvePublicAssetUrl(src: string, baseUrl = '/'): string {
   return `${prefix}${relativePath}`;
 }
 
+function matchAppLegalPath(cleaned: string, suffixFallback: boolean): AppRoute | null {
+  for (const hub of APP_LEGAL_HUB_LIST) {
+    for (const appRoute of hub.routes) {
+      if (suffixFallback ? cleaned.endsWith(appRoute.routePath) : cleaned === appRoute.routePath) {
+        return {
+          type: 'app-legal-doc',
+          appId: hub.appId,
+          slug: appRoute.slug,
+          hub,
+          meta: appRoute,
+        };
+      }
+    }
+    for (const alias of hub.aliasPaths) {
+      if (suffixFallback ? cleaned.endsWith(alias) : cleaned === alias) {
+        return { type: 'app-legal-hub', appId: hub.appId, hub };
+      }
+    }
+  }
+  return null;
+}
+
 /**
  * Normalizes a browser pathname and resolves it to the main home page,
- * the Blog index (/blog) or article (/blog/:slug), the Mevvi Product & Legal Hub,
- * or one of the five legal pages. Works cleanly on root domains and subpaths.
+ * the Blog index (/blog) or article (/blog/:slug), the How-to-Use hub/pages,
+ * any of the 5 app-specific legal hubs/policies (/<app>-legal[/:policy]),
+ * or the 5 company-only SKM PLAY TECH legal pages (/privacy-policy, etc.).
  */
 export function resolveAppRoute(pathname: string, basePath = ''): AppRoute {
   const cleaned = stripBasePath(pathname, basePath);
@@ -101,12 +144,27 @@ export function resolveAppRoute(pathname: string, basePath = ''): AppRoute {
     return { type: 'blog-index' };
   }
 
-  if (MEVVI_HUB_META.aliasPaths.includes(cleaned)) {
-    return { type: 'mevvi-hub' };
+  if (cleaned === HOW_TO_USE_BASE_PATH) {
+    return { type: 'how-to-use-index' };
   }
-  const matched = LEGAL_ROUTES.find((route) => route.path === cleaned);
-  if (matched) {
-    return { type: 'legal', slug: matched.slug, meta: matched };
+
+  if (cleaned.startsWith(`${HOW_TO_USE_BASE_PATH}/`)) {
+    const slug = cleaned.slice(HOW_TO_USE_BASE_PATH.length + 1);
+    const guide = getHowToUseGuideBySlug(slug);
+    if (guide) {
+      return { type: 'how-to-use', slug: guide.slug, guide };
+    }
+    return { type: 'how-to-use-index' };
+  }
+
+  const appLegalMatch = matchAppLegalPath(cleaned, false);
+  if (appLegalMatch) {
+    return appLegalMatch;
+  }
+
+  const companyLegal = COMPANY_LEGAL_ROUTES.find((route) => route.path === cleaned);
+  if (companyLegal) {
+    return { type: 'legal', slug: companyLegal.slug, meta: companyLegal };
   }
 
   // Fallback suffix check when built with relative base './' under a repo subpath
@@ -124,12 +182,25 @@ export function resolveAppRoute(pathname: string, basePath = ''): AppRoute {
       return { type: 'blog-index' };
     }
 
-    for (const alias of MEVVI_HUB_META.aliasPaths) {
-      if (cleaned.endsWith(alias)) {
-        return { type: 'mevvi-hub' };
-      }
+    if (cleaned.endsWith(HOW_TO_USE_BASE_PATH)) {
+      return { type: 'how-to-use-index' };
     }
-    const suffixMatch = LEGAL_ROUTES.find((route) => cleaned.endsWith(route.path));
+    const howToUseSegmentIndex = cleaned.lastIndexOf(`${HOW_TO_USE_BASE_PATH}/`);
+    if (howToUseSegmentIndex !== -1) {
+      const slug = cleaned.slice(howToUseSegmentIndex + HOW_TO_USE_BASE_PATH.length + 1);
+      const guide = getHowToUseGuideBySlug(slug);
+      if (guide) {
+        return { type: 'how-to-use', slug: guide.slug, guide };
+      }
+      return { type: 'how-to-use-index' };
+    }
+
+    const suffixAppMatch = matchAppLegalPath(cleaned, true);
+    if (suffixAppMatch) {
+      return suffixAppMatch;
+    }
+
+    const suffixMatch = COMPANY_LEGAL_ROUTES.find((route) => cleaned.endsWith(route.path));
     if (suffixMatch) {
       return { type: 'legal', slug: suffixMatch.slug, meta: suffixMatch };
     }
@@ -177,7 +248,8 @@ const PHONE_PATTERN = /^[+]?[0-9\s()-]{8,18}$/;
  * Validates all required fields for the Website-Based Account Deletion Request form.
  */
 export function validateDeletionRequestForm(
-  values: DeletionRequestFormValues
+  values: DeletionRequestFormValues,
+  entityName = 'Mevvi'
 ): DeletionRequestFormErrors {
   const errors: DeletionRequestFormErrors = {};
   const email = values.email.trim();
@@ -197,7 +269,7 @@ export function validateDeletionRequestForm(
   }
 
   if (!username) {
-    errors.username = 'Please enter your Mevvi username.';
+    errors.username = `Please enter your ${entityName} username or name.`;
   } else if (username.length < 2) {
     errors.username = 'Username must be at least 2 characters.';
   }
@@ -220,51 +292,54 @@ export type DeletionSubmissionResult =
   | { status: 'submitted'; message: string }
   | { status: 'error'; message: string };
 
-export function buildDeletionEmailContent(values: DeletionRequestFormValues): {
+export function buildDeletionEmailContent(
+  values: DeletionRequestFormValues,
+  entityName = 'Mevvi'
+): {
   subject: string;
   body: string;
 } {
-  const subject = `[Mevvi Account Deletion Request] ${values.username.trim() || 'User'}`;
+  const subject = `[${entityName} Account Deletion Request] ${values.username.trim() || 'User'}`;
   const body = [
     'Hello SKM PLAY TECH Team,',
     '',
-    'Please process my permanent Mevvi account deletion request:',
+    `Please process my permanent ${entityName} account/data deletion request:`,
     `Registered Email: ${values.email.trim()}`,
     `Registered Mobile: ${values.mobile.trim()}`,
-    `Username: ${values.username.trim()}`,
+    `Account / Name: ${values.username.trim()}`,
     `Reason: ${values.reason.trim() || 'Not specified'}`,
-    'Confirmation: I confirm I am the authorized account holder and understand deletion is permanent.',
+    'Confirmation: I confirm I am the authorized holder and understand deletion is permanent.',
   ].join('\n');
   return { subject, body };
 }
 
 export function buildDeletionMailtoHref(
   values: DeletionRequestFormValues,
-  recipientEmail: string
+  recipientEmail: string,
+  entityName = 'Mevvi'
 ): string {
-  const { subject, body } = buildDeletionEmailContent(values);
+  const { subject, body } = buildDeletionEmailContent(values, entityName);
   return `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function buildDeletionGmailHref(
   values: DeletionRequestFormValues,
-  recipientEmail: string
+  recipientEmail: string,
+  entityName = 'Mevvi'
 ): string {
-  const { subject, body } = buildDeletionEmailContent(values);
+  const { subject, body } = buildDeletionEmailContent(values, entityName);
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 /**
  * Submits a deletion request ONLY when a real backend endpoint URL is configured.
- * Verifies FormSubmit's JSON `success` field when the server replies promptly, and
- * guards against FormSubmit's slow/hanging SMTP responses via a non-aborting timeout
- * so the button never spins indefinitely while delivery finishes in the background.
  */
 export async function submitDeletionRequest(
   values: DeletionRequestFormValues,
   endpoint: string,
   fetchImpl: typeof fetch = fetch,
-  responseTimeoutMs = 3500
+  responseTimeoutMs = 3500,
+  entityName = 'Mevvi'
 ): Promise<DeletionSubmissionResult> {
   const trimmedEndpoint = endpoint.trim();
   if (!trimmedEndpoint) {
@@ -276,9 +351,10 @@ export async function submitDeletionRequest(
   }
 
   const formData = new FormData();
+  formData.append('entity', entityName);
   formData.append('email', values.email.trim());
   formData.append('_replyto', values.email.trim());
-  formData.append('_subject', `Mevvi Account Deletion Request: ${values.username.trim()}`);
+  formData.append('_subject', `${entityName} Account Deletion Request: ${values.username.trim()}`);
   formData.append('mobile', values.mobile.trim());
   formData.append('username', values.username.trim());
   formData.append('reason', values.reason.trim() || 'Not specified');

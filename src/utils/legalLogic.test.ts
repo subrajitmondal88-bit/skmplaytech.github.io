@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEGAL_ROUTES, MEVVI_LEGAL_CONFIG } from '../config/mevviLegalConfig';
+import {
+  APP_LEGAL_HUB_LIST,
+  COMPANY_LEGAL_ROUTES,
+  LEGAL_POLICY_SLUGS,
+} from '../config/legalSuiteConfig';
+import { MEVVI_LEGAL_CONFIG } from '../config/mevviLegalConfig';
 import { MEVVI_LEGAL_DOCUMENTS } from '../data/legal';
+import { APP_LEGAL_DOCUMENTS, APP_OVERVIEW_DATA } from '../data/legal/appLegalSuites';
+import { COMPANY_LEGAL_DOCUMENTS } from '../data/legal/companyLegal';
 import { MEVVI_PRODUCT_OVERVIEW } from '../data/legal/mevviOverview';
 import {
   buildDeletionGmailHref,
@@ -22,11 +29,40 @@ test('resolveAppRoute resolves Mevvi hub and all five Mevvi legal paths, falling
   assert.equal(resolveAppRoute('/blog').type, 'blog-index');
   assert.equal(resolveAppRoute('/blog/').type, 'blog-index');
   assert.equal(resolveAppRoute('/blog/skmplaytech-android-apps-india').type, 'blog-post');
-  assert.equal(resolveAppRoute('/mevvi-legal').type, 'mevvi-hub');
-  assert.equal(resolveAppRoute('/mevvi-legal/').type, 'mevvi-hub');
-  assert.equal(resolveAppRoute('/mevvi').type, 'mevvi-hub');
+  assert.equal(resolveAppRoute('/how-to-use').type, 'how-to-use-index');
+  assert.equal(resolveAppRoute('/how-to-use/').type, 'how-to-use-index');
+  assert.equal(resolveAppRoute('/how-to-use/unknown').type, 'how-to-use-index');
+  const parentStatGuide = resolveAppRoute('/how-to-use/parentstat');
+  assert.equal(parentStatGuide.type, 'how-to-use');
+  if (parentStatGuide.type === 'how-to-use') {
+    assert.equal(parentStatGuide.slug, 'parentstat');
+  }
+  const mevviHub = resolveAppRoute('/mevvi-legal');
+  assert.equal(mevviHub.type, 'app-legal-hub');
+  if (mevviHub.type === 'app-legal-hub') assert.equal(mevviHub.appId, 'mevvi');
+  assert.equal(resolveAppRoute('/mevvi-legal/').type, 'app-legal-hub');
+  assert.equal(resolveAppRoute('/mevvi').type, 'app-legal-hub');
 
-  for (const route of LEGAL_ROUTES) {
+  // All 5 apps resolve hub + all 5 scoped legal pages
+  for (const hub of APP_LEGAL_HUB_LIST) {
+    const resolvedHub = resolveAppRoute(hub.hubPath);
+    assert.equal(resolvedHub.type, 'app-legal-hub');
+    if (resolvedHub.type === 'app-legal-hub') {
+      assert.equal(resolvedHub.appId, hub.appId);
+    }
+    for (const appRoute of hub.routes) {
+      const resolvedDoc = resolveAppRoute(appRoute.routePath);
+      assert.equal(resolvedDoc.type, 'app-legal-doc');
+      if (resolvedDoc.type === 'app-legal-doc') {
+        assert.equal(resolvedDoc.appId, hub.appId);
+        assert.equal(resolvedDoc.slug, appRoute.slug);
+      }
+      assert.equal(resolveAppRoute(`${appRoute.routePath}/`).type, 'app-legal-doc');
+    }
+  }
+
+  // Root 5 legal routes resolve strictly to SKM PLAY TECH company-only legal pages
+  for (const route of COMPANY_LEGAL_ROUTES) {
     const resolved = resolveAppRoute(route.path);
     assert.equal(resolved.type, 'legal');
     if (resolved.type === 'legal') {
@@ -48,7 +84,8 @@ test('GitHub Pages subpath routing and asset URL resolution work cleanly', () =>
   assert.equal(withBasePath('/mevvi-legal', './'), '/mevvi-legal');
 
   assert.equal(resolveAppRoute('/smplaytech/', '/smplaytech/').type, 'home');
-  assert.equal(resolveAppRoute('/smplaytech/mevvi-legal', '/smplaytech/').type, 'mevvi-hub');
+  assert.equal(resolveAppRoute('/smplaytech/mevvi-legal', '/smplaytech/').type, 'app-legal-hub');
+  assert.equal(resolveAppRoute('/smplaytech/parentstat-legal/privacy-policy', '/smplaytech/').type, 'app-legal-doc');
   const subpathPrivacy = resolveAppRoute('/smplaytech/privacy-policy', '/smplaytech/');
   assert.equal(subpathPrivacy.type, 'legal');
   if (subpathPrivacy.type === 'legal') {
@@ -56,7 +93,8 @@ test('GitHub Pages subpath routing and asset URL resolution work cleanly', () =>
   }
 
   // Relative './' build deployed under a repo subpath still resolves legal routes
-  assert.equal(resolveAppRoute('/my-repo/mevvi-legal', './').type, 'mevvi-hub');
+  assert.equal(resolveAppRoute('/my-repo/mevvi-legal', './').type, 'app-legal-hub');
+  assert.equal(resolveAppRoute('/my-repo/epaisa-legal/terms-and-conditions', './').type, 'app-legal-doc');
   assert.equal(resolveAppRoute('/my-repo/account-deletion', './').type, 'legal');
 
   assert.equal(
@@ -73,12 +111,51 @@ test('GitHub Pages subpath routing and asset URL resolution work cleanly', () =>
   assert.equal(resolveAppRoute('/skmplaytech.github.io/', '/skmplaytech.github.io/').type, 'home');
   assert.equal(
     resolveAppRoute('/skmplaytech.github.io/mevvi-legal', '/skmplaytech.github.io/').type,
-    'mevvi-hub'
+    'app-legal-hub'
   );
   assert.equal(
     resolvePublicAssetUrl('/src/assets/images/cover.jpg', '/skmplaytech.github.io/'),
     '/skmplaytech.github.io/src/assets/images/cover.jpg'
   );
+});
+
+test('company-only footer legal pages contain zero individual app names and all 5 apps have complete 5-policy suites', () => {
+  const companyText = JSON.stringify(COMPANY_LEGAL_DOCUMENTS).toLowerCase();
+  for (const forbidden of [
+    'epaisa',
+    'mevvi',
+    'stitchbook',
+    'qrstudio',
+    'parentstat',
+    'make friend online',
+    'smplaytechsoftware@gmail.com',
+  ]) {
+    assert.ok(!companyText.includes(forbidden), `Company legal docs must not mention "${forbidden}"`);
+  }
+  assert.ok(companyText.includes('skmplaytech@gmail.com'));
+  assert.ok(companyText.includes('skm play tech'));
+
+  for (const hub of APP_LEGAL_HUB_LIST) {
+    assert.equal(hub.routes.length, 5);
+    assert.equal(APP_OVERVIEW_DATA[hub.appId].legalDirectory.length, 5);
+    for (const slug of LEGAL_POLICY_SLUGS) {
+      const doc = APP_LEGAL_DOCUMENTS[hub.appId][slug];
+      assert.ok(doc.sections.length >= 2, `${hub.appId}/${slug} must have sections`);
+      const serialized = JSON.stringify(doc);
+      assert.ok(!serialized.includes('smplaytechsoftware@gmail.com'));
+      assert.ok(!serialized.includes('epaisataskapp'));
+    }
+    const refundDoc = APP_LEGAL_DOCUMENTS[hub.appId]['refund-and-cancellation'];
+    const refundText = JSON.stringify(refundDoc).toLowerCase();
+    assert.ok(
+      refundText.includes('will not be refunded') && refundText.includes('non-refundable'),
+      `${hub.appId} refund policy must clearly state no refunds after payment`
+    );
+    assert.ok(
+      refundDoc.sections.some((section) => Boolean(section.callout)),
+      `${hub.appId} refund policy must include a final-payment callout`
+    );
+  }
 });
 
 test('getAdjacentLegalRoutes chains all five legal pages in sequence', () => {

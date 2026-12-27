@@ -20,7 +20,21 @@ const INITIAL_VALUES: DeletionRequestFormValues = {
   confirmed: false,
 };
 
-export function AccountDeletionForm() {
+interface AccountDeletionFormProps {
+  entityName?: string;
+  supportEmail?: string;
+  endpoint?: string;
+  usernameLabel?: string;
+  usernamePlaceholder?: string;
+}
+
+export function AccountDeletionForm({
+  entityName = MEVVI_LEGAL_CONFIG.appName,
+  supportEmail = MEVVI_LEGAL_CONFIG.supportEmail,
+  endpoint = MEVVI_LEGAL_CONFIG.deletionRequestEndpoint,
+  usernameLabel = 'Username',
+  usernamePlaceholder,
+}: AccountDeletionFormProps) {
   const [values, setValues] = useState<DeletionRequestFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<DeletionRequestFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,25 +42,30 @@ export function AccountDeletionForm() {
   const [fallbackMailtoHref, setFallbackMailtoHref] = useState<string>('');
   const [fallbackGmailHref, setFallbackGmailHref] = useState<string>('');
 
+  const resolvedPlaceholder = usernamePlaceholder ?? `Your ${entityName} username or name`;
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setResult(null);
 
-    const validationErrors = validateDeletionRequestForm(values);
+    const validationErrors = validateDeletionRequestForm(values, entityName);
     setErrors(validationErrors);
     if (hasDeletionFormErrors(validationErrors)) {
       return;
     }
 
     const submittedValues: DeletionRequestFormValues = { ...values };
-    setFallbackMailtoHref(buildDeletionMailtoHref(submittedValues, MEVVI_LEGAL_CONFIG.supportEmail));
-    setFallbackGmailHref(buildDeletionGmailHref(submittedValues, MEVVI_LEGAL_CONFIG.supportEmail));
+    setFallbackMailtoHref(buildDeletionMailtoHref(submittedValues, supportEmail, entityName));
+    setFallbackGmailHref(buildDeletionGmailHref(submittedValues, supportEmail, entityName));
     setIsSubmitting(true);
 
     try {
       const submissionResult = await submitDeletionRequest(
         submittedValues,
-        MEVVI_LEGAL_CONFIG.deletionRequestEndpoint
+        endpoint,
+        fetch,
+        3500,
+        entityName
       );
       setResult(submissionResult);
       if (submissionResult.status === 'submitted') {
@@ -74,12 +93,10 @@ export function AccountDeletionForm() {
           Website-Based Account Deletion Request
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
-          Provide the exact details associated with your {MEVVI_LEGAL_CONFIG.appName} account. Your
+          Provide the exact details associated with your {entityName} account or inquiry. Your
           request is sent directly to{' '}
-          <span className="font-medium text-black dark:text-white">
-            {MEVVI_LEGAL_CONFIG.supportEmail}
-          </span>{' '}
-          so our verification team can confirm ownership.
+          <span className="font-medium text-black dark:text-white">{supportEmail}</span> so our
+          verification team can confirm ownership.
         </p>
       </div>
 
@@ -159,7 +176,7 @@ export function AccountDeletionForm() {
             htmlFor="deletion-username"
             className="block text-sm font-medium text-black dark:text-white"
           >
-            Username <span aria-hidden="true">*</span>
+            {usernameLabel} <span aria-hidden="true">*</span>
           </label>
           <input
             id="deletion-username"
@@ -174,7 +191,7 @@ export function AccountDeletionForm() {
             }}
             aria-invalid={Boolean(errors.username)}
             aria-describedby={errors.username ? 'deletion-username-error' : undefined}
-            placeholder="Your Mevvi username"
+            placeholder={resolvedPlaceholder}
             className="mt-2 block w-full rounded-lg border border-[#D4D4D4] dark:border-[#333333] bg-white dark:bg-black px-3.5 py-2.5 text-sm text-black dark:text-white placeholder:text-[#737373] focus:border-black dark:focus:border-white focus:outline-none"
           />
           {errors.username && (
@@ -201,7 +218,7 @@ export function AccountDeletionForm() {
             rows={3}
             value={values.reason}
             onChange={(e) => setValues((prev) => ({ ...prev, reason: e.target.value }))}
-            placeholder="Optional: tell us why you are leaving Mevvi"
+            placeholder={`Optional: tell us why you are deleting your ${entityName} record`}
             className="mt-2 block w-full rounded-lg border border-[#D4D4D4] dark:border-[#333333] bg-white dark:bg-black px-3.5 py-2.5 text-sm text-black dark:text-white placeholder:text-[#737373] focus:border-black dark:focus:border-white focus:outline-none"
           />
         </div>
@@ -222,9 +239,8 @@ export function AccountDeletionForm() {
               className="mt-1 h-4 w-4 shrink-0 rounded border-[#737373] accent-black dark:accent-white"
             />
             <span className="text-sm leading-relaxed text-[#262626] dark:text-[#D4D4D4]">
-              I confirm that I am the authorized holder of this {MEVVI_LEGAL_CONFIG.appName}{' '}
-              account and understand that account deletion is permanent and irreversible once
-              completed.
+              I confirm that I am the authorized holder of this {entityName} account or record and
+              understand that deletion is permanent and irreversible once completed.
             </span>
           </label>
           {errors.confirmed && (
@@ -321,7 +337,7 @@ export function AccountDeletionForm() {
                       className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-black text-white dark:bg-white dark:text-black px-4 py-2 text-xs font-semibold hover:opacity-85 transition-opacity"
                     >
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Send via Gmail ({MEVVI_LEGAL_CONFIG.supportEmail})</span>
+                      <span>Send via Gmail ({supportEmail})</span>
                     </a>
                   )}
                   {fallbackMailtoHref && (

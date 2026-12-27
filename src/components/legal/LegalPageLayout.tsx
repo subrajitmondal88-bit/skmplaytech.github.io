@@ -9,17 +9,23 @@ import {
   X,
 } from 'lucide-react';
 import {
-  LEGAL_ROUTES,
-  MEVVI_HUB_META,
-  MEVVI_LEGAL_CONFIG,
-  type LegalPageDocument,
-} from '../../config/mevviLegalConfig';
+  COMPANY_LEGAL_CONFIG,
+  COMPANY_LEGAL_ROUTES,
+  getAdjacentScopedLegalRoutes,
+  type ScopedLegalRouteMeta,
+} from '../../config/legalSuiteConfig';
+import type { LegalPageDocument, LegalRouteMeta } from '../../config/mevviLegalConfig';
 import type { ThemeMode } from '../../config/portfolioConfig';
 import type { TranslationDictionary } from '../../i18n/translations';
-import { getAdjacentLegalRoutes } from '../../utils/legalLogic';
 import { BackToTop } from '../BackToTop';
 import { Footer } from '../Footer';
 import { AccountDeletionForm } from './AccountDeletionForm';
+
+type NavRouteItem = LegalRouteMeta | ScopedLegalRouteMeta;
+
+function getRouteHref(route: NavRouteItem): string {
+  return 'routePath' in route ? route.routePath : route.path;
+}
 
 interface LegalPageLayoutProps {
   document: LegalPageDocument;
@@ -27,36 +33,50 @@ interface LegalPageLayoutProps {
   onToggleTheme: () => void;
   onNavigate: (path: string) => void;
   t: TranslationDictionary;
+  /** Optional scope overrides; defaults to SKM PLAY TECH company-only legal scope */
+  isCompanyScope?: boolean;
+  entityName?: string;
+  applicationLabel?: string;
+  platformsLabel?: string;
+  hubPath?: string;
+  hubLabel?: string;
+  routes?: readonly NavRouteItem[];
+  supportEmail?: string;
+  deletionEndpoint?: string;
+  usernameLabel?: string;
+  usernamePlaceholder?: string;
 }
 
 const INTERNAL_ROUTE_REGEX =
-  /(\/privacy-policy|\/terms-and-conditions|\/community-guidelines|\/refund-and-cancellation|\/account-deletion)/g;
+  /(\/(?:epaisa|mevvi|stitchbook|qrstudio|parentstat)-legal\/(?:privacy-policy|terms-and-conditions|community-guidelines|refund-and-cancellation|account-deletion)|\/privacy-policy|\/terms-and-conditions|\/community-guidelines|\/refund-and-cancellation|\/account-deletion)/g;
 
 function renderTextWithLegalLinks(
   text: string,
-  onNavigate: (path: string) => void
+  onNavigate: (path: string) => void,
+  routes: readonly NavRouteItem[]
 ): ReactNode {
   const parts = text.split(INTERNAL_ROUTE_REGEX);
   if (parts.length === 1) return text;
 
   return parts.map((part, idx) => {
-    const matchedRoute = LEGAL_ROUTES.find((r) => r.path === part);
-    if (!matchedRoute) {
+    const matched = routes.find((r) => getRouteHref(r) === part || r.path === part);
+    const targetHref = matched ? getRouteHref(matched) : part.startsWith('/') ? part : '';
+    if (!targetHref) {
       return <span key={idx}>{part}</span>;
     }
 
     return (
       <a
         key={idx}
-        href={matchedRoute.path}
+        href={targetHref}
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
-          onNavigate(matchedRoute.path);
+          onNavigate(targetHref);
         }}
         className="font-medium text-black dark:text-white underline underline-offset-4 hover:opacity-75 transition-opacity"
       >
-        {matchedRoute.path}
+        {part}
       </a>
     );
   });
@@ -68,19 +88,30 @@ export function LegalPageLayout({
   onToggleTheme,
   onNavigate,
   t,
+  isCompanyScope = true,
+  entityName = COMPANY_LEGAL_CONFIG.entityName,
+  applicationLabel = `${COMPANY_LEGAL_CONFIG.entityName} (${COMPANY_LEGAL_CONFIG.category})`,
+  platformsLabel = COMPANY_LEGAL_CONFIG.platforms,
+  hubPath = '/privacy-policy',
+  hubLabel = 'Company Legal',
+  routes = COMPANY_LEGAL_ROUTES,
+  supportEmail = COMPANY_LEGAL_CONFIG.supportEmail,
+  deletionEndpoint = COMPANY_LEGAL_CONFIG.deletionRequestEndpoint,
+  usernameLabel = 'Full name or inquiry reference',
+  usernamePlaceholder,
 }: LegalPageLayoutProps) {
   const [activeSectionId, setActiveSectionId] = useState<string>(doc.sections[0]?.id ?? '');
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const adjacent = getAdjacentLegalRoutes(doc.meta.slug);
+  const adjacent = getAdjacentScopedLegalRoutes(routes, doc.meta.slug);
 
   // Reset active section & collapsible drawers when switching legal documents
   useEffect(() => {
     setActiveSectionId(doc.sections[0]?.id ?? '');
     setMobileTocOpen(false);
     setMobileMenuOpen(false);
-  }, [doc.meta.slug, doc.sections]);
+  }, [doc.meta.slug, doc.sections, entityName]);
 
   // Scrollspy for sticky desktop Table of Contents
   useEffect(() => {
@@ -134,30 +165,31 @@ export function LegalPageLayout({
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <a
-              href={MEVVI_HUB_META.path}
-              onClick={(e) => handleRouteClick(e, MEVVI_HUB_META.path)}
+              href={hubPath}
+              onClick={(e) => handleRouteClick(e, hubPath)}
               className="inline-flex items-center gap-2.5 text-black dark:text-white hover:opacity-75 transition-opacity shrink-0"
-              aria-label="Open Mevvi Legal & Product Overview"
+              aria-label={`Open ${entityName} Legal`}
             >
               <span className="flex h-8 min-w-8 px-1.5 items-center justify-center rounded-md border border-[#E5E5E5] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] font-condensed text-xs font-extrabold tracking-tight">
                 SKM
               </span>
               <span className="font-display text-sm font-bold tracking-tight whitespace-nowrap">
-                {MEVVI_LEGAL_CONFIG.appName}{' '}
-                <span className="font-normal text-[#737373] dark:text-[#A3A3A3]">Legal</span>
+                {entityName}
+                <span className="ml-1.5 font-normal text-[#737373] dark:text-[#A3A3A3]">Legal</span>
               </span>
             </a>
           </div>
 
           {/* Desktop single-line legal navigation */}
           <nav aria-label="Legal documents navigation" className="hidden lg:flex items-center gap-6">
-            {LEGAL_ROUTES.map((route) => {
+            {routes.map((route) => {
+              const href = getRouteHref(route);
               const isActive = route.slug === doc.meta.slug;
               return (
                 <a
                   key={route.slug}
-                  href={route.path}
-                  onClick={(e) => handleRouteClick(e, route.path)}
+                  href={href}
+                  onClick={(e) => handleRouteClick(e, href)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative py-5 text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive
@@ -179,7 +211,7 @@ export function LegalPageLayout({
               className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#E5E5E5] dark:border-[#262626] px-3 py-1.5 text-xs font-medium text-[#404040] dark:text-[#C7C7C7] hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              {MEVVI_LEGAL_CONFIG.brandName}
+              {COMPANY_LEGAL_CONFIG.entityName}
             </a>
 
             <button
@@ -218,13 +250,14 @@ export function LegalPageLayout({
             className="border-t border-[#E5E5E5] dark:border-[#222222] bg-white dark:bg-black px-5 py-4 lg:hidden"
           >
             <ul className="space-y-1">
-              {LEGAL_ROUTES.map((route) => {
+              {routes.map((route) => {
+                const href = getRouteHref(route);
                 const isActive = route.slug === doc.meta.slug;
                 return (
                   <li key={route.slug}>
                     <a
-                      href={route.path}
-                      onClick={(e) => handleRouteClick(e, route.path)}
+                      href={href}
+                      onClick={(e) => handleRouteClick(e, href)}
                       aria-current={isActive ? 'page' : undefined}
                       className={`block rounded-md px-3 py-2 text-sm transition-colors ${
                         isActive
@@ -244,7 +277,7 @@ export function LegalPageLayout({
                   className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-[#404040] dark:text-[#C7C7C7]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  Back to {MEVVI_LEGAL_CONFIG.brandName}
+                  Back to {COMPANY_LEGAL_CONFIG.entityName}
                 </a>
               </li>
             </ul>
@@ -261,15 +294,15 @@ export function LegalPageLayout({
               onClick={(e) => handleRouteClick(e, '/')}
               className="hover:text-black dark:hover:text-white transition-colors"
             >
-              {MEVVI_LEGAL_CONFIG.brandName}
+              {COMPANY_LEGAL_CONFIG.entityName}
             </a>
             <span aria-hidden="true">/</span>
             <a
-              href={MEVVI_HUB_META.path}
-              onClick={(e) => handleRouteClick(e, MEVVI_HUB_META.path)}
+              href={hubPath}
+              onClick={(e) => handleRouteClick(e, hubPath)}
               className="hover:text-black dark:hover:text-white transition-colors"
             >
-              {MEVVI_HUB_META.navLabel}
+              {hubLabel}
             </a>
             <span aria-hidden="true">/</span>
             <span className="text-black dark:text-white font-medium">{doc.title}</span>
@@ -286,23 +319,27 @@ export function LegalPageLayout({
           {/* Clean unboxed metadata strip */}
           <dl className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#525252] dark:text-[#A3A3A3]">
             <div className="inline-flex items-center gap-1.5">
-              <dt className="font-semibold text-black dark:text-white">Application:</dt>
-              <dd>{MEVVI_LEGAL_CONFIG.appName} ({MEVVI_LEGAL_CONFIG.appCategory})</dd>
+              <dt className="font-semibold text-black dark:text-white">
+                {isCompanyScope ? 'Entity:' : 'Application:'}
+              </dt>
+              <dd>{applicationLabel}</dd>
             </div>
             <span aria-hidden="true" className="text-[#D4D4D4] dark:text-[#333333]">·</span>
             <div className="inline-flex items-center gap-1.5">
-              <dt className="font-semibold text-black dark:text-white">Platforms:</dt>
-              <dd>{MEVVI_LEGAL_CONFIG.platforms}</dd>
+              <dt className="font-semibold text-black dark:text-white">
+                {isCompanyScope ? 'Scope:' : 'Platforms:'}
+              </dt>
+              <dd>{platformsLabel}</dd>
             </div>
             <span aria-hidden="true" className="text-[#D4D4D4] dark:text-[#333333]">·</span>
             <div className="inline-flex items-center gap-1.5">
               <dt className="font-semibold text-black dark:text-white">Effective Date:</dt>
-              <dd>{MEVVI_LEGAL_CONFIG.effectiveDate}</dd>
+              <dd>{COMPANY_LEGAL_CONFIG.effectiveDate}</dd>
             </div>
             <span aria-hidden="true" className="text-[#D4D4D4] dark:text-[#333333]">·</span>
             <div className="inline-flex items-center gap-1.5">
               <dt className="font-semibold text-black dark:text-white">Last Updated:</dt>
-              <dd>{MEVVI_LEGAL_CONFIG.lastUpdatedDate}</dd>
+              <dd>{COMPANY_LEGAL_CONFIG.lastUpdatedDate}</dd>
             </div>
           </dl>
         </div>
@@ -392,13 +429,14 @@ export function LegalPageLayout({
                   All Legal Pages
                 </p>
                 <ul className="mt-2.5 space-y-1.5">
-                  {LEGAL_ROUTES.map((route) => {
+                  {routes.map((route) => {
+                    const href = getRouteHref(route);
                     const isCurrent = route.slug === doc.meta.slug;
                     return (
                       <li key={route.slug}>
                         <a
-                          href={route.path}
-                          onClick={(e) => handleRouteClick(e, route.path)}
+                          href={href}
+                          onClick={(e) => handleRouteClick(e, href)}
                           className={`block text-[13px] transition-colors ${
                             isCurrent
                               ? 'font-semibold text-black dark:text-white'
@@ -436,7 +474,7 @@ export function LegalPageLayout({
                       key={index}
                       className="text-[15.5px] leading-[1.78] text-[#262626] dark:text-[#D4D4D4]"
                     >
-                      {renderTextWithLegalLinks(paragraph, onNavigate)}
+                      {renderTextWithLegalLinks(paragraph, onNavigate, routes)}
                     </p>
                   ))}
                 </div>
@@ -468,7 +506,7 @@ export function LegalPageLayout({
                   <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[15px] leading-[1.72] text-[#262626] dark:text-[#D4D4D4]">
                     {section.bullets.map((bullet, index) => (
                       <li key={index} className="pl-1">
-                        {renderTextWithLegalLinks(bullet, onNavigate)}
+                        {renderTextWithLegalLinks(bullet, onNavigate, routes)}
                       </li>
                     ))}
                   </ul>
@@ -480,12 +518,20 @@ export function LegalPageLayout({
                       {section.callout.title}
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed text-[#404040] dark:text-[#C7C7C7]">
-                      {renderTextWithLegalLinks(section.callout.body, onNavigate)}
+                      {renderTextWithLegalLinks(section.callout.body, onNavigate, routes)}
                     </p>
                   </div>
                 )}
 
-                {section.includeDeletionForm && <AccountDeletionForm />}
+                {section.includeDeletionForm && (
+                  <AccountDeletionForm
+                    entityName={entityName}
+                    supportEmail={supportEmail}
+                    endpoint={deletionEndpoint}
+                    usernameLabel={usernameLabel}
+                    usernamePlaceholder={usernamePlaceholder}
+                  />
+                )}
               </section>
             ))}
 
@@ -496,8 +542,8 @@ export function LegalPageLayout({
             >
               {adjacent.previous ? (
                 <a
-                  href={adjacent.previous.path}
-                  onClick={(e) => handleRouteClick(e, adjacent.previous!.path)}
+                  href={getRouteHref(adjacent.previous)}
+                  onClick={(e) => handleRouteClick(e, getRouteHref(adjacent.previous!))}
                   className="group flex flex-col justify-between rounded-xl border border-[#E5E5E5] dark:border-[#262626] p-4 hover:border-black dark:hover:border-white transition-colors"
                 >
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#737373] dark:text-[#8A8A8A]">
@@ -514,8 +560,8 @@ export function LegalPageLayout({
 
               {adjacent.next && (
                 <a
-                  href={adjacent.next.path}
-                  onClick={(e) => handleRouteClick(e, adjacent.next!.path)}
+                  href={getRouteHref(adjacent.next)}
+                  onClick={(e) => handleRouteClick(e, getRouteHref(adjacent.next!))}
                   className="group flex flex-col items-start sm:items-end justify-between rounded-xl border border-[#E5E5E5] dark:border-[#262626] p-4 hover:border-black dark:hover:border-white transition-colors"
                 >
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#737373] dark:text-[#8A8A8A]">
@@ -533,7 +579,12 @@ export function LegalPageLayout({
       </main>
 
       <div className="border-t border-[#E5E5E5] dark:border-[#222222]">
-        <Footer t={t} onNavigate={onNavigate} activeLegalSlug={doc.meta.slug} />
+        <Footer
+          t={t}
+          onNavigate={onNavigate}
+          activeLegalSlug={isCompanyScope ? doc.meta.slug : undefined}
+          isLegalSurface
+        />
       </div>
       <BackToTop label={t.footer.backToTop} />
     </div>

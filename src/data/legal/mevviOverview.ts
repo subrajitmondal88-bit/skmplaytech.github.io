@@ -112,7 +112,7 @@ export const MEVVI_PRODUCT_OVERVIEW = {
       route: LEGAL_ROUTES[3],
       sectionsCount: '15 Sections',
       summary:
-        'Details free vs. paid features, subscription cancellation vs. refund requests, and separate Google Play Billing vs. website billing rules.',
+        'Strict no-refund policy — once a payment is made, it will not be refunded. Also explains future renewal cancellation rules.',
     },
     {
       route: LEGAL_ROUTES[4],

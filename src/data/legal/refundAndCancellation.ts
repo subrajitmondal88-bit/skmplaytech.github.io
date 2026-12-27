@@ -69,8 +69,8 @@ export const REFUND_AND_CANCELLATION_DOCUMENT: LegalPageDocument = {
         `Please verify your plan details, account information, and total amount before confirming payment. If you have an auto-renewing billing mandate set up externally through Google Play, you may disable future upcoming renewals in Google Play before the next billing date, but any payment already completed cannot be cancelled.`,
       ],
       callout: {
-        title: 'All Completed Payments Are Final',
-        body: 'Once a payment is successfully completed on Mevvi, it cannot be cancelled or refunded.',
+        title: 'All Payments Are Final & Non-Refundable',
+        body: 'Once a payment is made on Mevvi, it will not be refunded or cancelled.',
       },
     },
     {
@@ -78,7 +78,7 @@ export const REFUND_AND_CANCELLATION_DOCUMENT: LegalPageDocument = {
       number: 7,
       title: 'Refund Policy (No Refunds After Payment)',
       paragraphs: [
-        `Once a payment is made on ${C.appName}, it is strictly non-refundable. We do not offer refunds for completed payments, change of mind, unused time, or partial usage of any paid feature or plan.`,
+        `Once a payment is made on ${C.appName}, it will NOT be refunded and is strictly non-refundable. We do not offer refunds for completed payments, change of mind, unused time, or partial usage of any paid feature or plan.`,
         `Before making any payment, please carefully review the feature description and pricing. The only exception is where a mandatory refund or reversal is required by applicable law or directly handled by your bank/payment partner for an uncompleted failed debit.`,
       ],
     },
@@ -87,7 +87,7 @@ export const REFUND_AND_CANCELLATION_DOCUMENT: LegalPageDocument = {
       number: 8,
       title: 'Non-Refundable Purchases',
       paragraphs: [
-        `Except where required by applicable law or determined otherwise by Google Play Billing or our verified review process, the following purchases are generally non-refundable:`,
+        `All completed payments on ${C.appName} are strictly non-refundable, including:`,
       ],
       bullets: [
         'Partially used subscription billing periods after benefits have been made available.',

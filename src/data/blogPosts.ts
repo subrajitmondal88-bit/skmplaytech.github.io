@@ -321,11 +321,11 @@ export const BLOG_POSTS: readonly BlogPost[] = [
           'Many new apps treat legal compliance as an afterthought written only days before store submission. At SKM PLAY TECH, we published complete, human-readable compliance pages for Mevvi directly on skmplaytech.bond so prospective users, partners, and Google Play reviewers can inspect every policy beforehand:',
         ],
         bullets: [
-          'Privacy Policy (/privacy-policy): Explains clearly what account details Mevvi collects, how Firebase protects user records in transit and at rest, and how retention works.',
-          'Terms and Conditions (/terms-and-conditions): Sets clear rules around acceptable use, 18+ age requirements, intellectual property, and service boundaries.',
-          'Content & Community Guidelines (/community-guidelines): Outlines expected respectful conduct and moderation enforcement steps.',
-          'Refund & Cancellation Policy (/refund-and-cancellation): Documents Google Play Billing terms, optional coin or subscription rules, and refund eligibility.',
-          'Account Deletion (/account-deletion): Provides both a clear 7-step in-app deletion walkthrough and a direct web deletion request tool routed to skmplaytech@gmail.com.',
+          'Privacy Policy (/mevvi-legal/privacy-policy): Explains clearly what account details Mevvi collects, how Firebase protects user records in transit and at rest, and how retention works.',
+          'Terms and Conditions (/mevvi-legal/terms-and-conditions): Sets clear rules around acceptable use, 18+ age requirements, intellectual property, and service boundaries.',
+          'Content & Community Guidelines (/mevvi-legal/community-guidelines): Outlines expected respectful conduct and moderation enforcement steps.',
+          'Refund & Cancellation Policy (/mevvi-legal/refund-and-cancellation): Documents Google Play Billing terms, optional coin or subscription rules, and refund eligibility.',
+          'Account Deletion (/mevvi-legal/account-deletion): Provides both a clear 7-step in-app deletion walkthrough and a direct web deletion request tool routed to skmplaytech@gmail.com.',
         ],
       },
       {
