@@ -56,15 +56,20 @@ test('validateContactForm accepts valid contact payload', () => {
   assert.equal(hasValidationErrors(errors), false);
 });
 
-test('projects order places Mevvi beside Epaisa, keeps Epaisa Coming Soon with no external link, and excludes SM Media', () => {
-  assert.equal(PORTFOLIO_CONFIG.projects.length, 4);
+test('projects order places Mevvi beside Epaisa, includes ParentStat, keeps Epaisa Coming Soon with no external link, and excludes SM Media', () => {
+  assert.equal(PORTFOLIO_CONFIG.projects.length, 5);
   const epaisa = PORTFOLIO_CONFIG.projects[0];
   assert.equal(epaisa.id, 'epaisa');
   assert.equal(epaisa.liveUrl, undefined);
   assert.equal(epaisa.liveUrlConfirmed, undefined);
   assert.equal(PORTFOLIO_CONFIG.projects[1].id, 'mevvi');
-  assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'all').length, 4);
-  assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'mobile').length, 3);
+  const parentstat = PORTFOLIO_CONFIG.projects.find((p) => p.id === 'parentstat');
+  assert.ok(parentstat, 'Missing ParentStat project');
+  assert.equal(parentstat?.filterGroup, 'mobile');
+  assert.ok(parentstat?.technologies.includes('Kotlin'));
+  assert.ok(parentstat?.technologies.includes('Jetpack Compose'));
+  assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'all').length, 5);
+  assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'mobile').length, 4);
   assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'web-digital').length, 0);
   assert.equal(filterProjects(PORTFOLIO_CONFIG.projects, 'concept').length, 1);
   const qr = PORTFOLIO_CONFIG.projects.find((p) => p.id === 'qrstudio');
@@ -167,7 +172,7 @@ test('translations use SKM PLAY TECH everywhere with zero personal names, zero I
     assert.equal(t.journey.entries.length, 5);
 
     const aboutText = JSON.stringify(t.about).toLowerCase();
-    for (const appName of ['epaisa', 'mevvi', 'stitchbook', 'qrstudio', 'make friend online']) {
+    for (const appName of ['epaisa', 'mevvi', 'stitchbook', 'qrstudio', 'parentstat', 'make friend online']) {
       assert.ok(!aboutText.includes(appName), `${lang} About must not mention app name: ${appName}`);
     }
     const aboutParagraphWords = t.about.paragraphs

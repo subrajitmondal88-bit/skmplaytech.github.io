@@ -197,7 +197,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     meta: {
       title: 'SKM PLAY TECH — Mobile Apps & Digital Products',
       description:
-        'Explore Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio — mobile apps and web tools built by SKM PLAY TECH.',
+        'Explore ParentStat, Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio — mobile apps and web tools built by SKM PLAY TECH.',
     },
     nav: {
       home: 'Home',
@@ -220,7 +220,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       headlineLead: 'USEFUL',
       headlineRest: 'APPS & DIGITAL PRODUCTS.',
       description:
-        'Apps and digital tools built by SKM PLAY TECH — including upcoming Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio.',
+        'Apps and digital tools built by SKM PLAY TECH — including ParentStat, upcoming Epaisa Task App, Mevvi — Make Friend Online, StitchBook, and QRStudio.',
       ctaWork: 'Explore Products',
       circleCta: "LET'S TALK",
       featuredLabel: 'Featured Products',
@@ -355,6 +355,24 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
             'Built-in QR code scanner',
           ],
           coverNote: 'Preview visual for QRStudio.',
+        },
+        parentstat: {
+          name: 'ParentStat',
+          category: 'Native Android App',
+          status: 'In Development',
+          shortDescription:
+            'A transparent two-phone parental monitoring Android app built with Kotlin and Jetpack Compose to track WhatsApp/WhatsApp Business open-close activity and live internet status — even when Last Seen is hidden.',
+          fullDescription:
+            'ParentStat pairs a Parent phone and Child phone explicitly using Google Sign-In (Jetpack Credential Manager) and CameraX + ZXing QR pairing with atomic Firestore WriteBatch claims and auto-reconnect. Parent Mode delivers 4 tabs (Monitor with interactive Clock Activity Canvas and Internet Status Card, Timeline, Profiles with bedtime/daily limits, and Settings with Pro plans and Telegram-style app icon picker). Child Mode includes a Material-You Calculator locked behind a Parent PIN, auto-detected Android 16/17/18 manufacturer background guides, UsageStatsManager + ConnectivityManager monitoring, and a persistent "Protected by ParentStat" foreground notification.',
+          features: [
+            'Transparent 2-phone QR pairing & auto-reconnect',
+            'Live WhatsApp / WhatsApp Business & Internet monitor',
+            'Interactive 12h/24h Clock Canvas & unified Timeline',
+            'Protected Calculator screen & Parent PIN controls',
+            'Telegram-style 5-icon ParentStat picker (Save & Restart)',
+            'Android 16/17/18 brand guides & strict Firestore rules',
+          ],
+          coverNote: 'Preview visual for ParentStat.',
         },
       },
     },
@@ -511,7 +529,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     meta: {
       title: 'SKM PLAY TECH — মোবাইল অ্যাপ ও ডিজিটাল প্রোডাক্ট',
       description:
-        'Epaisa Task App, Mevvi — Make Friend Online, StitchBook এবং QRStudio — SKM PLAY TECH-এর তৈরি প্রোডাক্টসমূহ।',
+        'ParentStat, Epaisa Task App, Mevvi — Make Friend Online, StitchBook এবং QRStudio — SKM PLAY TECH-এর তৈরি প্রোডাক্টসমূহ।',
     },
     nav: {
       home: 'হোম',
@@ -534,7 +552,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       headlineLead: 'কার্যকর',
       headlineRest: 'অ্যাপ ও ডিজিটাল প্রোডাক্ট।',
       description:
-        'SKM PLAY TECH-এর তৈরি মোবাইল অ্যাপ — আসছে Epaisa Task App, Mevvi — Make Friend Online, StitchBook এবং QRStudio।',
+        'SKM PLAY TECH-এর তৈরি মোবাইল অ্যাপ — ParentStat, আসছে Epaisa Task App, Mevvi — Make Friend Online, StitchBook এবং QRStudio।',
       ctaWork: 'প্রোডাক্ট দেখুন',
       circleCta: 'কথা বলুন',
       featuredLabel: 'প্রধান প্রোডাক্ট',
@@ -666,6 +684,24 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
             'বিল্ট-ইন কিউআর স্ক্যানার',
           ],
           coverNote: 'QRStudio প্রিভিউ ছবি।',
+        },
+        parentstat: {
+          name: 'ParentStat',
+          category: 'নেটিভ অ্যান্ড্রয়েড অ্যাপ',
+          status: 'উন্নয়নশীল',
+          shortDescription:
+            'Kotlin ও Jetpack Compose দিয়ে তৈরি স্বচ্ছ টু-ফোন প্যারেন্টাল মনিটরিং অ্যাপ — WhatsApp/WhatsApp Business অ্যাক্টিভিটি ও লাইভ ইন্টারনেট স্ট্যাটাস ট্র্যাক করার জন্য (Last Seen লুকানো থাকলেও)।',
+          fullDescription:
+            'ParentStat Google Sign-In (Credential Manager), Cloud Firestore এবং CameraX + ZXing QR পেয়ারিং দিয়ে প্যারেন্ট ও চাইল্ড ফোন যুক্ত করে। প্যারেন্ট মোডে রয়েছে ৪টি ট্যাব (Monitor, Timeline, Profiles, Settings), ১২/২৪ ঘণ্টার Clock Activity Canvas, ও ইন্টারনেট স্ট্যাটাস কার্ড। চাইল্ড মোডে রয়েছে Parent PIN-সুরক্ষিত ক্যালকুলেটর স্ক্রিন, Android 16/17/18 ব্র্যান্ড গাইড, টেলিগ্রাম-স্টাইল ৫টি অ্যাপ আইকন পিকার এবং স্থায়ী "Protected by ParentStat" নোটিফিকেশন।',
+          features: [
+            'স্বচ্ছ টু-ফোন QR পেয়ারিং ও অটো-রিকানেক্ট',
+            'লাইভ WhatsApp / Business ও ইন্টারনেট মনিটর',
+            '১২/২৪ ঘণ্টার ক্লক ক্যানভাস ও টাইমলাইন',
+            'প্যারেন্ট পিন-সুরক্ষিত ক্যালকুলেটর ভিউ',
+            'টেলিগ্রাম-স্টাইল ৫টি ParentStat আইকন পিকার',
+            'Android 16/17/18 গাইড ও Firestore নিরাপত্তা',
+          ],
+          coverNote: 'ParentStat প্রিভিউ ছবি।',
         },
       },
     },
@@ -817,7 +853,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     meta: {
       title: 'SKM PLAY TECH — मोबाइल ऐप्स और डिजिटल प्रोडक्ट्स',
       description:
-        'Epaisa Task App, Mevvi — Make Friend Online, StitchBook और QRStudio — SKM PLAY TECH द्वारा बनाए गए प्रोडक्ट्स।',
+        'ParentStat, Epaisa Task App, Mevvi — Make Friend Online, StitchBook और QRStudio — SKM PLAY TECH द्वारा बनाए गए प्रोडक्ट्स।',
     },
     nav: {
       home: 'होम',
@@ -840,7 +876,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       headlineLead: 'उपयोगी',
       headlineRest: 'ऐप्स और डिजिटल प्रोडक्ट्स।',
       description:
-        'SKM PLAY TECH द्वारा बनाए गए मोबाइल प्रोडक्ट्स — आगामी Epaisa Task App, Mevvi — Make Friend Online, StitchBook और QRStudio।',
+        'SKM PLAY TECH द्वारा बनाए गए मोबाइल प्रोडक्ट्स — ParentStat, आगामी Epaisa Task App, Mevvi — Make Friend Online, StitchBook और QRStudio।',
       ctaWork: 'प्रोडक्ट्स देखें',
       circleCta: 'बात करें',
       featuredLabel: 'प्रमुख प्रोडक्ट्स',
@@ -972,6 +1008,24 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
             'बिल्ट-इन क्यूआर स्कैनर',
           ],
           coverNote: 'QRStudio प्रीव्यू इमेज।',
+        },
+        parentstat: {
+          name: 'ParentStat',
+          category: 'नेटिव एंड्रॉइड ऐप',
+          status: 'काम जारी है',
+          shortDescription:
+            'Kotlin और Jetpack Compose से बना पारदर्शी टू-फोन पैरेंटल मॉनिटरिंग एंड्रॉइड ऐप — Last Seen छुपा होने पर भी WhatsApp/WhatsApp Business एक्टिविटी और लाइव इंटरनेट स्टेटस देखने के लिए।',
+          fullDescription:
+            'ParentStat Google Sign-In (Credential Manager), Cloud Firestore और CameraX + ZXing QR पेयरिंग के ज़रिए पैरेंट व चाइल्ड फोन को सुरक्षित रूप से जोड़ता है। पैरेंट मोड में 4 टैब (Monitor, Timeline, Profiles, Settings), 12h/24h Clock Activity Canvas और Child Internet Status Card मिलते हैं। चाइल्ड मोड में Parent PIN-सुरक्षित कैलकुलेटर स्क्रीन, Android 16/17/18 मैन्युफैक्चरर गाइड्स, Telegram-स्टाइल 5 ऐप आइकन पिकर और लगातार दिखने वाली "Protected by ParentStat" नोटिफिकेशन मिलती है।',
+          features: [
+            'पारदर्शी 2-फोन QR पेयरिंग और ऑटो-रीकनेक्ट',
+            'लाइव WhatsApp / Business व इंटरनेट मॉनिटर',
+            '12h/24h क्लॉक कैनवास और यूनिफाइड टाइमलाइन',
+            'Parent PIN-सुरक्षित कैलकुलेटर स्क्रीन',
+            'Telegram-स्टाइल 5 ParentStat आइकन पिकर',
+            'Android 16/17/18 गाइड व सुरक्षित Firestore नियम',
+          ],
+          coverNote: 'ParentStat प्रीव्यू इमेज।',
         },
       },
     },

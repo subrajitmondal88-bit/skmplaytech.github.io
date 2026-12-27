@@ -18,7 +18,7 @@ export interface SkillCategoryConfig {
 }
 
 export interface ProjectConfig {
-  id: 'epaisa' | 'mevvi' | 'stitchbook' | 'qrstudio';
+  id: 'epaisa' | 'mevvi' | 'stitchbook' | 'qrstudio' | 'parentstat';
   index: string;
   filterGroup: Exclude<ProjectFilterGroup, 'all'>;
   coverImage: string;
@@ -147,6 +147,14 @@ export const PORTFOLIO_CONFIG = {
       coverImage: '/src/assets/images/project_qrstudio_cover_1797103849038.jpg',
       isConceptualCover: true,
       technologies: ['Flutter', 'Dart', 'Kotlin', 'Android Studio', 'QR Code Design'],
+    },
+    {
+      id: 'parentstat',
+      index: '05',
+      filterGroup: 'mobile',
+      coverImage: '/src/assets/images/project_parentstat_cover_1798206420005.jpg',
+      isConceptualCover: true,
+      technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Firebase', 'Cloud Firestore', 'CameraX'],
     },
   ] as ProjectConfig[],
 } as const;

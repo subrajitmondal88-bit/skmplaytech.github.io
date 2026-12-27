@@ -95,12 +95,28 @@ export function ProjectsSection({ t, onNavigate }: ProjectsSectionProps) {
             {visibleProjects.map((project, idx) => {
               const copy = t.projects.items[project.id];
               const showLiveLink = Boolean(project.liveUrl && project.liveUrlConfirmed);
+              const isWideFeatured =
+                project.id === 'parentstat' && visibleProjects.length % 2 === 1;
 
               return (
-                <Reveal key={project.id} delay={idx * 0.06} className="h-full">
-                  <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E5E5E5] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] transition-all duration-300 hover:-translate-y-1.5 hover:border-black dark:hover:border-white">
+                <Reveal
+                  key={project.id}
+                  delay={idx * 0.06}
+                  className={`h-full ${isWideFeatured ? 'md:col-span-2' : ''}`}
+                >
+                  <article
+                    className={`group flex h-full flex-col overflow-hidden rounded-xl border border-[#E5E5E5] dark:border-[#262626] bg-white dark:bg-[#0A0A0A] transition-all duration-300 hover:-translate-y-1.5 hover:border-black dark:hover:border-white ${
+                      isWideFeatured ? 'md:flex-row' : ''
+                    }`}
+                  >
                     {/* Cover Artwork (Monochrome Treatment) */}
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
+                    <div
+                      className={`relative overflow-hidden bg-black ${
+                        isWideFeatured
+                          ? 'aspect-[4/3] w-full md:aspect-auto md:w-[46%] md:shrink-0'
+                          : 'aspect-[4/3] w-full'
+                      }`}
+                    >
                       <ProjectCoverImage
                         src={project.coverImage}
                         alt={`${copy.name} — ${copy.coverNote}`}
@@ -135,7 +151,7 @@ export function ProjectsSection({ t, onNavigate }: ProjectsSectionProps) {
 
                         {/* Top Product Highlights inline */}
                         <ul className="mt-4 space-y-1.5">
-                          {copy.features.slice(0, 3).map((feature) => (
+                          {copy.features.slice(0, isWideFeatured ? 4 : 3).map((feature) => (
                             <li
                               key={feature}
                               className="flex items-start gap-2 text-xs sm:text-[13px] text-[#262626] dark:text-[#D4D4D4]"
@@ -170,6 +186,31 @@ export function ProjectsSection({ t, onNavigate }: ProjectsSectionProps) {
                               <button
                                 type="button"
                                 onClick={() => setSelectedProject(project)}
+                                className="inline-flex min-h-[42px] items-center gap-1 text-xs font-semibold text-black dark:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                              >
+                                <span>{t.projects.viewProject}</span>
+                              </button>
+                            </>
+                          ) : project.id === 'parentstat' ? (
+                            <>
+                              <a
+                                href="/blog/parentstat-android-parental-monitoring-app"
+                                onClick={(e) =>
+                                  handleInternalClick(
+                                    e,
+                                    '/blog/parentstat-android-parental-monitoring-app'
+                                  )
+                                }
+                                aria-label="Read full ParentStat overview article"
+                                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md bg-black text-white dark:bg-white dark:text-black px-4 py-2 text-xs font-semibold hover:opacity-85 hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
+                              >
+                                <span>Read Full Guide</span>
+                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => setSelectedProject(project)}
+                                aria-label={`${t.projects.viewProject} — ${copy.name}`}
                                 className="inline-flex min-h-[42px] items-center gap-1 text-xs font-semibold text-black dark:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                               >
                                 <span>{t.projects.viewProject}</span>

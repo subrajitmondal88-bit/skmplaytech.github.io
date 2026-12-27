@@ -22,12 +22,140 @@ export interface BlogPost {
 
 export const BLOG_META = {
   path: '/blog',
-  seoTitle: 'SKM PLAY TECH Blog — Android Apps, Mevvi, Epaisa, StitchBook & QRStudio',
+  seoTitle: 'SKM PLAY TECH Blog — ParentStat, Epaisa, Mevvi, StitchBook & QRStudio',
   seoDescription:
-    'Read official 500+ word guides, product breakdowns, and app architecture articles from SKM PLAY TECH (skmplaytech.bond) covering Epaisa Task App, Mevvi, StitchBook, and QRStudio.',
+    'Read official 500+ word guides, product breakdowns, and app architecture articles from SKM PLAY TECH (skmplaytech.bond) covering ParentStat, Epaisa Task App, Mevvi, StitchBook, and QRStudio.',
 } as const;
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  {
+    slug: 'parentstat-android-parental-monitoring-app',
+    title: 'ParentStat: Native Android Parental Monitoring with Kotlin, Jetpack Compose & Firestore',
+    seoTitle: 'ParentStat App — Native Kotlin & Jetpack Compose Parental Monitor | SKM PLAY TECH',
+    seoDescription:
+      'Complete overview of ParentStat, a transparent two-phone native Android parental monitoring app built with Kotlin, Jetpack Compose, Material Design 3, Firebase Auth, and Cloud Firestore.',
+    category: 'Product Guide',
+    publishedDate: 'December 25, 2026',
+    publishedIso: '2026-12-25',
+    readTime: '6 min read',
+    excerpt:
+      'How ParentStat pairs a Parent phone and Child phone transparently with QR pairing, real-time WhatsApp/WhatsApp Business and internet tracking, a protected Material-You Calculator view, and strict Cloud Firestore security.',
+    keywords: [
+      'ParentStat',
+      'ParentStat app',
+      'parental monitoring Android app',
+      'Kotlin Jetpack Compose app',
+      'WhatsApp activity monitor Android',
+      'SKM PLAY TECH ParentStat',
+    ],
+    relatedPath: '/#projects',
+    relatedLabel: 'View ParentStat in Products',
+    sections: [
+      {
+        heading: 'Transparent Two-Phone Parental Monitoring Built for Trust',
+        paragraphs: [
+          'ParentStat is a native Android application engineered by SKM PLAY TECH using Kotlin, Jetpack Compose, Material Design 3, Firebase Authentication via Jetpack Credential Manager, and Cloud Firestore. Designed for parents and guardians, ParentStat monitors a child phone’s WhatsApp and WhatsApp Business open/close activity alongside real-time internet connectivity status—even when WhatsApp "Last Seen" is hidden.',
+          'Unlike covert spyware or disguised background trackers, ParentStat is strictly transparent from installation onward. Both devices require explicit Google Sign-In through Jetpack Credential Manager (zero anonymous logins) and deliberate two-phone pairing. While monitoring runs on the child device, a persistent foreground notification always remains visible reading "Protected by ParentStat — Sharing WhatsApp activity status with parent," and sensitive Child Mode controls are safeguarded by a Parent PIN.',
+        ],
+      },
+      {
+        heading: 'Two-Phone QR Pairing, Atomic Sync & Offline Resilience',
+        paragraphs: [
+          'After signing in, users pick either Parent Mode or Child Mode. Parents generate a unique pairing code and scannable QR code per child profile, complete with regenerate and unpair actions. On the child phone, pairing works either through manual code entry or an integrated CameraX + ZXing QR scanner tuned with multi-binarizer decoding, auto-focus, tap-to-focus, and a torch toggle.',
+          'Claims commit through an atomic Cloud Firestore WriteBatch so parent-child ownership links stay consistent, and previously paired phones reconnect automatically when logged back in. Whenever a device loses internet access, ParentStat detects the outage and presents a clear offline status banner.',
+        ],
+      },
+      {
+        heading: 'Parent Mode: Four-Tab Real-Time Dashboard',
+        paragraphs: [
+          'Parent Mode organizes monitoring, logs, profiles, and customization inside a clean four-tab Material 3 interface built around a minimal Obsidian Graphite / Light Zinc palette with Signal Emerald accents, rounded 18dp cards, borderless actions, and frosted glass dialogs:',
+        ],
+        bullets: [
+          'Monitor tab: Live WhatsApp / WhatsApp Business usage header with elapsed duration, an interactive 12h/24h Clock Activity Canvas with selectable sessions, a Child Internet Status Card showing Wi-Fi or Mobile Data ON/OFF durations for today, quick Call/SMS actions, child selector chips, QR pairing modal, and trial/Pro status indicator.',
+          'Timeline tab: Unified chronological feed merging WhatsApp activity sessions and Internet ON/OFF logs with filter chips (All, 5m+, Internet), a pinned live status row, summary tiles (ON/OFF now, Today ON, Today OFF), day-grouped history, and online/offline, bedtime, and daily limit alerts.',
+          'Profiles tab: Create, edit, and delete multiple child profiles with phone number, country code, Android Contacts picker, accent color, target app selection (WhatsApp, WhatsApp Business, or Both), daily usage limit, bedtime schedule, and QR/code regeneration.',
+          'Settings tab: Account overview, copyable Device ID, 24-hour free trial countdown, ParentStat Pro upgrade sheet (Monthly and Annual demo billing plans), System/Light/Dark appearance switcher with animated circular reveal transition, Telegram-style 5-icon ParentStat app icon picker (Default, Emerald, Graphite, Sky, Light via Android activity-alias entries with Save & Restart App), Child Mode PIN setup, mode switching, notification settings, and Sign Out.',
+        ],
+      },
+      {
+        heading: 'Child Mode: Protected Calculator View & Android 16/17/18 Brand Guides',
+        paragraphs: [
+          'In the locked Child Mode view, ParentStat presents a full working Material-You Calculator (Light #F5F5E9 and Dark #11120E themes with #F2DA00 AC/= keys, olive-sage operators, percentages, parentheses, decimals, live preview, and calculation history dialog) paired with a clean transparent "ParentStat" top-bar label, animated theme toggle, and a Lock button requiring the Parent PIN to open companion controls.',
+          'Inside the unlocked Child Companion panel, guardians configure pairing, Usage Access (UsageStatsManager), Notifications (POST_NOTIFICATIONS), and Background Battery Optimization. ParentStat automatically detects the device manufacturer and shows tailored Android 16/17/18 background reliability guides for Motorola, Realme, Oppo/OnePlus, Samsung, Xiaomi, Vivo, Nothing, and Pixel—plus the same 5-style ParentStat icon picker, pause monitoring, unpair, switch to Parent Mode, and Sign Out controls protected by Parent PIN.',
+        ],
+      },
+      {
+        heading: 'Monitoring Engine, Reliability & Cloud Security',
+        paragraphs: [
+          'Under the hood, UsageStatsScanner reads real foreground/background events for WhatsApp (com.whatsapp) and WhatsApp Business (com.whatsapp.w4b), while NetworkMonitor tracks live Wi-Fi and Mobile Data transitions through ConnectivityManager. UsageMonitorService operates as a foreground dataSync service coordinated by MonitorSyncEngine and backed by MonitorWatchdogJobService, MonitorBootReceiver, and MonitorAlarmReceiver so monitoring stays dependable across device restarts.',
+          'All UI screens use edge-to-edge WindowInsets, adaptive sizing, minimum 48dp touch targets, testTag annotations, and accessibility contentDescription labels. Strict Cloud Firestore security rules isolate parent and child data by authenticated UID and validated pairing codes—keeping every family account private with zero anonymous access and zero covert app disguising. Visit skmplaytech.bond for future ParentStat release updates or contact SKM PLAY TECH directly at skmplaytech@gmail.com.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'dark-mode-universe-click-meteor-effect',
+    title: 'Interactive Dark Mode Universe & Click-Triggered Falling Comet Effect on SKM PLAY TECH',
+    seoTitle: 'Interactive Dark Mode Universe & Click Meteor Effect | SKM PLAY TECH',
+    seoDescription:
+      'Explore the newly built dark-mode universe lifecycle animation and click-triggered falling comet and meteor effect on skmplaytech.bond by SKM PLAY TECH.',
+    category: 'Studio & Apps',
+    publishedDate: 'December 25, 2026',
+    publishedIso: '2026-12-25',
+    readTime: '4 min read',
+    excerpt:
+      'A behind-the-scenes look at the new dark-mode cosmic experience on skmplaytech.bond — combining a continuous Big Bang to Big Crunch universe animation with interactive comets and meteors wherever you click.',
+    keywords: [
+      'dark mode universe animation',
+      'click meteor effect',
+      'falling comet canvas effect',
+      'interactive cosmos background',
+      'skmplaytech dark mode',
+      'SKM PLAY TECH interactive web',
+    ],
+    relatedPath: '/#home',
+    relatedLabel: 'Try Dark Mode & click anywhere',
+    sections: [
+      {
+        heading: 'Turning Dark Mode Into a Living Cosmic Experience',
+        paragraphs: [
+          'Most website dark modes simply invert white pages to flat black surfaces and stop there. On skmplaytech.bond, SKM PLAY TECH wanted dark mode to feel alive, memorable, and unmistakably crafted without ever getting in the way of reading. That vision led to our newest interactive release: a full-viewport cosmic lifecycle animation paired with click-triggered falling comets and meteors that ignite from the exact point where a visitor clicks or taps.',
+          'Rather than embedding heavy looping video files that slow down mobile data connections, buffer on slower phones, or inflate page size, the entire universe and meteor system runs natively inside lightweight HTML5 canvas layers using clean TypeScript physics and deterministic math. Every star, spiral arm, shockwave ring, and comet tail renders dynamically in real time while keeping the website fast and responsive across desktops and smartphones.',
+        ],
+      },
+      {
+        heading: 'From Big Bang Creation to Big Crunch Destruction',
+        paragraphs: [
+          'Whenever dark mode is active across the homepage, blog, or legal documentation pages, the background gently runs through a continuous 28-second cosmic lifecycle depicting how a universe is born, expands, and collapses back into darkness before starting anew:',
+        ],
+        bullets: [
+          'Creation phase (Big Bang ignition): A bright central core awakens with rapid exponential expansion, outward velocity streaks, and an expanding birth shockwave ring across deep obsidian space.',
+          'Expansion phase (spiral galaxy maturity): Hundreds of warm champagne and cool silver-white stars settle into three rotating spiral arms drifting beside soft cosmic nebula clouds and twinkling deep-space stars.',
+          'Destruction phase (Supernova and Big Crunch): A secondary supernova wave flares outward before intense gravitational pull swirls both the spiral galaxy and distant background stars back toward a central black hole event horizon.',
+          'Void rebirth phase: The cosmos briefly clears into silent darkness right before a faint spark re-ignites the next cycle seamlessly with zero harsh cuts or loading pauses.',
+        ],
+      },
+      {
+        heading: 'Click Anywhere to Drop a Falling Comet or Meteor',
+        paragraphs: [
+          'To make the dark-mode canvas truly interactive instead of purely decorative, we built a dedicated pointer-responsive meteor overlay layered gracefully with screen blending so it glides smoothly across content without blocking any buttons, links, or text selection. Clicking or tapping anywhere on the screen launches a falling comet directly from that exact pixel coordinate:',
+        ],
+        bullets: [
+          'Origin ignition burst: A crisp cross-star flare and expanding shock ring flash at the exact click point the instant a meteor is spawned.',
+          'Curved gravitational trajectory: Each comet accelerates downward along a natural parabolic path with alternating diagonal drift so rapid clicks create a lively, varied shower.',
+          'Layered luminous tail and coma: A tapered outer tail, bright white-hot plasma inner core, and alternating cool blue-white or warm champagne glow sprites give every falling streak depth and motion.',
+          'Shedding stardust sparks: Small embers trail off the moving comet and fade smoothly over time while automatic pruning caps concurrent meteors at sixteen to protect frame rates.',
+        ],
+      },
+      {
+        heading: 'Performance, Accessibility & Light Mode Cleanliness',
+        paragraphs: [
+          'Visual polish never comes at the expense of readability or battery life. Our animation engine caches soft radial glow sprites on small offscreen canvases, caps background redraws smoothly for low-power screens, and uses a static radial contrast scrim so white headlines and body copy stay sharp everywhere. Users who enable reduced-motion preferences in their operating system see a calm static galaxy frame without distracting bursts or rapid click meteors.',
+          'Equally important, switching to Light Mode completely unmounts both the universe background and the click meteor canvas so anyone who prefers a minimalist monochrome white reading interface experiences zero extra background work. Visit skmplaytech.bond in dark mode to try clicking across any section and watch comets fall in real time, or share ideas for our next web and Android experiments anytime at skmplaytech@gmail.com.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'skmplaytech-android-apps-india',
     title: 'SKM PLAY TECH (skmplaytech): Building Practical Android & Flutter Apps in India',
