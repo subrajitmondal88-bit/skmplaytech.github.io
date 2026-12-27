@@ -1,7 +1,4 @@
-import type { MouseEvent } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { MEVVI_HUB_META } from '../config/mevviLegalConfig';
-import { PORTFOLIO_CONFIG } from '../config/portfolioConfig';
 import type { TranslationDictionary } from '../i18n/translations';
 import { TypewriterBrand } from './TypewriterBrand';
 
@@ -10,15 +7,7 @@ interface HeroSectionProps {
   onNavigate?: (path: string) => void;
 }
 
-export function HeroSection({ t, onNavigate }: HeroSectionProps) {
-  const handleInternalClick = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
-    if (!onNavigate) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-      return;
-    }
-    event.preventDefault();
-    onNavigate(path);
-  };
+export function HeroSection({ t }: HeroSectionProps) {
 
   return (
     <section
@@ -78,43 +67,6 @@ export function HeroSection({ t, onNavigate }: HeroSectionProps) {
               className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#D4D4D4] dark:border-[#333333] px-5 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.06em] text-black dark:text-white hover:border-black dark:hover:border-white transition-colors whitespace-nowrap shrink-0"
             >
               {t.hero.circleCta}
-            </a>
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#737373] dark:text-[#A3A3A3] px-1">
-              {PORTFOLIO_CONFIG.site.brandName}
-            </span>
-          </div>
-
-          {/* Product Spotlight Quick-Links */}
-          <div
-            className="animate-hero-up mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#E5E5E5] dark:border-[#222222] pt-5 text-xs"
-            style={{ animationDelay: '320ms' }}
-          >
-            <span className="font-semibold uppercase tracking-[0.1em] text-[#737373] dark:text-[#A3A3A3]">
-              {t.hero.featuredLabel}:
-            </span>
-            <a
-              href="/blog/parentstat-android-parental-monitoring-app"
-              onClick={(e) => handleInternalClick(e, '/blog/parentstat-android-parental-monitoring-app')}
-              className="inline-flex items-center gap-1 font-semibold text-black dark:text-white hover:underline transition-colors"
-            >
-              <span>ParentStat</span>
-              <span className="text-[#737373] dark:text-[#8A8A8A] font-normal">· Native Android</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#525252] dark:text-[#A3A3A3]" aria-hidden="true" />
-            </a>
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-1 font-semibold text-black dark:text-white hover:underline transition-colors"
-            >
-              <span>Epaisa Task App</span>
-              <span className="text-[#737373] dark:text-[#8A8A8A] font-normal">· Coming Soon</span>
-            </a>
-            <a
-              href={MEVVI_HUB_META.path}
-              onClick={(e) => handleInternalClick(e, MEVVI_HUB_META.path)}
-              className="inline-flex items-center gap-1 font-semibold text-black dark:text-white hover:underline transition-colors"
-            >
-              <span>Mevvi — Make Friend Online</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#525252] dark:text-[#A3A3A3]" aria-hidden="true" />
             </a>
           </div>
         </div>
